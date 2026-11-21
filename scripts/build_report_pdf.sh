@@ -20,7 +20,7 @@ docker run --rm \
   -v "${ROOT_DIR}:/workdir" \
   -w "/workdir/${TEX_DIR}" \
   "${TEX_IMAGE}" \
-  bash -c "rm -f report_parties_1_2_3.aux report_parties_1_2_3.out report_parties_1_2_3.toc && pdflatex -interaction=nonstopmode -halt-on-error ${TEX_FILE} && pdflatex -interaction=nonstopmode -halt-on-error ${TEX_FILE}"
+  bash -c "rm -f report_parties_1_2_3.aux report_parties_1_2_3.out report_parties_1_2_3.toc && pdflatex -interaction=nonstopmode -halt-on-error ${TEX_FILE} && pdflatex -interaction=nonstopmode -halt-on-error ${TEX_FILE} && pdflatex -interaction=nonstopmode -halt-on-error ${TEX_FILE}"
 
 echo "=== Compiled PDF ==="
 ls -lh "${ROOT_DIR}/${TEX_DIR}/report_parties_1_2_3.pdf"
