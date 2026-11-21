@@ -1,0 +1,88 @@
+================================================================================
+UrgenceNet.ma — Partie 3 : Spark SQL et DataFrames
+================================================================================
+Application ID   : app-20261121123119-0002
+Session Timezone : UTC
+Events (brut)    : 50000 (event_time nulls=0)
+Facilities       : 40
+
+--- 1. Schémas explicites (StructType, sans inférence) ---
+[urgences_history.jsonl]
+root
+ |-- visit_id: string (nullable = true)
+ |-- patient_id: string (nullable = true)
+ |-- facility_id: string (nullable = true)
+ |-- city: string (nullable = true)
+ |-- status: string (nullable = true)
+ |-- priority: integer (nullable = true)
+ |-- wait_minutes: integer (nullable = true)
+ |-- department: string (nullable = true)
+ |-- desk_id: string (nullable = true)
+ |-- transfer_to: string (nullable = true)
+ |-- event_time: timestamp (nullable = true)
+[facilities.json]
+root
+ |-- facility_id: string (nullable = true)
+ |-- name: string (nullable = true)
+ |-- city: string (nullable = true)
+ |-- hospital_group: string (nullable = true)
+ |-- type: string (nullable = true)
+ |-- beds: integer (nullable = true)
+ |-- latitude: double (nullable = true)
+ |-- longitude: double (nullable = true)
+
+--- 2. Délai moyen par ville : DataFrame API vs Spark SQL (brut Bronze) ---
+Ville          Prises en charge   Délai moyen DF  Délai moyen SQL
+Casablanca                 4039            44.30            44.30
+Rabat                      3110            41.75            41.75
+Tanger                     2773            37.14            37.14
+Marrakech                  2568            38.83            38.83
+(Résultats DataFrame API et Spark SQL rigoureusement identiques à Partie 2 RDD)
+
+--- 3. Jointure avec facilities : prises en charge et délai moyen par ville & type ---
+Ville        Type établissement   Prises   Moy (min)    Min    Max
+Casablanca   CENTRE_SANTE            382       40.91      6     94
+Casablanca   CHU                    1375       48.88     14    102
+Casablanca   CLINIQUE                999       37.75      4     90
+Casablanca   HOPITAL_REGIONAL       1283       45.52     11     99
+Marrakech    CENTRE_SANTE            370       36.84      2     89
+Marrakech    CHU                     676       42.62      9     97
+Marrakech    CLINIQUE                701       33.42      2     87
+Marrakech    HOPITAL_REGIONAL        821       41.21      6     94
+Rabat        CENTRE_SANTE            394       37.44      3     91
+Rabat        CHU                    1328       45.12     11     99
+Rabat        CLINIQUE                493       34.32      2     87
+Rabat        HOPITAL_REGIONAL        895       42.75      8     96
+Tanger       CENTRE_SANTE            532       35.13      2     88
+Tanger       CHU                     683       42.47      8     96
+Tanger       CLINIQUE                719       32.32      2     86
+Tanger       HOPITAL_REGIONAL        839       38.21      5     93
+
+--- 4. Comparaison UDF wait_band vs expression native when/otherwise ---
+Distribution des classes (12490 événements CARE_STARTED) : {'court': 985, 'long': 4762, 'moyen': 6743}
+Écarts UDF vs native : 0
+Python UDF      : median=0.2486s (mean=0.2573s, runs=[0.2909, 0.285, 0.2486, 0.2346, 0.2275])
+Native Catalyst : median=0.1310s (mean=0.1309s, runs=[0.1334, 0.131, 0.1306, 0.1335, 0.1262])
+Facteur d'accélération médian (Native / UDF) : 1.90x
+
+--- 5. Recalcul du délai par auto-jointure ARRIVED <-> CARE_STARTED (dédoublonné) ---
+Passages ARRIVED=12250, CARE_STARTED=12250, appariés=12250
+Correspondances exactes=12250, écarts=0, max_abs_diff=0.0 min
+
+--- 6. Dédoublonnage dropDuplicates(['visit_id', 'status']) & Parquet Silver ---
+Avant=50000, Après=49000, Doublons supprimés=1000 (2.0%)
+Groupes de doublons avec payloads divergents : 0
+Parquet Silver écrit dans s3a://lake/silver/urgences_history en 3.198s (relecture=49000 lignes, partitions city=['Casablanca', 'Marrakech', 'Rabat', 'Tanger'])
+
+--- 7. Plan d'exécution explain(True) sur la jointure avec facilities ---
+Stratégie physique identifiée : BroadcastHashJoin
+Plan complet sauvegardé dans  : /workspace/reports/evidence/partie3_explain_plan.txt
+
+--- 8. Benchmark réel RDD vs DataFrame (lecture Bronze S3A -> délai moyen par ville) ---
+RDD (SparkCore) : median=0.3588s (mean=0.3632s, runs=[0.3966, 0.3506, 0.3588, 0.363, 0.3472])
+DataFrame (SQL) : median=0.2932s (mean=0.2832s, runs=[0.2932, 0.3003, 0.3133, 0.2764, 0.2329])
+Facteur d'accélération médian (DataFrame / RDD) : 1.22x
+
+Temps total Partie 3 : 29.928s
+================================================================================
+Saved JSON evidence to /workspace/reports/evidence/partie3_dataframes_results.json

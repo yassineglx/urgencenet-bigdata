@@ -1,0 +1,201 @@
+{
+  "timestamp_utc": "2026-11-21T12:29:47.483507+00:00",
+  "application_id": "app-20261121122937-0001",
+  "spark_version": "3.5.5",
+  "master": "spark://spark-master:7077",
+  "default_parallelism": 4,
+  "input_uri": "s3a://lake/bronze/history/urgences_history.jsonl",
+  "input_partitions": 2,
+  "counts": {
+    "total_raw_events": 50000,
+    "care_started_events": 12490,
+    "care_started_valid_wait": 12490,
+    "care_started_null_wait": 0,
+    "triaged_events_with_priority": 12493
+  },
+  "note_conventions": "Partie 2 operates directly on the raw Bronze JSONL history (before Partie 3 dropDuplicates deduplication), matching the chronological order of the assignment. wait_minutes is filtered on CARE_STARTED non-null numeric values; priorities are counted strictly on TRIAGED events.",
+  "care_counts_by_city": [
+    {
+      "city": "Casablanca",
+      "care_count": 4039
+    },
+    {
+      "city": "Rabat",
+      "care_count": 3110
+    },
+    {
+      "city": "Tanger",
+      "care_count": 2773
+    },
+    {
+      "city": "Marrakech",
+      "care_count": 2568
+    }
+  ],
+  "avg_wait_by_city": [
+    {
+      "city": "Casablanca",
+      "care_count": 4039,
+      "sum_wait_minutes": 178940.0,
+      "avg_wait_minutes": 44.303
+    },
+    {
+      "city": "Rabat",
+      "care_count": 3110,
+      "sum_wait_minutes": 129851.0,
+      "avg_wait_minutes": 41.7527
+    },
+    {
+      "city": "Tanger",
+      "care_count": 2773,
+      "sum_wait_minutes": 102996.0,
+      "avg_wait_minutes": 37.1424
+    },
+    {
+      "city": "Marrakech",
+      "care_count": 2568,
+      "sum_wait_minutes": 99705.0,
+      "avg_wait_minutes": 38.8259
+    }
+  ],
+  "priority_distribution_triaged": [
+    {
+      "priority": 1,
+      "triaged_count": 760,
+      "share_pct": 6.08
+    },
+    {
+      "priority": 2,
+      "triaged_count": 2106,
+      "share_pct": 16.86
+    },
+    {
+      "priority": 3,
+      "triaged_count": 4147,
+      "share_pct": 33.19
+    },
+    {
+      "priority": 4,
+      "triaged_count": 3511,
+      "share_pct": 28.1
+    },
+    {
+      "priority": 5,
+      "triaged_count": 1969,
+      "share_pct": 15.76
+    }
+  ],
+  "top5_facilities": [
+    {
+      "rank": 1,
+      "facility_id": "F-013",
+      "name": "CHU Synthétique Casablanca Sud",
+      "city": "Casablanca",
+      "type": "CHU",
+      "care_count": 703
+    },
+    {
+      "rank": 2,
+      "facility_id": "F-001",
+      "name": "CHU Synthétique Tanger Nord",
+      "city": "Tanger",
+      "type": "CHU",
+      "care_count": 683
+    },
+    {
+      "rank": 3,
+      "facility_id": "F-031",
+      "name": "CHU Synthétique Rabat Universitaire Sud",
+      "city": "Rabat",
+      "type": "CHU",
+      "care_count": 683
+    },
+    {
+      "rank": 4,
+      "facility_id": "F-032",
+      "name": "CHU Synthétique Marrakech Atlas",
+      "city": "Marrakech",
+      "type": "CHU",
+      "care_count": 676
+    },
+    {
+      "rank": 5,
+      "facility_id": "F-011",
+      "name": "CHU Synthétique Casablanca Atlantique",
+      "city": "Casablanca",
+      "type": "CHU",
+      "care_count": 672
+    }
+  ],
+  "lineage_avg_wait_by_city": "(2) PythonRDD[14] at RDD at PythonRDD.scala:53 []\n |  MapPartitionsRDD[13] at mapPartitions at PythonRDD.scala:160 []\n |  ShuffledRDD[12] at partitionBy at NativeMethodAccessorImpl.java:0 []\n +-(2) PairwiseRDD[11] at reduceByKey at /workspace/src/batch/rdd_analysis.py:59 []\n    |  PythonRDD[10] at reduceByKey at /workspace/src/batch/rdd_analysis.py:59 []\n    |  s3a://lake/bronze/history/urgences_history.jsonl MapPartitionsRDD[1] at textFile at NativeMethodAccessorImpl.java:0 []\n    |  s3a://lake/bronze/history/urgences_history.jsonl HadoopRDD[0] at textFile at NativeMethodAccessorImpl.java:0 []",
+  "operations_classification": [
+    {
+      "operation": "sc.textFile()",
+      "kind": "Transformation (lazy)",
+      "shuffle": false,
+      "role": "Lecture partitionnée depuis MinIO S3A"
+    },
+    {
+      "operation": "map(json.loads)",
+      "kind": "Transformation (lazy)",
+      "shuffle": false,
+      "role": "Parsing JSON ligne par ligne (narrow)"
+    },
+    {
+      "operation": "filter(...)",
+      "kind": "Transformation (lazy)",
+      "shuffle": false,
+      "role": "Filtrage CARE_STARTED / TRIAGED et valeurs non nulles (narrow)"
+    },
+    {
+      "operation": "map(key, value)",
+      "kind": "Transformation (lazy)",
+      "shuffle": false,
+      "role": "Projection en paires clé-valeur (narrow)"
+    },
+    {
+      "operation": "reduceByKey(...)",
+      "kind": "Transformation (lazy)",
+      "shuffle": true,
+      "role": "Agrégation par clé avec pré-agrégation locale + shuffle (wide)"
+    },
+    {
+      "operation": "aggregateByKey(...)",
+      "kind": "Transformation (lazy)",
+      "shuffle": true,
+      "role": "Agrégation en un passage (somme, effectif) + shuffle (wide)"
+    },
+    {
+      "operation": "mapValues(...)",
+      "kind": "Transformation (lazy)",
+      "shuffle": false,
+      "role": "Division somme/effectif en préservant le partitionnement (narrow)"
+    },
+    {
+      "operation": "count()",
+      "kind": "Action",
+      "shuffle": false,
+      "role": "Déclenche l'exécution et renvoie le nombre total d'éléments"
+    },
+    {
+      "operation": "collect()",
+      "kind": "Action",
+      "shuffle": false,
+      "role": "Déclenche l'exécution et rapatrie les résultats agrégés au Driver"
+    },
+    {
+      "operation": "takeOrdered(5, ...)",
+      "kind": "Action",
+      "shuffle": false,
+      "role": "Déclenche l'exécution et renvoie le Top 5 trié au Driver"
+    }
+  ],
+  "timings_seconds": {
+    "care_counts_by_city": 0.8784,
+    "avg_wait_reduce_by_key": 0.4015,
+    "avg_wait_aggregate_by_key": 0.3999,
+    "priority_distribution": 0.3643,
+    "top5_facilities": 0.4041,
+    "total_script_elapsed": 9.5366
+  }
+}

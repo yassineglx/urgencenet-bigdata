@@ -1,0 +1,272 @@
+name: urgencenet-bigdata
+
+x-spark-image: &spark-image
+  build:
+    context: .
+    dockerfile: infrastructure/spark/Dockerfile
+  image: urgencenet-spark:3.5.5
+
+services:
+  # ---------------------------------------------------------------------------
+  # Apache Kafka 3.9.0 in KRaft mode (no ZooKeeper)
+  # ---------------------------------------------------------------------------
+  kafka:
+    image: apache/kafka:3.9.0
+    container_name: urgencenet-kafka
+    hostname: kafka
+    ports:
+      - "127.0.0.1:${KAFKA_EXTERNAL_PORT:-9092}:29092"
+    environment:
+      CLUSTER_ID: ${KAFKA_CLUSTER_ID:-5L6g3nShT-eMCtK--X86sw}
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093,EXTERNAL://:29092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,EXTERNAL://localhost:${KAFKA_EXTERNAL_PORT:-9092}
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,EXTERNAL:PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_NUM_PARTITIONS: ${KAFKA_TOPIC_PARTITIONS:-3}
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+      KAFKA_HEAP_OPTS: ${KAFKA_HEAP_OPTS:--Xmx512m -Xms256m}
+    volumes:
+      - kafka-data:/var/lib/kafka/data
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+      start_period: 15s
+    networks:
+      - urgencenet-net
+
+  # One-shot initialization: create topic `urgences` with 3 partitions
+  kafka-init:
+    image: apache/kafka:3.9.0
+    container_name: urgencenet-kafka-init
+    depends_on:
+      kafka:
+        condition: service_healthy
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - |
+        /opt/kafka/bin/kafka-topics.sh \
+          --bootstrap-server kafka:9092 \
+          --create --if-not-exists \
+          --topic "${KAFKA_TOPIC:-urgences}" \
+          --partitions "${KAFKA_TOPIC_PARTITIONS:-3}" \
+          --replication-factor 1
+        /opt/kafka/bin/kafka-topics.sh \
+          --bootstrap-server kafka:9092 \
+          --describe --topic "${KAFKA_TOPIC:-urgences}"
+    restart: "no"
+    networks:
+      - urgencenet-net
+
+  # ---------------------------------------------------------------------------
+  # MinIO S3-compatible Data Lake (Bronze / Silver / Gold)
+  # Note: official minio/minio images were removed from Docker Hub/Quay;
+  # Chainguard maintains public builds from upstream open-source MinIO.
+  # ---------------------------------------------------------------------------
+  minio:
+    image: cgr.dev/chainguard/minio:latest
+    container_name: urgencenet-minio
+    hostname: minio
+    ports:
+      - "127.0.0.1:${MINIO_API_PORT:-9000}:9000"
+      - "127.0.0.1:${MINIO_CONSOLE_PORT:-9001}:9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minioadmin123}
+    command: ["server", "/data", "--console-address", ":9001"]
+    volumes:
+      - minio-data:/data
+    networks:
+      - urgencenet-net
+
+  # One-shot initialization: create bucket `lake` (retries until MinIO listens)
+  minio-init:
+    image: cgr.dev/chainguard/minio-client:latest
+    container_name: urgencenet-minio-init
+    depends_on:
+      - minio
+    environment:
+      MC_HOST_local: http://${MINIO_ROOT_USER:-minioadmin}:${MINIO_ROOT_PASSWORD:-minioadmin123}@minio:9000
+    command: ["mb", "--ignore-existing", "local/${MINIO_BUCKET:-lake}"]
+    restart: on-failure
+    networks:
+      - urgencenet-net
+
+  # ---------------------------------------------------------------------------
+  # Apache Spark 3.5.5 Standalone Cluster (1 Master + 2 Workers + History Server)
+  # ---------------------------------------------------------------------------
+  spark-master:
+    <<: *spark-image
+    container_name: urgencenet-spark-master
+    hostname: spark-master
+    ports:
+      - "127.0.0.1:${SPARK_MASTER_PORT:-7077}:7077"
+      - "127.0.0.1:${SPARK_MASTER_UI_PORT:-8080}:8080"
+    environment:
+      SPARK_NO_DAEMONIZE: "true"
+      SPARK_MASTER_HOST: spark-master
+      SPARK_MASTER_PORT: 7077
+      SPARK_MASTER_WEBUI_PORT: 8080
+    command:
+      - /opt/spark/bin/spark-class
+      - org.apache.spark.deploy.master.Master
+      - --host
+      - spark-master
+      - --port
+      - "7077"
+      - --webui-port
+      - "8080"
+    volumes:
+      - ./config/spark-defaults.conf:/opt/spark/conf/spark-defaults.conf:ro
+      - spark-events:/opt/spark/spark-events
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8080/ >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    networks:
+      - urgencenet-net
+
+  spark-worker-1:
+    <<: *spark-image
+    container_name: urgencenet-spark-worker-1
+    hostname: spark-worker-1
+    depends_on:
+      spark-master:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${SPARK_WORKER_1_UI_PORT:-8081}:8081"
+    environment:
+      SPARK_NO_DAEMONIZE: "true"
+      SPARK_WORKER_CORES: ${SPARK_WORKER_CORES:-2}
+      SPARK_WORKER_MEMORY: ${SPARK_WORKER_MEMORY:-1536m}
+      SPARK_WORKER_WEBUI_PORT: 8081
+    command:
+      - /opt/spark/bin/spark-class
+      - org.apache.spark.deploy.worker.Worker
+      - --webui-port
+      - "8081"
+      - spark://spark-master:7077
+    volumes:
+      - ./config/spark-defaults.conf:/opt/spark/conf/spark-defaults.conf:ro
+      - spark-events:/opt/spark/spark-events
+      - .:/workspace:ro
+    networks:
+      - urgencenet-net
+
+  spark-worker-2:
+    <<: *spark-image
+    container_name: urgencenet-spark-worker-2
+    hostname: spark-worker-2
+    depends_on:
+      spark-master:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${SPARK_WORKER_2_UI_PORT:-8082}:8082"
+    environment:
+      SPARK_NO_DAEMONIZE: "true"
+      SPARK_WORKER_CORES: ${SPARK_WORKER_CORES:-2}
+      SPARK_WORKER_MEMORY: ${SPARK_WORKER_MEMORY:-1536m}
+      SPARK_WORKER_WEBUI_PORT: 8082
+    command:
+      - /opt/spark/bin/spark-class
+      - org.apache.spark.deploy.worker.Worker
+      - --webui-port
+      - "8082"
+      - spark://spark-master:7077
+    volumes:
+      - ./config/spark-defaults.conf:/opt/spark/conf/spark-defaults.conf:ro
+      - spark-events:/opt/spark/spark-events
+      - .:/workspace:ro
+    networks:
+      - urgencenet-net
+
+  spark-history:
+    <<: *spark-image
+    container_name: urgencenet-spark-history
+    hostname: spark-history
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    depends_on:
+      spark-master:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${SPARK_HISTORY_UI_PORT:-18080}:18080"
+    command:
+      - /opt/spark/bin/spark-class
+      - org.apache.spark.deploy.history.HistoryServer
+    volumes:
+      - ./config/spark-defaults.conf:/opt/spark/conf/spark-defaults.conf:ro
+      - spark-events:/opt/spark/spark-events
+    networks:
+      - urgencenet-net
+
+  # ---------------------------------------------------------------------------
+  # JupyterLab with PySpark client connected to the Docker Spark cluster
+  # ---------------------------------------------------------------------------
+  jupyter:
+    <<: *spark-image
+    container_name: urgencenet-jupyter
+    hostname: jupyter
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    depends_on:
+      spark-master:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+      minio:
+        condition: service_started
+    ports:
+      - "127.0.0.1:${JUPYTER_PORT:-8888}:8888"
+      - "127.0.0.1:${SPARK_UI_PORT:-4040}:4040"
+    environment:
+      HOME: /home/jovyan
+      SPARK_MASTER_URL: spark://spark-master:7077
+      SPARK_DRIVER_HOST: jupyter
+      MINIO_ENDPOINT: http://minio:9000
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minioadmin123}
+      MINIO_BUCKET: ${MINIO_BUCKET:-lake}
+      MC_HOST_local: http://${MINIO_ROOT_USER:-minioadmin}:${MINIO_ROOT_PASSWORD:-minioadmin123}@minio:9000
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      KAFKA_TOPIC: ${KAFKA_TOPIC:-urgences}
+      KAFKA_TOPIC_PARTITIONS: ${KAFKA_TOPIC_PARTITIONS:-3}
+      WORKSPACE_DIR: /workspace
+    command:
+      - jupyter
+      - lab
+      - --ip=0.0.0.0
+      - --port=8888
+      - --no-browser
+      - --ServerApp.token=${JUPYTER_TOKEN:-urgencenet}
+      - --notebook-dir=/workspace
+    volumes:
+      - .:/workspace
+      - ./config/spark-defaults.conf:/opt/spark/conf/spark-defaults.conf:ro
+      - spark-events:/opt/spark/spark-events
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8888/api >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    networks:
+      - urgencenet-net
+
+networks:
+  urgencenet-net:
+    driver: bridge
+
+volumes:
+  kafka-data:
+  minio-data:
+  spark-events:

@@ -1,0 +1,8 @@
+# Python dependencies installed inside the UrgenceNet.ma Spark/Jupyter image
+# (Spark 3.5.5 PySpark runtime is provided directly by /opt/spark/python)
+jupyterlab==4.3.5
+boto3==1.35.99
+kafka-python==2.1.5
+pytest==8.3.5
+pandas==2.2.3
+pyarrow==18.1.0

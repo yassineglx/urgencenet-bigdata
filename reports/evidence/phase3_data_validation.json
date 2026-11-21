@@ -1,0 +1,102 @@
+{
+  "events_path": "data/generated/urgences_history.jsonl",
+  "facilities_count": 40,
+  "total_events": 50000,
+  "unique_events": 49000,
+  "distinct_visits": 12250,
+  "duplicate_events": 1000,
+  "duplicate_rate_pct": 2.0,
+  "late_unique_events": 2449,
+  "late_rate_unique_pct": 4.998,
+  "late_over_10min_events": 842,
+  "max_observed_lateness_seconds": 898.0,
+  "status_counts": {
+    "ARRIVED": 12504,
+    "TRIAGED": 12493,
+    "CARE_STARTED": 12490,
+    "DISCHARGED": 10532,
+    "TRANSFERRED": 1981
+  },
+  "city_counts": {
+    "Casablanca": 16142,
+    "Rabat": 12444,
+    "Marrakech": 10285,
+    "Tanger": 11129
+  },
+  "triaged_priority_counts": {
+    "1": 760,
+    "2": 2106,
+    "3": 4147,
+    "4": 3511,
+    "5": 1969
+  },
+  "sample_events": [
+    {
+      "visit_id": "V-0010353",
+      "patient_id": "P-03393",
+      "facility_id": "F-011",
+      "city": "Casablanca",
+      "department": "Chirurgie générale",
+      "status": "ARRIVED",
+      "priority": null,
+      "wait_minutes": null,
+      "desk_id": null,
+      "transfer_to": null,
+      "event_time": "2026-11-01T00:00:13Z"
+    },
+    {
+      "visit_id": "V-0001507",
+      "patient_id": "P-06250",
+      "facility_id": "F-012",
+      "city": "Casablanca",
+      "department": "Pédiatrie",
+      "status": "ARRIVED",
+      "priority": null,
+      "wait_minutes": null,
+      "desk_id": null,
+      "transfer_to": null,
+      "event_time": "2026-11-01T00:00:19Z"
+    },
+    {
+      "visit_id": "V-0008103",
+      "patient_id": "P-08017",
+      "facility_id": "F-013",
+      "city": "Casablanca",
+      "department": "Traumatologie",
+      "status": "ARRIVED",
+      "priority": null,
+      "wait_minutes": null,
+      "desk_id": null,
+      "transfer_to": null,
+      "event_time": "2026-11-01T00:02:26Z"
+    },
+    {
+      "visit_id": "V-0010353",
+      "patient_id": "P-03393",
+      "facility_id": "F-011",
+      "city": "Casablanca",
+      "department": "Chirurgie générale",
+      "status": "TRIAGED",
+      "priority": 4,
+      "wait_minutes": null,
+      "desk_id": "T-CAS-04",
+      "transfer_to": null,
+      "event_time": "2026-11-01T00:02:27Z"
+    },
+    {
+      "visit_id": "V-0000956",
+      "patient_id": "P-00757",
+      "facility_id": "F-011",
+      "city": "Casablanca",
+      "department": "Neurologie",
+      "status": "ARRIVED",
+      "priority": null,
+      "wait_minutes": null,
+      "desk_id": null,
+      "transfer_to": null,
+      "event_time": "2026-11-01T00:02:59Z"
+    }
+  ],
+  "validation_passed": true,
+  "errors": []
+}

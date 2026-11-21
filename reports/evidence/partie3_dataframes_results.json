@@ -1,0 +1,327 @@
+{
+  "timestamp_utc": "2026-11-21T12:31:50.049009+00:00",
+  "application_id": "app-20261121123119-0002",
+  "spark_version": "3.5.5",
+  "master": "spark://spark-master:7077",
+  "default_parallelism": 4,
+  "session_timezone": "UTC",
+  "input_uri": "s3a://lake/bronze/history/urgences_history.jsonl",
+  "facilities_uri": "file:///workspace/data/reference/facilities.json",
+  "silver_output_uri": "s3a://lake/silver/urgences_history",
+  "schema_validation": {
+    "raw_events_count": 50000,
+    "facilities_count": 40,
+    "null_event_times": 0,
+    "events_schema_tree": "root\n |-- visit_id: string (nullable = true)\n |-- patient_id: string (nullable = true)\n |-- facility_id: string (nullable = true)\n |-- city: string (nullable = true)\n |-- status: string (nullable = true)\n |-- priority: integer (nullable = true)\n |-- wait_minutes: integer (nullable = true)\n |-- department: string (nullable = true)\n |-- desk_id: string (nullable = true)\n |-- transfer_to: string (nullable = true)\n |-- event_time: timestamp (nullable = true)\n",
+    "facilities_schema_tree": "root\n |-- facility_id: string (nullable = true)\n |-- name: string (nullable = true)\n |-- city: string (nullable = true)\n |-- hospital_group: string (nullable = true)\n |-- type: string (nullable = true)\n |-- beds: integer (nullable = true)\n |-- latitude: double (nullable = true)\n |-- longitude: double (nullable = true)\n"
+  },
+  "avg_wait_by_city_df": [
+    {
+      "city": "Casablanca",
+      "care_count": 4039,
+      "sum_wait_minutes": 178940.0,
+      "avg_wait_minutes": 44.303
+    },
+    {
+      "city": "Rabat",
+      "care_count": 3110,
+      "sum_wait_minutes": 129851.0,
+      "avg_wait_minutes": 41.7527
+    },
+    {
+      "city": "Tanger",
+      "care_count": 2773,
+      "sum_wait_minutes": 102996.0,
+      "avg_wait_minutes": 37.1424
+    },
+    {
+      "city": "Marrakech",
+      "care_count": 2568,
+      "sum_wait_minutes": 99705.0,
+      "avg_wait_minutes": 38.8259
+    }
+  ],
+  "avg_wait_by_city_sql": [
+    {
+      "city": "Casablanca",
+      "care_count": 4039,
+      "sum_wait_minutes": 178940.0,
+      "avg_wait_minutes": 44.303
+    },
+    {
+      "city": "Rabat",
+      "care_count": 3110,
+      "sum_wait_minutes": 129851.0,
+      "avg_wait_minutes": 41.7527
+    },
+    {
+      "city": "Tanger",
+      "care_count": 2773,
+      "sum_wait_minutes": 102996.0,
+      "avg_wait_minutes": 37.1424
+    },
+    {
+      "city": "Marrakech",
+      "care_count": 2568,
+      "sum_wait_minutes": 99705.0,
+      "avg_wait_minutes": 38.8259
+    }
+  ],
+  "avg_wait_by_city_dedup": [
+    {
+      "city": "Casablanca",
+      "care_count": 3957,
+      "avg_wait_minutes": 44.3063
+    },
+    {
+      "city": "Rabat",
+      "care_count": 3049,
+      "avg_wait_minutes": 41.7232
+    },
+    {
+      "city": "Tanger",
+      "care_count": 2725,
+      "avg_wait_minutes": 37.1677
+    },
+    {
+      "city": "Marrakech",
+      "care_count": 2519,
+      "avg_wait_minutes": 38.8237
+    }
+  ],
+  "agg_by_city_and_facility_type": [
+    {
+      "city": "Casablanca",
+      "facility_type": "CENTRE_SANTE",
+      "care_count": 382,
+      "avg_wait_minutes": 40.9084,
+      "min_wait_minutes": 6,
+      "max_wait_minutes": 94
+    },
+    {
+      "city": "Casablanca",
+      "facility_type": "CHU",
+      "care_count": 1375,
+      "avg_wait_minutes": 48.8764,
+      "min_wait_minutes": 14,
+      "max_wait_minutes": 102
+    },
+    {
+      "city": "Casablanca",
+      "facility_type": "CLINIQUE",
+      "care_count": 999,
+      "avg_wait_minutes": 37.7497,
+      "min_wait_minutes": 4,
+      "max_wait_minutes": 90
+    },
+    {
+      "city": "Casablanca",
+      "facility_type": "HOPITAL_REGIONAL",
+      "care_count": 1283,
+      "avg_wait_minutes": 45.5152,
+      "min_wait_minutes": 11,
+      "max_wait_minutes": 99
+    },
+    {
+      "city": "Marrakech",
+      "facility_type": "CENTRE_SANTE",
+      "care_count": 370,
+      "avg_wait_minutes": 36.8351,
+      "min_wait_minutes": 2,
+      "max_wait_minutes": 89
+    },
+    {
+      "city": "Marrakech",
+      "facility_type": "CHU",
+      "care_count": 676,
+      "avg_wait_minutes": 42.6169,
+      "min_wait_minutes": 9,
+      "max_wait_minutes": 97
+    },
+    {
+      "city": "Marrakech",
+      "facility_type": "CLINIQUE",
+      "care_count": 701,
+      "avg_wait_minutes": 33.4237,
+      "min_wait_minutes": 2,
+      "max_wait_minutes": 87
+    },
+    {
+      "city": "Marrakech",
+      "facility_type": "HOPITAL_REGIONAL",
+      "care_count": 821,
+      "avg_wait_minutes": 41.2144,
+      "min_wait_minutes": 6,
+      "max_wait_minutes": 94
+    },
+    {
+      "city": "Rabat",
+      "facility_type": "CENTRE_SANTE",
+      "care_count": 394,
+      "avg_wait_minutes": 37.4416,
+      "min_wait_minutes": 3,
+      "max_wait_minutes": 91
+    },
+    {
+      "city": "Rabat",
+      "facility_type": "CHU",
+      "care_count": 1328,
+      "avg_wait_minutes": 45.1205,
+      "min_wait_minutes": 11,
+      "max_wait_minutes": 99
+    },
+    {
+      "city": "Rabat",
+      "facility_type": "CLINIQUE",
+      "care_count": 493,
+      "avg_wait_minutes": 34.3205,
+      "min_wait_minutes": 2,
+      "max_wait_minutes": 87
+    },
+    {
+      "city": "Rabat",
+      "facility_type": "HOPITAL_REGIONAL",
+      "care_count": 895,
+      "avg_wait_minutes": 42.7475,
+      "min_wait_minutes": 8,
+      "max_wait_minutes": 96
+    },
+    {
+      "city": "Tanger",
+      "facility_type": "CENTRE_SANTE",
+      "care_count": 532,
+      "avg_wait_minutes": 35.1278,
+      "min_wait_minutes": 2,
+      "max_wait_minutes": 88
+    },
+    {
+      "city": "Tanger",
+      "facility_type": "CHU",
+      "care_count": 683,
+      "avg_wait_minutes": 42.4671,
+      "min_wait_minutes": 8,
+      "max_wait_minutes": 96
+    },
+    {
+      "city": "Tanger",
+      "facility_type": "CLINIQUE",
+      "care_count": 719,
+      "avg_wait_minutes": 32.3241,
+      "min_wait_minutes": 2,
+      "max_wait_minutes": 86
+    },
+    {
+      "city": "Tanger",
+      "facility_type": "HOPITAL_REGIONAL",
+      "care_count": 839,
+      "avg_wait_minutes": 38.2145,
+      "min_wait_minutes": 5,
+      "max_wait_minutes": 93
+    }
+  ],
+  "wait_band_comparison": {
+    "care_started_rows": 12490,
+    "udf_vs_native_mismatches": 0,
+    "band_distribution": {
+      "court": 985,
+      "long": 4762,
+      "moyen": 6743
+    },
+    "udf_benchmark": {
+      "warmup_runs": 1,
+      "measured_runs": 5,
+      "runs_seconds": [
+        0.2909,
+        0.285,
+        0.2486,
+        0.2346,
+        0.2275
+      ],
+      "min_seconds": 0.2275,
+      "median_seconds": 0.2486,
+      "mean_seconds": 0.2573,
+      "max_seconds": 0.2909
+    },
+    "native_benchmark": {
+      "warmup_runs": 1,
+      "measured_runs": 5,
+      "runs_seconds": [
+        0.1334,
+        0.131,
+        0.1306,
+        0.1335,
+        0.1262
+      ],
+      "min_seconds": 0.1262,
+      "median_seconds": 0.131,
+      "mean_seconds": 0.1309,
+      "max_seconds": 0.1335
+    },
+    "native_speedup_vs_udf_median": 1.9
+  },
+  "self_join_wait_validation": {
+    "dedup_arrived_visits": 12250,
+    "dedup_care_started_visits": 12250,
+    "matched_visits": 12250,
+    "exact_matches": 12250,
+    "mismatches": 0,
+    "min_abs_diff_minutes": 0.0,
+    "max_abs_diff_minutes": 0.0,
+    "mean_abs_diff_minutes": 0.0
+  },
+  "deduplication_and_silver": {
+    "rows_before": 50000,
+    "rows_after": 49000,
+    "duplicates_removed": 1000,
+    "duplicates_removed_pct": 2.0,
+    "conflicting_duplicate_groups": 0,
+    "parquet_write_seconds": 3.198,
+    "silver_readback_count": 49000,
+    "silver_partition_cities": [
+      "Casablanca",
+      "Marrakech",
+      "Rabat",
+      "Tanger"
+    ]
+  },
+  "explain_analysis": {
+    "physical_join_strategy": "BroadcastHashJoin",
+    "auto_broadcast_threshold_bytes": "10485760b",
+    "explain_file": "/workspace/reports/evidence/partie3_explain_plan.txt"
+  },
+  "rdd_vs_dataframe_benchmark": {
+    "task": "Read s3a://lake/bronze/history/urgences_history.jsonl, filter CARE_STARTED, compute count & avg wait_minutes by city",
+    "rdd_benchmark": {
+      "warmup_runs": 1,
+      "measured_runs": 5,
+      "runs_seconds": [
+        0.3966,
+        0.3506,
+        0.3588,
+        0.363,
+        0.3472
+      ],
+      "min_seconds": 0.3472,
+      "median_seconds": 0.3588,
+      "mean_seconds": 0.3632,
+      "max_seconds": 0.3966
+    },
+    "dataframe_benchmark": {
+      "warmup_runs": 1,
+      "measured_runs": 5,
+      "runs_seconds": [
+        0.2932,
+        0.3003,
+        0.3133,
+        0.2764,
+        0.2329
+      ],
+      "min_seconds": 0.2329,
+      "median_seconds": 0.2932,
+      "mean_seconds": 0.2832,
+      "max_seconds": 0.3133
+    },
+    "dataframe_speedup_vs_rdd_median": 1.22
+  },
+  "total_script_elapsed_seconds": 29.9282
+}

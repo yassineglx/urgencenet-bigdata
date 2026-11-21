@@ -1,0 +1,402 @@
+[
+  {
+    "facility_id": "F-001",
+    "name": "CHU Synthétique Tanger Nord",
+    "city": "Tanger",
+    "hospital_group": "GHT-Nord",
+    "type": "CHU",
+    "beds": 560,
+    "latitude": 35.7595,
+    "longitude": -5.834
+  },
+  {
+    "facility_id": "F-002",
+    "name": "Hôpital Régional Synthétique Détroit",
+    "city": "Tanger",
+    "hospital_group": "GHT-Nord",
+    "type": "HOPITAL_REGIONAL",
+    "beds": 280,
+    "latitude": 35.7712,
+    "longitude": -5.8124
+  },
+  {
+    "facility_id": "F-003",
+    "name": "Hôpital Régional Synthétique Malabata",
+    "city": "Tanger",
+    "hospital_group": "GHT-Nord",
+    "type": "HOPITAL_REGIONAL",
+    "beds": 240,
+    "latitude": 35.7784,
+    "longitude": -5.7768
+  },
+  {
+    "facility_id": "F-004",
+    "name": "Clinique UrgenceNet Tanger Centre",
+    "city": "Tanger",
+    "hospital_group": "GHT-Nord",
+    "type": "CLINIQUE",
+    "beds": 115,
+    "latitude": 35.7673,
+    "longitude": -5.8031
+  },
+  {
+    "facility_id": "F-005",
+    "name": "Clinique UrgenceNet Cap Spartel",
+    "city": "Tanger",
+    "hospital_group": "GHT-Nord",
+    "type": "CLINIQUE",
+    "beds": 95,
+    "latitude": 35.7819,
+    "longitude": -5.8542
+  },
+  {
+    "facility_id": "F-006",
+    "name": "Clinique UrgenceNet Boukhalef",
+    "city": "Tanger",
+    "hospital_group": "GHT-Nord",
+    "type": "CLINIQUE",
+    "beds": 80,
+    "latitude": 35.7368,
+    "longitude": -5.8781
+  },
+  {
+    "facility_id": "F-007",
+    "name": "Centre de Santé Synthétique Beni Makada",
+    "city": "Tanger",
+    "hospital_group": "GHT-Nord",
+    "type": "CENTRE_SANTE",
+    "beds": 32,
+    "latitude": 35.7441,
+    "longitude": -5.8229
+  },
+  {
+    "facility_id": "F-008",
+    "name": "Centre de Santé Synthétique Mesnana",
+    "city": "Tanger",
+    "hospital_group": "GHT-Nord",
+    "type": "CENTRE_SANTE",
+    "beds": 28,
+    "latitude": 35.7489,
+    "longitude": -5.8495
+  },
+  {
+    "facility_id": "F-009",
+    "name": "Centre de Santé Synthétique Charf",
+    "city": "Tanger",
+    "hospital_group": "GHT-Nord",
+    "type": "CENTRE_SANTE",
+    "beds": 24,
+    "latitude": 35.7604,
+    "longitude": -5.7926
+  },
+  {
+    "facility_id": "F-010",
+    "name": "Centre de Santé Synthétique Gzenaya",
+    "city": "Tanger",
+    "hospital_group": "GHT-Nord",
+    "type": "CENTRE_SANTE",
+    "beds": 26,
+    "latitude": 35.7215,
+    "longitude": -5.8934
+  },
+  {
+    "facility_id": "F-011",
+    "name": "CHU Synthétique Casablanca Atlantique",
+    "city": "Casablanca",
+    "hospital_group": "GHT-Atlantique",
+    "type": "CHU",
+    "beds": 780,
+    "latitude": 33.5731,
+    "longitude": -7.5898
+  },
+  {
+    "facility_id": "F-012",
+    "name": "Hôpital Régional Synthétique Casablanca Centre",
+    "city": "Casablanca",
+    "hospital_group": "GHT-Atlantique",
+    "type": "HOPITAL_REGIONAL",
+    "beds": 340,
+    "latitude": 33.5869,
+    "longitude": -7.6114
+  },
+  {
+    "facility_id": "F-013",
+    "name": "CHU Synthétique Casablanca Sud",
+    "city": "Casablanca",
+    "hospital_group": "GHT-Atlantique",
+    "type": "CHU",
+    "beds": 620,
+    "latitude": 33.5418,
+    "longitude": -7.6382
+  },
+  {
+    "facility_id": "F-014",
+    "name": "Hôpital Régional Synthétique Ain Sebaa",
+    "city": "Casablanca",
+    "hospital_group": "GHT-Atlantique",
+    "type": "HOPITAL_REGIONAL",
+    "beds": 290,
+    "latitude": 33.6062,
+    "longitude": -7.5347
+  },
+  {
+    "facility_id": "F-015",
+    "name": "Hôpital Régional Synthétique Sidi Bernoussi",
+    "city": "Casablanca",
+    "hospital_group": "GHT-Atlantique",
+    "type": "HOPITAL_REGIONAL",
+    "beds": 265,
+    "latitude": 33.6114,
+    "longitude": -7.5091
+  },
+  {
+    "facility_id": "F-016",
+    "name": "Clinique UrgenceNet Anfa",
+    "city": "Casablanca",
+    "hospital_group": "GHT-Atlantique",
+    "type": "CLINIQUE",
+    "beds": 140,
+    "latitude": 33.5912,
+    "longitude": -7.6518
+  },
+  {
+    "facility_id": "F-017",
+    "name": "Clinique UrgenceNet Maarif",
+    "city": "Casablanca",
+    "hospital_group": "GHT-Atlantique",
+    "type": "CLINIQUE",
+    "beds": 120,
+    "latitude": 33.5784,
+    "longitude": -7.6345
+  },
+  {
+    "facility_id": "F-018",
+    "name": "Clinique UrgenceNet Californie",
+    "city": "Casablanca",
+    "hospital_group": "GHT-Atlantique",
+    "type": "CLINIQUE",
+    "beds": 110,
+    "latitude": 33.5491,
+    "longitude": -7.6193
+  },
+  {
+    "facility_id": "F-019",
+    "name": "Clinique UrgenceNet Roches Noires",
+    "city": "Casablanca",
+    "hospital_group": "GHT-Atlantique",
+    "type": "CLINIQUE",
+    "beds": 90,
+    "latitude": 33.5964,
+    "longitude": -7.5752
+  },
+  {
+    "facility_id": "F-020",
+    "name": "Centre de Santé Synthétique Hay Mohammadi",
+    "city": "Casablanca",
+    "hospital_group": "GHT-Atlantique",
+    "type": "CENTRE_SANTE",
+    "beds": 38,
+    "latitude": 33.5886,
+    "longitude": -7.5613
+  },
+  {
+    "facility_id": "F-021",
+    "name": "Centre de Santé Synthétique Sidi Moumen",
+    "city": "Casablanca",
+    "hospital_group": "GHT-Atlantique",
+    "type": "CENTRE_SANTE",
+    "beds": 34,
+    "latitude": 33.5752,
+    "longitude": -7.5236
+  },
+  {
+    "facility_id": "F-022",
+    "name": "Centre de Santé Synthétique Hay Hassani",
+    "city": "Casablanca",
+    "hospital_group": "GHT-Atlantique",
+    "type": "CENTRE_SANTE",
+    "beds": 36,
+    "latitude": 33.5608,
+    "longitude": -7.6694
+  },
+  {
+    "facility_id": "F-023",
+    "name": "CHU Synthétique Rabat Bouregreg",
+    "city": "Rabat",
+    "hospital_group": "GHT-Atlantique",
+    "type": "CHU",
+    "beds": 680,
+    "latitude": 34.0209,
+    "longitude": -6.8416
+  },
+  {
+    "facility_id": "F-024",
+    "name": "Hôpital Régional Synthétique Agdal",
+    "city": "Rabat",
+    "hospital_group": "GHT-Atlantique",
+    "type": "HOPITAL_REGIONAL",
+    "beds": 270,
+    "latitude": 33.9985,
+    "longitude": -6.8498
+  },
+  {
+    "facility_id": "F-025",
+    "name": "Hôpital Régional Synthétique Yacoub El Mansour",
+    "city": "Rabat",
+    "hospital_group": "GHT-Atlantique",
+    "type": "HOPITAL_REGIONAL",
+    "beds": 235,
+    "latitude": 33.9891,
+    "longitude": -6.8742
+  },
+  {
+    "facility_id": "F-026",
+    "name": "Clinique UrgenceNet Hay Riad",
+    "city": "Rabat",
+    "hospital_group": "GHT-Atlantique",
+    "type": "CLINIQUE",
+    "beds": 130,
+    "latitude": 33.9614,
+    "longitude": -6.8689
+  },
+  {
+    "facility_id": "F-027",
+    "name": "Clinique UrgenceNet Souissi",
+    "city": "Rabat",
+    "hospital_group": "GHT-Atlantique",
+    "type": "CLINIQUE",
+    "beds": 105,
+    "latitude": 33.9746,
+    "longitude": -6.8321
+  },
+  {
+    "facility_id": "F-028",
+    "name": "Centre de Santé Synthétique Hassan",
+    "city": "Rabat",
+    "hospital_group": "GHT-Atlantique",
+    "type": "CENTRE_SANTE",
+    "beds": 30,
+    "latitude": 34.0182,
+    "longitude": -6.8264
+  },
+  {
+    "facility_id": "F-029",
+    "name": "Centre de Santé Synthétique Akkari",
+    "city": "Rabat",
+    "hospital_group": "GHT-Atlantique",
+    "type": "CENTRE_SANTE",
+    "beds": 26,
+    "latitude": 34.0067,
+    "longitude": -6.8615
+  },
+  {
+    "facility_id": "F-030",
+    "name": "Centre de Santé Synthétique Takaddoum",
+    "city": "Rabat",
+    "hospital_group": "GHT-Atlantique",
+    "type": "CENTRE_SANTE",
+    "beds": 28,
+    "latitude": 33.9869,
+    "longitude": -6.8147
+  },
+  {
+    "facility_id": "F-031",
+    "name": "CHU Synthétique Rabat Universitaire Sud",
+    "city": "Rabat",
+    "hospital_group": "GHT-Atlantique",
+    "type": "CHU",
+    "beds": 590,
+    "latitude": 33.9814,
+    "longitude": -6.8543
+  },
+  {
+    "facility_id": "F-032",
+    "name": "CHU Synthétique Marrakech Atlas",
+    "city": "Marrakech",
+    "hospital_group": "GHT-Sud",
+    "type": "CHU",
+    "beds": 610,
+    "latitude": 31.6295,
+    "longitude": -7.9811
+  },
+  {
+    "facility_id": "F-033",
+    "name": "Hôpital Régional Synthétique Gueliz",
+    "city": "Marrakech",
+    "hospital_group": "GHT-Sud",
+    "type": "HOPITAL_REGIONAL",
+    "beds": 260,
+    "latitude": 31.6358,
+    "longitude": -8.0104
+  },
+  {
+    "facility_id": "F-034",
+    "name": "Hôpital Régional Synthétique Menara",
+    "city": "Marrakech",
+    "hospital_group": "GHT-Sud",
+    "type": "HOPITAL_REGIONAL",
+    "beds": 225,
+    "latitude": 31.6184,
+    "longitude": -8.0276
+  },
+  {
+    "facility_id": "F-035",
+    "name": "Clinique UrgenceNet Hivernage",
+    "city": "Marrakech",
+    "hospital_group": "GHT-Sud",
+    "type": "CLINIQUE",
+    "beds": 115,
+    "latitude": 31.6237,
+    "longitude": -8.0062
+  },
+  {
+    "facility_id": "F-036",
+    "name": "Clinique UrgenceNet Palmeraie",
+    "city": "Marrakech",
+    "hospital_group": "GHT-Sud",
+    "type": "CLINIQUE",
+    "beds": 95,
+    "latitude": 31.6642,
+    "longitude": -7.9685
+  },
+  {
+    "facility_id": "F-037",
+    "name": "Clinique UrgenceNet Targa",
+    "city": "Marrakech",
+    "hospital_group": "GHT-Sud",
+    "type": "CLINIQUE",
+    "beds": 85,
+    "latitude": 31.6491,
+    "longitude": -8.0468
+  },
+  {
+    "facility_id": "F-038",
+    "name": "Centre de Santé Synthétique Daoudiate",
+    "city": "Marrakech",
+    "hospital_group": "GHT-Sud",
+    "type": "CENTRE_SANTE",
+    "beds": 30,
+    "latitude": 31.6486,
+    "longitude": -7.9912
+  },
+  {
+    "facility_id": "F-039",
+    "name": "Centre de Santé Synthétique Sidi Youssef",
+    "city": "Marrakech",
+    "hospital_group": "GHT-Sud",
+    "type": "CENTRE_SANTE",
+    "beds": 25,
+    "latitude": 31.6139,
+    "longitude": -7.9694
+  },
+  {
+    "facility_id": "F-040",
+    "name": "Centre de Santé Synthétique Mhamid",
+    "city": "Marrakech",
+    "hospital_group": "GHT-Sud",
+    "type": "CENTRE_SANTE",
+    "beds": 28,
+    "latitude": 31.5994,
+    "longitude": -8.0341
+  }
+]

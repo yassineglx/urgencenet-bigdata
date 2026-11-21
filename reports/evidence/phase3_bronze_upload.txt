@@ -1,0 +1,10 @@
+[2026-11-21 12:52:02 UTC]  13MiB STANDARD bronze/history/urgences_history.jsonl
+[2026-11-21 12:44:16 UTC]     0B STANDARD silver/urgences_history/_SUCCESS
+[2026-11-21 12:44:15 UTC] 121KiB STANDARD silver/urgences_history/city=Casablanca/part-00000-67ce9aab-f2d4-4068-a6b5-883f7889db5f.c000.snappy.parquet
+[2026-11-21 12:44:15 UTC] 181KiB STANDARD silver/urgences_history/city=Casablanca/part-00001-67ce9aab-f2d4-4068-a6b5-883f7889db5f.c000.snappy.parquet
+[2026-11-21 12:44:15 UTC]  77KiB STANDARD silver/urgences_history/city=Marrakech/part-00000-67ce9aab-f2d4-4068-a6b5-883f7889db5f.c000.snappy.parquet
+[2026-11-21 12:44:15 UTC] 118KiB STANDARD silver/urgences_history/city=Marrakech/part-00001-67ce9aab-f2d4-4068-a6b5-883f7889db5f.c000.snappy.parquet
+[2026-11-21 12:44:15 UTC]  92KiB STANDARD silver/urgences_history/city=Rabat/part-00000-67ce9aab-f2d4-4068-a6b5-883f7889db5f.c000.snappy.parquet
+[2026-11-21 12:44:15 UTC] 141KiB STANDARD silver/urgences_history/city=Rabat/part-00001-67ce9aab-f2d4-4068-a6b5-883f7889db5f.c000.snappy.parquet
+[2026-11-21 12:44:15 UTC]  83KiB STANDARD silver/urgences_history/city=Tanger/part-00000-67ce9aab-f2d4-4068-a6b5-883f7889db5f.c000.snappy.parquet
+[2026-11-21 12:44:15 UTC] 127KiB STANDARD silver/urgences_history/city=Tanger/part-00001-67ce9aab-f2d4-4068-a6b5-883f7889db5f.c000.snappy.parquet

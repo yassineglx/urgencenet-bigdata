@@ -1,0 +1,1467 @@
+{
+  "UrgenceNet-Part3-DataFrames": {
+    "appId": "app-20261121123119-0002",
+    "totalJobs": 112,
+    "totalStages": 205,
+    "totalSqlExecutions": 37,
+    "jobs": [
+      {
+        "jobId": 0,
+        "description": "Part3-Q1: Validate explicit schema reads (events + facilities)",
+        "stageIds": [
+          0
+        ],
+        "numStages": 1,
+        "numTasks": 4,
+        "shuffleWriteBytes": 236,
+        "shuffleReadBytes": 0
+      },
+      {
+        "jobId": 1,
+        "description": "Part3-Q1: Validate explicit schema reads (events + facilities)",
+        "stageIds": [
+          1,
+          2
+        ],
+        "numStages": 2,
+        "numTasks": 5,
+        "shuffleWriteBytes": 0,
+        "shuffleReadBytes": 236
+      },
+      {
+        "jobId": 2,
+        "description": "Part3-Q1: Validate explicit schema reads (events + facilities)",
+        "stageIds": [
+          3
+        ],
+        "numStages": 1,
+        "numTasks": 1,
+        "shuffleWriteBytes": 59,
+        "shuffleReadBytes": 0
+      },
+      {
+        "jobId": 3,
+        "description": "Part3-Q1: Validate explicit schema reads (events + facilities)",
+        "stageIds": [
+          5,
+          4
+        ],
+        "numStages": 2,
+        "numTasks": 2,
+        "shuffleWriteBytes": 0,
+        "shuffleReadBytes": 59
+      },
+      {
+        "jobId": 4,
+        "description": "Part3-Q1: Validate explicit schema reads (events + facilities)",
+        "stageIds": [
+          6
+        ],
+        "numStages": 1,
+        "numTasks": 4,
+        "shuffleWriteBytes": 224,
+        "shuffleReadBytes": 0
+      },
+      {
+        "jobId": 5,
+        "description": "Part3-Q1: Validate explicit schema reads (events + facilities)",
+        "stageIds": [
+          7,
+          8
+        ],
+        "numStages": 2,
+        "numTasks": 5,
+        "shuffleWriteBytes": 0,
+        "shuffleReadBytes": 224
+      },
+      {
+        "jobId": 6,
+        "description": "Part3-Q2a: Avg wait_minutes per city (DataFrame API)",
+        "stageIds": [
+          9
+        ],
+        "numStages": 1,
+        "numTasks": 4,
+        "shuffleWriteBytes": 1267,
+        "shuffleReadBytes": 0
+      },
+      {
+        "jobId": 7,
+        "description": "Part3-Q2a: Avg wait_minutes per city (DataFrame API)",
+        "stageIds": [
+          10,
+          11
+        ],
+        "numStages": 2,
+        "numTasks": 5,
+        "shuffleWriteBytes": 0,
+        "shuffleReadBytes": 1267
+      },
+      {
+        "jobId": 8,
+        "description": "Part3-Q2a: Avg wait_minutes per city (DataFrame API)",
+        "stageIds": [
+          12,
+          13
+        ],
+        "numStages": 2,
+        "numTasks": 5,
+        "shuffleWriteBytes": 364,
+        "shuffleReadBytes": 1267
+      },
+      {
+        "jobId": 9,
+        "description": "Part3-Q2a: Avg wait_minutes per city (DataFrame API)",
+        "stageIds": [
+          15,
+          16,
+          14
+        ],
+        "numStages": 3,
+        "numTasks": 6,
+        "shuffleWriteBytes": 0,
+        "shuffleReadBytes": 364
+      },
+      {
+        "jobId": 10,
+        "description": "Part3-Q2b: Avg wait_minutes per city (Spark SQL)",
+        "stageIds": [
+          17
+        ],
+        "numStages": 1,
+        "numTasks": 4,
+        "shuffleWriteBytes": 1267,
+        "shuffleReadBytes": 0
+      },
+      {
+        "jobId": 11,
+        "description": "Part3-Q2b: Avg wait_minutes per city (Spark SQL)",
+        "stageIds": [
+          19,
+          18
+        ],
+        "numStages": 2,
+        "numTasks": 5,
+        "shuffleWriteBytes": 0,
+        "shuffleReadBytes": 1267
+      },
+      {
+        "jobId": 12,
+        "description": "Part3-Q2b: Avg wait_minutes per city (Spark SQL)",
+        "stageIds": [
+          20,
+          21
+        ],
+        "numStages": 2,
+        "numTasks": 5,
+        "shuffleWriteBytes": 364,
+        "shuffleReadBytes": 1267
+      },
+      {
+        "jobId": 13,
+        "description": "Part3-Q2b: Avg wait_minutes per city (Spark SQL)",
+        "stageIds": [
+          24,
+          22,
+          23
+        ],
+        "numStages": 3,
+        "numTasks": 6,
+        "shuffleWriteBytes": 0,
+        "shuffleReadBytes": 364
+      },
+      {
+        "jobId": 14,
+        "description": "Part3-Q3: Join events x facilities + aggregate by city and type",
+        "stageIds": [
+          25
+        ],
+        "numStages": 1,
+        "numTasks": 1,
+        "shuffleWriteBytes": 0,
+        "shuffleReadBytes": 0
+      },
+      {
+        "jobId": 15,
+        "description": "Part3-Q3: Join events x facilities + aggregate by city and type",
+        "stageIds": [
+          26
+        ],
+        "numStages": 1,
+        "numTasks": 4,
+        "shuffleWriteBytes": 4987,
+        "shuffleReadBytes": 0
+      },
+      {
+        "jobId": 16,
+        "description": "Part3-Q3: Join events x facilities + aggregate by city and type",
+        "stageIds": [
+          27,
+          28
+        ],
+        "numStages": 2,
+        "numTasks": 5,
+        "shuffleWriteBytes": 0,
+        "shuffleReadBytes": 4987
+      },
+      {
+        "jobId": 17,
+        "description": "Part3-Q3: Join events x facilities + aggregate by city and type",
+        "stageIds": [
+          30,
+          29
+        ],
+        "numStages": 2,
+        "numTasks": 5,
+        "shuffleWriteBytes": 1318,
+        "shuffleReadBytes": 4987
+      },
+      {
+        "jobId": 18,
+        "description": "Part3-Q3: Join events x facilities + aggregate by city and type",
+        "stageIds": [
+          33,
+          31,
+          32
+        ],
+        "numStages": 3,
+        "numTasks": 6,
+        "shuffleWriteBytes": 0,
+        "shuffleReadBytes": 1318
+      },
+      {
+        "jobId": 19,
+        "description": "Part3-Q4: Materialize CARE_STARTED cache for UDF vs native comparison",
+        "stageIds": [
+          34
+        ],
+        "numStages": 1,
+        "numTasks": 4,
+        "shuffleWriteBytes": 0,
+        "shuffleReadBytes": 0
+      },
+      {
+        "jobId": 20,
+        "description": "Part3-Q4: Materialize CARE_STARTED cache for UDF vs native comparison",
+        "stageIds": [
+          35
+        ],
+        "numStages": 1,
+        "numTasks": 4,
+        "shuffleWriteBytes": 236,
+        "shuffleReadBytes": 0
+      },
+      {
+        "jobId": 21,
+        "description": "Part3-Q4: Materialize CARE_STARTED cache for UDF vs native comparison",
+        "stageIds": [
+          37,
+          36
+        ],
+        "numStages": 2,
+        "numTasks": 5,
+        "shuffleWriteBytes": 0,
+        "shuffleReadBytes": 236
+      },
+      {
+        "jobId": 22,
+        "description": "Part3-Q4: Verify exact equivalence between UDF and native when/otherwise",
+        "stageIds": [
+          38
+        ],
+        "numStages": 1,
+        "numTasks": 4,
+        "shuffleWriteBytes": 224,
+        "shuffleReadBytes": 0
+      },
+      {
+        "jobId": 23,
+        "description": "Part3-Q4: Verify exact equivalence between UDF and native when/otherwise",
+        "stageIds": [
+          39,
+          40
+        ],
+        "numStages": 2,
+        "numTasks": 5,
+        "shuffleWriteBytes": 0,
+        "shuffleReadBytes": 224
+      },
+      {
+        "jobId": 24,
+        "description": "Part3-Q4: Verify exact equivalence between UDF and native when/otherwise",
+        "stageIds": [
+          41
+        ],
+        "numStages": 1,
+        "numTasks": 4,
+        "shuffleWriteBytes": 861,
+        "shuffleReadBytes": 0
+      },
+      {
+        "jobId": 25,
+        "description": "Part3-Q4: Verify exact equivalence between UDF and native when/otherwise",
+        "stageIds": [
+          42,
+          43
+        ],
+        "numStages": 2,
+        "numTasks": 5,
+        "shuffleWriteBytes": 0,
+        "shuffleReadBytes": 861
+      },
+      {
+        "jobId": 26,
+        "description": "Part3-Q4: Verify exact equivalence between UDF and native when/otherwise",
+        "stageIds": [
+          45,
+          44
+        ],
+        "numStages": 2,
+        "numTasks": 5,
+        "shuffleWriteBytes": 216,
+        "shuffleReadBytes": 861
+      },
+      {
+        "jobId": 27,
+        "description": "Part3-Q4: Verify exact equivalence between UDF and native when/otherwise",
+        "stageIds": [
+          48,
+          46,
+          47
+        ],
+        "numStages": 3,
+        "numTasks": 6,
+        "shuffleWriteBytes": 0,
+        "shuffleReadBytes": 216
+      },
+      {
+        "jobId": 28,
+        "description": "Part3-Q4-Bench-UDF: Python UDF wait_band repeated timing",
+        "stageIds": [
+          49
+        ],
+        "numStages": 1,
+        "numTasks": 4,
+        "shuffleWriteBytes": 861,
+        "shuffleReadBytes": 0
+      },
+      {
+        "jobId": 29,
+        "description": "Part3-Q4-Bench-UDF: Python UDF wait_band repeated timing",
+        "stageIds": [
+          51,
+          50
+        ],
+        "numStages": 2,
+        "numTasks": 5,
+        "shuffleWriteBytes": 0,
+        "shuffleReadBytes": 861
+      },
+      {
+        "jobId": 30,
+        "description": "Part3-Q4-Bench-UDF: Python UDF wait_band repeated timing",
+        "stageIds": [
+          52
+        ],
+        "numStages": 1,
+        "numTasks": 4,
+        "shuffleWriteBytes": 861,
+        "shuffleReadBytes": 0
+      },
+      {
+        "jobId": 31,
+        "description": "Part3-Q4-Bench-UDF: Python UDF wait_band repeated timing",
+        "stageIds": [
+          53,
+          54
+        ],
+        "numStages": 2,
+        "numTasks": 5,
+        "shuffleWriteBytes": 0,
+        "shuffleReadBytes": 861
+      },
+      {
+        "jobId": 32,
+        "description": "Part3-Q4-Bench-UDF: Python UDF wait_band repeated timing",
+        "stageIds": [
+          55
+        ],
+        "numStages": 1,
+        "numTasks": 4,
+        "shuffleWriteBytes": 861,
+        "shuffleReadBytes": 0
+      },
+      {
+        "jobId": 33,
+        "description": "Part3-Q4-Bench-UDF: Python UDF wait_band repeated timing",
+        "stageIds": [
+          56,
+          57
+        ],
+        "numStages": 2,
+        "numTasks": 5,
+        "shuffleWriteBytes": 0,
+        "shuffleReadBytes": 861
+      },
+      {
+        "jobId": 34,
+        "description": "Part3-Q4-Bench-UDF: Python UDF wait_band repeated timing",
+        "stageIds": [
+          58
+        ],
+        "numStages": 1,
+        "numTasks": 4,
+        "shuffleWriteBytes": 861,
+        "shuffleReadBytes": 0
+      },
+      {
+        "jobId": 35,
+        "description": "Part3-Q4-Bench-UDF: Python UDF wait_band repeated timing",
+        "stageIds": [
+          60,
+          59
+        ],
+        "numStages": 2,
+        "numTasks": 5,
+        "shuffleWriteBytes": 0,
+        "shuffleReadBytes": 861
+      },
+      {
+        "jobId": 36,
+        "description": "Part3-Q4-Bench-UDF: Python UDF wait_band repeated timing",
+        "stageIds": [
+          61
+        ],
+        "numStages": 1,
+        "numTasks": 4,
+        "shuffleWriteBytes": 861,
+        "shuffleReadBytes": 0
+      },
+      {
+        "jobId": 37,
+        "description": "Part3-Q4-Bench-UDF: Python UDF wait_band repeated timing",
+        "stageIds": [
+          63,
+          62
+        ],
+        "numStages": 2,
+        "numTasks": 5,
+        "shuffleWriteBytes": 0,
+        "shuffleReadBytes": 861
+      },
+      {
+        "jobId": 38,
+        "description": "Part3-Q4-Bench-UDF: Python UDF wait_band repeated timing",
+        "stageIds": [
+          64
+        ],
+        "numStages": 1,
+        "numTasks": 4,
+        "shuffleWriteBytes": 861,
+        "shuffleReadBytes": 0
+      },
+      {
+        "jobId": 39,
+        "description": "Part3-Q4-Bench-UDF: Python UDF wait_band repeated timing",
+        "stageIds": [
+          66,
+          65
+        ],
+        "numStages": 2,
+        "numTasks": 5,
+        "shuffleWriteBytes": 0,
+        "shuffleReadBytes": 861
+      },
+      {
+        "jobId": 40,
+        "description": "Part3-Q4-Bench-Native: Catalyst when/otherwise repeated timing",
+        "stageIds": [
+          67
+        ],
+        "numStages": 1,
+        "numTasks": 4,
+        "shuffleWriteBytes": 861,
+        "shuffleReadBytes": 0
+      },
+      {
+        "jobId": 41,
+        "description": "Part3-Q4-Bench-Native: Catalyst when/otherwise repeated timing",
+        "stageIds": [
+          68,
+          69
+        ],
+        "numStages": 2,
+        "numTasks": 5,
+        "shuffleWriteBytes": 0,
+        "shuffleReadBytes": 861
+      },
+      {
+        "jobId": 42,
+        "description": "Part3-Q4-Bench-Native: Catalyst when/otherwise repeated timing",
+        "stageIds": [
+          70
+        ],
+        "numStages": 1,
+        "numTasks": 4,
+        "shuffleWriteBytes": 861,
+        "shuffleReadBytes": 0
+      },
+      {
+        "jobId": 43,
+        "description": "Part3-Q4-Bench-Native: Catalyst when/otherwise repeated timing",
+        "stageIds": [
+          71,
+          72
+        ],
+        "numStages": 2,
+        "numTasks": 5,
+        "shuffleWriteBytes": 0,
+        "shuffleReadBytes": 861
+      },
+      {
+        "jobId": 44,
+        "description": "Part3-Q4-Bench-Native: Catalyst when/otherwise repeated timing",
+        "stageIds": [
+          73
+        ],
+        "numStages": 1,
+        "numTasks": 4,
+        "shuffleWriteBytes": 861,
+        "shuffleReadBytes": 0
+      },
+      {
+        "jobId": 45,
+        "description": "Part3-Q4-Bench-Native: Catalyst when/otherwise repeated timing",
+        "stageIds": [
+          74,
+          75
+        ],
+        "numStages": 2,
+        "numTasks": 5,
+        "shuffleWriteBytes": 0,
+        "shuffleReadBytes": 861
+      },
+      {
+        "jobId": 46,
+        "description": "Part3-Q4-Bench-Native: Catalyst when/otherwise repeated timing",
+        "stageIds": [
+          76
+        ],
+        "numStages": 1,
+        "numTasks": 4,
+        "shuffleWriteBytes": 861,
+        "shuffleReadBytes": 0
+      },
+      {
+        "jobId": 47,
+        "description": "Part3-Q4-Bench-Native: Catalyst when/otherwise repeated timing",
+        "stageIds": [
+          78,
+          77
+        ],
+        "numStages": 2,
+        "numTasks": 5,
+        "shuffleWriteBytes": 0,
+        "shuffleReadBytes": 861
+      },
+      {
+        "jobId": 48,
+        "description": "Part3-Q4-Bench-Native: Catalyst when/otherwise repeated timing",
+        "stageIds": [
+          79
+        ],
+        "numStages": 1,
+        "numTasks": 4,
+        "shuffleWriteBytes": 861,
+        "shuffleReadBytes": 0
+      },
+      {
+        "jobId": 49,
+        "description": "Part3-Q4-Bench-Native: Catalyst when/otherwise repeated timing",
+        "stageIds": [
+          81,
+          80
+        ],
+        "numStages": 2,
+        "numTasks": 5,
+        "shuffleWriteBytes": 0,
+        "shuffleReadBytes": 861
+      },
+      {
+        "jobId": 50,
+        "description": "Part3-Q4-Bench-Native: Catalyst when/otherwise repeated timing",
+        "stageIds": [
+          82
+        ],
+        "numStages": 1,
+        "numTasks": 4,
+        "shuffleWriteBytes": 861,
+        "shuffleReadBytes": 0
+      },
+      {
+        "jobId": 51,
+        "description": "Part3-Q4-Bench-Native: Catalyst when/otherwise repeated timing",
+        "stageIds": [
+          84,
+          83
+        ],
+        "numStages": 2,
+        "numTasks": 5,
+        "shuffleWriteBytes": 0,
+        "shuffleReadBytes": 861
+      },
+      {
+        "jobId": 52,
+        "description": "Part3-Q6a: Audit duplicate payload consistency before dropDuplicates",
+        "stageIds": [
+          85
+        ],
+        "numStages": 1,
+        "numTasks": 4,
+        "shuffleWriteBytes": 2723528,
+        "shuffleReadBytes": 0
+      },
+      {
+        "jobId": 53,
+        "description": "Part3-Q6a: Audit duplicate payload consistency before dropDuplicates",
+        "stageIds": [
+          86,
+          87
+        ],
+        "numStages": 2,
+        "numTasks": 6,
+        "shuffleWriteBytes": 585481,
+        "shuffleReadBytes": 2723528
+      },
+      {
+        "jobId": 54,
+        "description": "Part3-Q6a: Audit duplicate payload consistency before dropDuplicates",
+        "stageIds": [
+          88,
+          89,
+          90
+        ],
+        "numStages": 3,
+        "numTasks": 7,
+        "shuffleWriteBytes": 56,
+        "shuffleReadBytes": 585481
+      },
+      {
+        "jobId": 55,
+        "description": "Part3-Q6a: Audit duplicate payload consistency before dropDuplicates",
+        "stageIds": [
+          93,
+          94,
+          91,
+          92
+        ],
+        "numStages": 4,
+        "numTasks": 8,
+        "shuffleWriteBytes": 0,
+        "shuffleReadBytes": 56
+      },
+      {
+        "jobId": 56,
+        "description": "Part3-Q6b: Count rows after dropDuplicates(['visit_id', 'status'])",
+        "stageIds": [
+          95
+        ],
+        "numStages": 1,
+        "numTasks": 4,
+        "shuffleWriteBytes": 553593,
+        "shuffleReadBytes": 0
+      },
+      {
+        "jobId": 57,
+        "description": "Part3-Q6b: Count rows after dropDuplicates(['visit_id', 'status'])",
+        "stageIds": [
+          96,
+          97
+        ],
+        "numStages": 2,
+        "numTasks": 5,
+        "shuffleWriteBytes": 59,
+        "shuffleReadBytes": 553593
+      },
+      {
+        "jobId": 58,
+        "description": "Part3-Q6b: Count rows after dropDuplicates(['visit_id', 'status'])",
+        "stageIds": [
+          99,
+          100,
+          98
+        ],
+        "numStages": 3,
+        "numTasks": 6,
+        "shuffleWriteBytes": 0,
+        "shuffleReadBytes": 59
+      },
+      {
+        "jobId": 59,
+        "description": "Part3-Q6c: Avg wait_minutes per city after deduplication",
+        "stageIds": [
+          101
+        ],
+        "numStages": 1,
+        "numTasks": 4,
+        "shuffleWriteBytes": 221983,
+        "shuffleReadBytes": 0
+      },
+      {
+        "jobId": 60,
+        "description": "Part3-Q6c: Avg wait_minutes per city after deduplication",
+        "stageIds": [
+          102,
+          103
+        ],
+        "numStages": 2,
+        "numTasks": 5,
+        "shuffleWriteBytes": 320,
+        "shuffleReadBytes": 221983
+      },
+      {
+        "jobId": 61,
+        "description": "Part3-Q6c: Avg wait_minutes per city after deduplication",
+        "stageIds": [
+          104,
+          105,
+          106
+        ],
+        "numStages": 3,
+        "numTasks": 6,
+        "shuffleWriteBytes": 0,
+        "shuffleReadBytes": 320
+      },
+      {
+        "jobId": 62,
+        "description": "Part3-Q6c: Avg wait_minutes per city after deduplication",
+        "stageIds": [
+          107,
+          108,
+          109
+        ],
+        "numStages": 3,
+        "numTasks": 6,
+        "shuffleWriteBytes": 366,
+        "shuffleReadBytes": 320
+      },
+      {
+        "jobId": 63,
+        "description": "Part3-Q6c: Avg wait_minutes per city after deduplication",
+        "stageIds": [
+          111,
+          112,
+          113,
+          110
+        ],
+        "numStages": 4,
+        "numTasks": 7,
+        "shuffleWriteBytes": 0,
+        "shuffleReadBytes": 366
+      },
+      {
+        "jobId": 64,
+        "description": "Part3-Q5: Self-join ARRIVED <-> CARE_STARTED wait_time verification",
+        "stageIds": [
+          114
+        ],
+        "numStages": 1,
+        "numTasks": 4,
+        "shuffleWriteBytes": 169970,
+        "shuffleReadBytes": 0
+      },
+      {
+        "jobId": 65,
+        "description": "Part3-Q5: Self-join ARRIVED <-> CARE_STARTED wait_time verification",
+        "stageIds": [
+          115
+        ],
+        "numStages": 1,
+        "numTasks": 4,
+        "shuffleWriteBytes": 237073,
+        "shuffleReadBytes": 0
+      },
+      {
+        "jobId": 66,
+        "description": "Part3-Q5: Self-join ARRIVED <-> CARE_STARTED wait_time verification",
+        "stageIds": [
+          117,
+          116
+        ],
+        "numStages": 2,
+        "numTasks": 5,
+        "shuffleWriteBytes": 0,
+        "shuffleReadBytes": 169970
+      },
+      {
+        "jobId": 67,
+        "description": "Part3-Q5: Self-join ARRIVED <-> CARE_STARTED wait_time verification",
+        "stageIds": [
+          118,
+          119
+        ],
+        "numStages": 2,
+        "numTasks": 5,
+        "shuffleWriteBytes": 71,
+        "shuffleReadBytes": 237073
+      },
+      {
+        "jobId": 68,
+        "description": "Part3-Q5: Self-join ARRIVED <-> CARE_STARTED wait_time verification",
+        "stageIds": [
+          121,
+          122,
+          120
+        ],
+        "numStages": 3,
+        "numTasks": 6,
+        "shuffleWriteBytes": 0,
+        "shuffleReadBytes": 71
+      },
+      {
+        "jobId": 69,
+        "description": "Part3-Q5: Self-join ARRIVED <-> CARE_STARTED wait_time verification",
+        "stageIds": [
+          123
+        ],
+        "numStages": 1,
+        "numTasks": 4,
+        "shuffleWriteBytes": 81335,
+        "shuffleReadBytes": 0
+      },
+      {
+        "jobId": 70,
+        "description": "Part3-Q5: Self-join ARRIVED <-> CARE_STARTED wait_time verification",
+        "stageIds": [
+          125,
+          124
+        ],
+        "numStages": 2,
+        "numTasks": 5,
+        "shuffleWriteBytes": 59,
+        "shuffleReadBytes": 81335
+      },
+      {
+        "jobId": 71,
+        "description": "Part3-Q5: Self-join ARRIVED <-> CARE_STARTED wait_time verification",
+        "stageIds": [
+          126,
+          127,
+          128
+        ],
+        "numStages": 3,
+        "numTasks": 6,
+        "shuffleWriteBytes": 0,
+        "shuffleReadBytes": 59
+      },
+      {
+        "jobId": 72,
+        "description": "Part3-Q5: Self-join ARRIVED <-> CARE_STARTED wait_time verification",
+        "stageIds": [
+          129
+        ],
+        "numStages": 1,
+        "numTasks": 4,
+        "shuffleWriteBytes": 80290,
+        "shuffleReadBytes": 0
+      },
+      {
+        "jobId": 73,
+        "description": "Part3-Q5: Self-join ARRIVED <-> CARE_STARTED wait_time verification",
+        "stageIds": [
+          130,
+          131
+        ],
+        "numStages": 2,
+        "numTasks": 5,
+        "shuffleWriteBytes": 59,
+        "shuffleReadBytes": 80290
+      },
+      {
+        "jobId": 74,
+        "description": "Part3-Q5: Self-join ARRIVED <-> CARE_STARTED wait_time verification",
+        "stageIds": [
+          132,
+          133,
+          134
+        ],
+        "numStages": 3,
+        "numTasks": 6,
+        "shuffleWriteBytes": 0,
+        "shuffleReadBytes": 59
+      },
+      {
+        "jobId": 75,
+        "description": "Part3-Q6d: Write deduplicated Silver Parquet partitioned by city",
+        "stageIds": [
+          135
+        ],
+        "numStages": 1,
+        "numTasks": 4,
+        "shuffleWriteBytes": 2745183,
+        "shuffleReadBytes": 0
+      },
+      {
+        "jobId": 76,
+        "description": "Part3-Q6d: Write deduplicated Silver Parquet partitioned by city",
+        "stageIds": [
+          136,
+          137
+        ],
+        "numStages": 2,
+        "numTasks": 6,
+        "shuffleWriteBytes": 0,
+        "shuffleReadBytes": 2745183
+      },
+      {
+        "jobId": 77,
+        "description": "Part3-Q6e: Verify Silver Parquet readback from MinIO",
+        "stageIds": [
+          138
+        ],
+        "numStages": 1,
+        "numTasks": 1,
+        "shuffleWriteBytes": 0,
+        "shuffleReadBytes": 0
+      },
+      {
+        "jobId": 78,
+        "description": "Part3-Q6e: Verify Silver Parquet readback from MinIO",
+        "stageIds": [
+          139
+        ],
+        "numStages": 1,
+        "numTasks": 4,
+        "shuffleWriteBytes": 236,
+        "shuffleReadBytes": 0
+      },
+      {
+        "jobId": 79,
+        "description": "Part3-Q6e: Verify Silver Parquet readback from MinIO",
+        "stageIds": [
+          140,
+          141
+        ],
+        "numStages": 2,
+        "numTasks": 5,
+        "shuffleWriteBytes": 0,
+        "shuffleReadBytes": 236
+      },
+      {
+        "jobId": 80,
+        "description": "Part3-Q6e: Verify Silver Parquet readback from MinIO",
+        "stageIds": [
+          142
+        ],
+        "numStages": 1,
+        "numTasks": 4,
+        "shuffleWriteBytes": 526,
+        "shuffleReadBytes": 0
+      },
+      {
+        "jobId": 81,
+        "description": "Part3-Q6e: Verify Silver Parquet readback from MinIO",
+        "stageIds": [
+          143,
+          144
+        ],
+        "numStages": 2,
+        "numTasks": 5,
+        "shuffleWriteBytes": 0,
+        "shuffleReadBytes": 526
+      },
+      {
+        "jobId": 82,
+        "description": "Part3-Q8-Bench-RDD: End-to-end RDD Bronze avg_wait_by_city",
+        "stageIds": [
+          145,
+          146
+        ],
+        "numStages": 2,
+        "numTasks": 4,
+        "shuffleWriteBytes": 464,
+        "shuffleReadBytes": 464
+      },
+      {
+        "jobId": 83,
+        "description": "Part3-Q8-Bench-RDD: End-to-end RDD Bronze avg_wait_by_city",
+        "stageIds": [
+          147,
+          148
+        ],
+        "numStages": 2,
+        "numTasks": 4,
+        "shuffleWriteBytes": 464,
+        "shuffleReadBytes": 464
+      },
+      {
+        "jobId": 84,
+        "description": "Part3-Q8-Bench-RDD: End-to-end RDD Bronze avg_wait_by_city",
+        "stageIds": [
+          150,
+          149
+        ],
+        "numStages": 2,
+        "numTasks": 4,
+        "shuffleWriteBytes": 464,
+        "shuffleReadBytes": 464
+      },
+      {
+        "jobId": 85,
+        "description": "Part3-Q8-Bench-RDD: End-to-end RDD Bronze avg_wait_by_city",
+        "stageIds": [
+          151,
+          152
+        ],
+        "numStages": 2,
+        "numTasks": 4,
+        "shuffleWriteBytes": 464,
+        "shuffleReadBytes": 464
+      },
+      {
+        "jobId": 86,
+        "description": "Part3-Q8-Bench-RDD: End-to-end RDD Bronze avg_wait_by_city",
+        "stageIds": [
+          153,
+          154
+        ],
+        "numStages": 2,
+        "numTasks": 4,
+        "shuffleWriteBytes": 464,
+        "shuffleReadBytes": 464
+      },
+      {
+        "jobId": 87,
+        "description": "Part3-Q8-Bench-RDD: End-to-end RDD Bronze avg_wait_by_city",
+        "stageIds": [
+          155,
+          156
+        ],
+        "numStages": 2,
+        "numTasks": 4,
+        "shuffleWriteBytes": 464,
+        "shuffleReadBytes": 464
+      },
+      {
+        "jobId": 88,
+        "description": "Part3-Q8-Bench-DF: End-to-end DataFrame Bronze avg_wait_by_city",
+        "stageIds": [
+          157
+        ],
+        "numStages": 1,
+        "numTasks": 4,
+        "shuffleWriteBytes": 1267,
+        "shuffleReadBytes": 0
+      },
+      {
+        "jobId": 89,
+        "description": "Part3-Q8-Bench-DF: End-to-end DataFrame Bronze avg_wait_by_city",
+        "stageIds": [
+          158,
+          159
+        ],
+        "numStages": 2,
+        "numTasks": 5,
+        "shuffleWriteBytes": 0,
+        "shuffleReadBytes": 1267
+      },
+      {
+        "jobId": 90,
+        "description": "Part3-Q8-Bench-DF: End-to-end DataFrame Bronze avg_wait_by_city",
+        "stageIds": [
+          161,
+          160
+        ],
+        "numStages": 2,
+        "numTasks": 5,
+        "shuffleWriteBytes": 364,
+        "shuffleReadBytes": 1267
+      },
+      {
+        "jobId": 91,
+        "description": "Part3-Q8-Bench-DF: End-to-end DataFrame Bronze avg_wait_by_city",
+        "stageIds": [
+          162,
+          163,
+          164
+        ],
+        "numStages": 3,
+        "numTasks": 6,
+        "shuffleWriteBytes": 0,
+        "shuffleReadBytes": 364
+      },
+      {
+        "jobId": 92,
+        "description": "Part3-Q8-Bench-DF: End-to-end DataFrame Bronze avg_wait_by_city",
+        "stageIds": [
+          165
+        ],
+        "numStages": 1,
+        "numTasks": 4,
+        "shuffleWriteBytes": 1267,
+        "shuffleReadBytes": 0
+      },
+      {
+        "jobId": 93,
+        "description": "Part3-Q8-Bench-DF: End-to-end DataFrame Bronze avg_wait_by_city",
+        "stageIds": [
+          166,
+          167
+        ],
+        "numStages": 2,
+        "numTasks": 5,
+        "shuffleWriteBytes": 0,
+        "shuffleReadBytes": 1267
+      },
+      {
+        "jobId": 94,
+        "description": "Part3-Q8-Bench-DF: End-to-end DataFrame Bronze avg_wait_by_city",
+        "stageIds": [
+          168,
+          169
+        ],
+        "numStages": 2,
+        "numTasks": 5,
+        "shuffleWriteBytes": 364,
+        "shuffleReadBytes": 1267
+      },
+      {
+        "jobId": 95,
+        "description": "Part3-Q8-Bench-DF: End-to-end DataFrame Bronze avg_wait_by_city",
+        "stageIds": [
+          171,
+          172,
+          170
+        ],
+        "numStages": 3,
+        "numTasks": 6,
+        "shuffleWriteBytes": 0,
+        "shuffleReadBytes": 364
+      },
+      {
+        "jobId": 96,
+        "description": "Part3-Q8-Bench-DF: End-to-end DataFrame Bronze avg_wait_by_city",
+        "stageIds": [
+          173
+        ],
+        "numStages": 1,
+        "numTasks": 4,
+        "shuffleWriteBytes": 1267,
+        "shuffleReadBytes": 0
+      },
+      {
+        "jobId": 97,
+        "description": "Part3-Q8-Bench-DF: End-to-end DataFrame Bronze avg_wait_by_city",
+        "stageIds": [
+          174,
+          175
+        ],
+        "numStages": 2,
+        "numTasks": 5,
+        "shuffleWriteBytes": 0,
+        "shuffleReadBytes": 1267
+      },
+      {
+        "jobId": 98,
+        "description": "Part3-Q8-Bench-DF: End-to-end DataFrame Bronze avg_wait_by_city",
+        "stageIds": [
+          176,
+          177
+        ],
+        "numStages": 2,
+        "numTasks": 5,
+        "shuffleWriteBytes": 364,
+        "shuffleReadBytes": 1267
+      },
+      {
+        "jobId": 99,
+        "description": "Part3-Q8-Bench-DF: End-to-end DataFrame Bronze avg_wait_by_city",
+        "stageIds": [
+          179,
+          180,
+          178
+        ],
+        "numStages": 3,
+        "numTasks": 6,
+        "shuffleWriteBytes": 0,
+        "shuffleReadBytes": 364
+      },
+      {
+        "jobId": 100,
+        "description": "Part3-Q8-Bench-DF: End-to-end DataFrame Bronze avg_wait_by_city",
+        "stageIds": [
+          181
+        ],
+        "numStages": 1,
+        "numTasks": 4,
+        "shuffleWriteBytes": 1267,
+        "shuffleReadBytes": 0
+      },
+      {
+        "jobId": 101,
+        "description": "Part3-Q8-Bench-DF: End-to-end DataFrame Bronze avg_wait_by_city",
+        "stageIds": [
+          183,
+          182
+        ],
+        "numStages": 2,
+        "numTasks": 5,
+        "shuffleWriteBytes": 0,
+        "shuffleReadBytes": 1267
+      },
+      {
+        "jobId": 102,
+        "description": "Part3-Q8-Bench-DF: End-to-end DataFrame Bronze avg_wait_by_city",
+        "stageIds": [
+          184,
+          185
+        ],
+        "numStages": 2,
+        "numTasks": 5,
+        "shuffleWriteBytes": 364,
+        "shuffleReadBytes": 1267
+      },
+      {
+        "jobId": 103,
+        "description": "Part3-Q8-Bench-DF: End-to-end DataFrame Bronze avg_wait_by_city",
+        "stageIds": [
+          186,
+          187,
+          188
+        ],
+        "numStages": 3,
+        "numTasks": 6,
+        "shuffleWriteBytes": 0,
+        "shuffleReadBytes": 364
+      },
+      {
+        "jobId": 104,
+        "description": "Part3-Q8-Bench-DF: End-to-end DataFrame Bronze avg_wait_by_city",
+        "stageIds": [
+          189
+        ],
+        "numStages": 1,
+        "numTasks": 4,
+        "shuffleWriteBytes": 1267,
+        "shuffleReadBytes": 0
+      },
+      {
+        "jobId": 105,
+        "description": "Part3-Q8-Bench-DF: End-to-end DataFrame Bronze avg_wait_by_city",
+        "stageIds": [
+          190,
+          191
+        ],
+        "numStages": 2,
+        "numTasks": 5,
+        "shuffleWriteBytes": 0,
+        "shuffleReadBytes": 1267
+      },
+      {
+        "jobId": 106,
+        "description": "Part3-Q8-Bench-DF: End-to-end DataFrame Bronze avg_wait_by_city",
+        "stageIds": [
+          192,
+          193
+        ],
+        "numStages": 2,
+        "numTasks": 5,
+        "shuffleWriteBytes": 364,
+        "shuffleReadBytes": 1267
+      },
+      {
+        "jobId": 107,
+        "description": "Part3-Q8-Bench-DF: End-to-end DataFrame Bronze avg_wait_by_city",
+        "stageIds": [
+          194,
+          195,
+          196
+        ],
+        "numStages": 3,
+        "numTasks": 6,
+        "shuffleWriteBytes": 0,
+        "shuffleReadBytes": 364
+      },
+      {
+        "jobId": 108,
+        "description": "Part3-Q8-Bench-DF: End-to-end DataFrame Bronze avg_wait_by_city",
+        "stageIds": [
+          197
+        ],
+        "numStages": 1,
+        "numTasks": 4,
+        "shuffleWriteBytes": 1267,
+        "shuffleReadBytes": 0
+      },
+      {
+        "jobId": 109,
+        "description": "Part3-Q8-Bench-DF: End-to-end DataFrame Bronze avg_wait_by_city",
+        "stageIds": [
+          198,
+          199
+        ],
+        "numStages": 2,
+        "numTasks": 5,
+        "shuffleWriteBytes": 0,
+        "shuffleReadBytes": 1267
+      },
+      {
+        "jobId": 110,
+        "description": "Part3-Q8-Bench-DF: End-to-end DataFrame Bronze avg_wait_by_city",
+        "stageIds": [
+          201,
+          200
+        ],
+        "numStages": 2,
+        "numTasks": 5,
+        "shuffleWriteBytes": 364,
+        "shuffleReadBytes": 1267
+      },
+      {
+        "jobId": 111,
+        "description": "Part3-Q8-Bench-DF: End-to-end DataFrame Bronze avg_wait_by_city",
+        "stageIds": [
+          204,
+          202,
+          203
+        ],
+        "numStages": 3,
+        "numTasks": 6,
+        "shuffleWriteBytes": 0,
+        "shuffleReadBytes": 364
+      }
+    ]
+  },
+  "UrgenceNet-Part2-RDD": {
+    "appId": "app-20261121122937-0001",
+    "totalJobs": 8,
+    "totalStages": 13,
+    "totalSqlExecutions": 0,
+    "jobs": [
+      {
+        "jobId": 0,
+        "description": "Part2-Q1: Count raw events and CARE_STARTED validity",
+        "stageIds": [
+          0
+        ],
+        "numStages": 1,
+        "numTasks": 2,
+        "shuffleWriteBytes": 0,
+        "shuffleReadBytes": 0
+      },
+      {
+        "jobId": 1,
+        "description": "Part2-Q1: Count raw events and CARE_STARTED validity",
+        "stageIds": [
+          1
+        ],
+        "numStages": 1,
+        "numTasks": 2,
+        "shuffleWriteBytes": 0,
+        "shuffleReadBytes": 0
+      },
+      {
+        "jobId": 2,
+        "description": "Part2-Q1: Count raw events and CARE_STARTED validity",
+        "stageIds": [
+          2
+        ],
+        "numStages": 1,
+        "numTasks": 2,
+        "shuffleWriteBytes": 0,
+        "shuffleReadBytes": 0
+      },
+      {
+        "jobId": 3,
+        "description": "Part2-Q3: Care intakes per city (map + reduceByKey)",
+        "stageIds": [
+          3,
+          4
+        ],
+        "numStages": 2,
+        "numTasks": 4,
+        "shuffleWriteBytes": 384,
+        "shuffleReadBytes": 384
+      },
+      {
+        "jobId": 4,
+        "description": "Part2-Q4: Avg wait_minutes per city (single-pass reduceByKey)",
+        "stageIds": [
+          5,
+          6
+        ],
+        "numStages": 2,
+        "numTasks": 4,
+        "shuffleWriteBytes": 464,
+        "shuffleReadBytes": 464
+      },
+      {
+        "jobId": 5,
+        "description": "Part2-Q4b: Avg wait_minutes per city cross-check (aggregateByKey)",
+        "stageIds": [
+          7,
+          8
+        ],
+        "numStages": 2,
+        "numTasks": 4,
+        "shuffleWriteBytes": 464,
+        "shuffleReadBytes": 464
+      },
+      {
+        "jobId": 6,
+        "description": "Part2-Q5: Visits by priority on TRIAGED events (reduceByKey)",
+        "stageIds": [
+          9,
+          10
+        ],
+        "numStages": 2,
+        "numTasks": 4,
+        "shuffleWriteBytes": 330,
+        "shuffleReadBytes": 330
+      },
+      {
+        "jobId": 7,
+        "description": "Part2-Q6: Top 5 facilities by care intakes (takeOrdered)",
+        "stageIds": [
+          12,
+          11
+        ],
+        "numStages": 2,
+        "numTasks": 4,
+        "shuffleWriteBytes": 949,
+        "shuffleReadBytes": 949
+      }
+    ]
+  },
+  "UrgenceNet-Part1-EnvCheck": {
+    "appId": "app-20261121115603-0000",
+    "totalJobs": 2,
+    "totalStages": 3,
+    "totalSqlExecutions": 0,
+    "jobs": [
+      {
+        "jobId": 0,
+        "description": "sum at /workspace/scripts/00_check_environment.py:123",
+        "stageIds": [
+          0
+        ],
+        "numStages": 1,
+        "numTasks": 4,
+        "shuffleWriteBytes": 0,
+        "shuffleReadBytes": 0
+      },
+      {
+        "jobId": 1,
+        "description": "collect at /workspace/scripts/00_check_environment.py:125",
+        "stageIds": [
+          1,
+          2
+        ],
+        "numStages": 2,
+        "numTasks": 8,
+        "shuffleWriteBytes": 332,
+        "shuffleReadBytes": 332
+      }
+    ]
+  }
+}

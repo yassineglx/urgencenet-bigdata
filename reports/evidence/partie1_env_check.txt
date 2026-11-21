@@ -1,0 +1,19 @@
+========================================================================
+UrgenceNet.ma — Partie 1 : Verification de l'environnement
+========================================================================
+Spark version          : 3.5.5
+Spark master           : spark://spark-master:7077
+Application name       : UrgenceNet-Part1-EnvCheck
+sc.defaultParallelism  : 4
+Application ID         : app-20261121125147-0000
+Python / Java / Scala  : 3.10.12 / 17.0.14 / 2.12.18
+Hadoop version         : 3.3.4
+Distributed RDD sum    : 5050 (expected 5050)
+Executor hosts used    : spark-worker-1, spark-worker-2
+Spark S3A lake access  : True
+------------------------------------------------------------------------
+MinIO bucket 'lake'    : OK (buckets=['lake'])
+Kafka topic 'urgences' : OK (partitions=[0, 1, 2])
+========================================================================
+Saved JSON report to /workspace/reports/evidence/partie1_env_check.json
+ALL PARTIE 1 CHECKS PASSED.

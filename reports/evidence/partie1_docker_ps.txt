@@ -1,0 +1,10 @@
+NAME                        IMAGE                                    COMMAND                  SERVICE          CREATED          STATUS                                     PORTS
+urgencenet-jupyter          urgencenet-spark:3.5.5                   "/opt/entrypoint.sh …"   jupyter          9 seconds ago    Up Less than a second (health: starting)   127.0.0.1:4040->4040/tcp, 127.0.0.1:8888->8888/tcp
+urgencenet-kafka            apache/kafka:3.9.0                       "/__cacert_entrypoin…"   kafka            8 minutes ago    Up 8 minutes (healthy)                     9092/tcp, 127.0.0.1:9092->29092/tcp
+urgencenet-kafka-init       apache/kafka:3.9.0                       "/bin/bash -c '/opt/…"   kafka-init       8 minutes ago    Exited (0) 3 seconds ago                   
+urgencenet-minio            cgr.dev/chainguard/minio:latest          "/usr/bin/minio serv…"   minio            8 minutes ago    Up 8 minutes                               127.0.0.1:9000-9001->9000-9001/tcp
+urgencenet-minio-init       cgr.dev/chainguard/minio-client:latest   "/usr/bin/mc mb --ig…"   minio-init       8 minutes ago    Exited (0) 6 seconds ago                   
+urgencenet-spark-history    urgencenet-spark:3.5.5                   "/opt/entrypoint.sh …"   spark-history    9 seconds ago    Up 1 second                                127.0.0.1:18080->18080/tcp
+urgencenet-spark-master     urgencenet-spark:3.5.5                   "/opt/entrypoint.sh …"   spark-master     10 seconds ago   Up 7 seconds (healthy)                     127.0.0.1:7077->7077/tcp, 127.0.0.1:8080->8080/tcp
+urgencenet-spark-worker-1   urgencenet-spark:3.5.5                   "/opt/entrypoint.sh …"   spark-worker-1   9 seconds ago    Up Less than a second                      127.0.0.1:8081->8081/tcp
+urgencenet-spark-worker-2   urgencenet-spark:3.5.5                   "/opt/entrypoint.sh …"   spark-worker-2   9 seconds ago    Up 1 second                                127.0.0.1:8082->8082/tcp

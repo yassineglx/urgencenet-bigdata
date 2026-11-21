@@ -1,0 +1,492 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[top=1.45cm,bottom=1.45cm,left=1.55cm,right=1.55cm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\DisableLigatures{encoding = *, family = tt*}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage[obeyspaces,spaces,hyphens]{url}
+\usepackage{hyperref}
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\_\do\-\do\:\do\/\do\.\do\=\do\,\do\(}
+\usepackage{fancyhdr}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+\definecolor{emsiblue}{HTML}{1B4F72}
+\definecolor{emsilight}{HTML}{EBF5FB}
+\definecolor{codebg}{HTML}{F7F9FA}
+\definecolor{codeborder}{HTML}{D5DBDB}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=emsiblue,
+    urlcolor=emsiblue,
+    citecolor=emsiblue,
+    pdftitle={UrgenceNet.ma - Rapport Jalon 1 (Parties 1, 2 et 3)},
+    pdfauthor={Yassine Essalhi, Ali Berriq}
+}
+
+% Breakable monospace helper (prevents Overfull \hbox on paths, URLs, and CLI flags)
+\newcommand{\code}[1]{\nolinkurl{#1}}
+
+\lstset{
+    basicstyle=\ttfamily\scriptsize,
+    backgroundcolor=\color{codebg},
+    frame=single,
+    rulecolor=\color{codeborder},
+    breaklines=true,
+    columns=flexible,
+    keepspaces=true,
+    showstringspaces=false,
+    aboveskip=3pt,
+    belowskip=3pt,
+    literate={é}{{\'e}}1 {è}{{\`e}}1 {ê}{{\^e}}1 {à}{{\`a}}1 {ç}{{\c{c}}}1 {ô}{{\^o}}1 {ù}{{\`u}}1 {É}{{\'E}}1 {→}{{$\rightarrow$}}1
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\textcolor{emsiblue}{\textbf{UrgenceNet.ma} — Écosystème Big Data 2}}
+\rhead{\small\textcolor{gray}{5\textsuperscript{ème} année EMSI \textbar{} Jalon 1 (Parties 1–3)}}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\captionsetup{font=small,labelfont={bf,color=emsiblue},skip=3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{0pt}
+\emergencystretch=1.5em
+
+\begin{document}
+
+% ============================================================================
+% PAGE DE GARDE (Page 1)
+% ============================================================================
+\begin{titlepage}
+    \centering
+    \vspace*{1.1cm}
+    {\large\textsc{École Marocaine des Sciences de l'Ingénieur (EMSI)} \par}
+    \vspace{0.25cm}
+    {\normalsize 5\textsuperscript{ème} année — Module : \textbf{Écosystème Big Data 2} \par}
+    \vspace{1.6cm}
+
+    \rule{\linewidth}{1.5pt}\\[0.5cm]
+    {\LARGE\bfseries\textcolor{emsiblue}{Projet UrgenceNet.ma} \par}
+    \vspace{0.35cm}
+    {\Large Pipeline Big Data pour un réseau hospitalier :\\[0.15cm]
+    analyse des passages aux urgences avec Apache Spark, Kafka et MinIO \par}
+    \vspace{0.3cm}
+    {\large\bfseries Rapport du Jalon 1 — Parties 1, 2 et 3 (Traitement Batch) \par}
+    \rule{\linewidth}{1.5pt}
+
+    \vspace{1.5cm}
+    \begin{tabularx}{0.90\linewidth}{>{\bfseries}l X}
+        \toprule
+        Binôme & Yassine Essalhi \;\&\; Ali Berriq \\
+        Encadrant & Samiya Qanoune \\
+        Année universitaire & 2026--2027 \\
+        Échéance Jalon 1 & \textbf{22 novembre 2027} \small{(date confirmée par l'étudiant ; le sujet PDF indique le 22/11/2026)} \\
+        Dépôt Git & \code{https://github.com/yassineglx/urgencenet-bigdata} \\
+        \bottomrule
+    \end{tabularx}
+
+    \vspace{1.4cm}
+    \begin{tikzpicture}[
+        node distance=0.38cm,
+        box/.style={rectangle, rounded corners=3pt, draw=emsiblue, fill=emsilight,
+                    text width=2.65cm, align=center, font=\scriptsize\bfseries, minimum height=1.15cm, inner sep=4pt},
+        arr/.style={-{Stealth[length=2.2mm]}, thick, color=emsiblue}
+    ]
+        \node[box] (prod) {\code{producer.py}\\50\,000 évts};
+        \node[box, right=of prod] (bronze) {MinIO Bronze\\\texttt{\tiny lake/bronze/history}};
+        \node[box, right=of bronze] (rdd) {Partie 2\\SparkCore RDD};
+        \node[box, right=of rdd] (df) {Partie 3\\Spark SQL + \code{facilities}};
+        \node[box, right=of df] (silver) {MinIO Silver\\Parquet / \code{city}};
+        \draw[arr] (prod) -- (bronze);
+        \draw[arr] (bronze) -- (rdd);
+        \draw[arr] (rdd) -- (df);
+        \draw[arr] (df) -- (silver);
+    \end{tikzpicture}
+
+    \vfill
+    \fcolorbox{codeborder}{codebg}{%
+        \parbox{0.93\linewidth}{\footnotesize
+        \textbf{Périmètre et transparence méthodologique.} Ce rapport couvre exclusivement les \textbf{Parties 1, 2 et 3} (Jalon 1). Tous les résultats numériques, plans d'exécution, temps mesurés et captures d'écran proviennent d'exécutions réelles sur le cluster Docker Compose du dépôt. Les données sont entièrement synthétiques (pseudonymes \code{P-XXXXX}) à vocation pédagogique et ne constituent aucune donnée médicale réelle. Les Parties 4 à 6 (Structured Streaming, Delta Lake, GraphFrames/GraphX) ne sont pas implémentées à ce jalon, mais l'infrastructure (Kafka KRaft, topic \code{urgences}, arborescence Medallion) est prête pour leur intégration.}%
+    }
+\end{titlepage}
+
+% ============================================================================
+% 1. INTRODUCTION ET CONTEXTE
+% ============================================================================
+\section{Introduction et contexte du projet}
+
+\textbf{UrgenceNet.ma} est un réseau hospitalier fictif regroupant 40 établissements (CHU, hôpitaux régionaux, cliniques et centres de santé) situés à Casablanca, Rabat, Marrakech et Tanger. L'objectif global du module est de bâtir une chaîne analytique complète (\code{producer.py} $\rightarrow$ Kafka $\rightarrow$ Spark $\rightarrow$ MinIO Bronze/Silver/Gold $\rightarrow$ GraphFrames/GraphX) permettant de suivre le volume de passages, analyser les délais d'attente avant prise en charge, étudier la répartition par priorité et explorer les transferts inter-établissements.
+
+Pour ce \textbf{Jalon 1}, le travail porte sur trois axes exécutables de bout en bout :
+\begin{enumerate}\setlength{\itemsep}{1pt}
+    \item \textbf{Partie 1} : déployer un cluster Docker Compose reproductible (Kafka KRaft, Spark 3.5.5 Master + 2 Workers, MinIO, Jupyter) et justifier le choix de Spark face à MapReduce ;
+    \item \textbf{Partie 2} : générer l'historique (\texttt{50\,000} événements, \texttt{12\,250} passages), le déposer en couche Bronze MinIO et mener les analyses batch via l'API bas niveau \textbf{RDD} ;
+    \item \textbf{Partie 3} : reproduire et enrichir ces analyses avec \textbf{Spark SQL / DataFrames} (schémas explicites, jointure \code{facilities.json}, UDF vs expressions natives, auto-jointure, dédoublonnage, écriture Parquet Silver partitionnée par ville, \code{explain(True)} et mesures comparatives).
+\end{enumerate}
+
+\textbf{Note sur les fichiers sources.} Les deux fichiers complémentaires mentionnés dans le sujet (\code{producer.py} et \code{facilities.json}) n'étaient pas fournis dans le dépôt initial. Deux remplacements strictement conformes au schéma et aux règles du PDF (cycle \code{ARRIVED} $\rightarrow$ \code{TRIAGED} $\rightarrow$ \code{CARE_STARTED} $\rightarrow$ \code{DISCHARGED|TRANSFERRED}, 40 établissements répartis en 3 GHT, 2\,\% de doublons et 5\,\% d'événements en retard jusqu'à 15~min) ont été développés, documentés dans \code{README.md} et validés par des tests automatisés (\code{scripts/validate_dataset.py} et \code{pytest}).
+
+% ============================================================================
+% 2. PARTIE 1 : ENVIRONNEMENT ET POSITIONNEMENT
+% ============================================================================
+\section{Partie 1 — Mise en place du cluster et positionnement}
+
+\subsection{Architecture déployée et versions vérifiées}
+
+L'environnement est orchestré via \code{docker-compose.yml} sur un réseau bridge interne (\code{urgencenet-net}) avec volumes persistants (\code{kafka-data}, \code{minio-data}, \code{spark-events}). Une image unique \code{urgencenet-spark:3.5.5} (\code{infrastructure/spark/Dockerfile}) est partagée par le Master, les deux Workers, le History Server et JupyterLab afin de garantir l'identité stricte des versions Python, Java, Scala, Spark et des JARs S3A entre Driver et Executors.
+
+\begin{table}[H]
+\centering
+\caption{Composants déployés et versions réelles vérifiées lors de l'exécution (\texttt{T01}--\texttt{T06}).}
+\scriptsize
+\begin{tabularx}{\linewidth}{@{} l l l X @{}}
+\toprule
+\textbf{Service Docker} & \textbf{Image / Version réelle} & \textbf{Ports locaux} & \textbf{Rôle et choix d'implémentation} \\
+\midrule
+\code{spark-master} & Apache Spark \code{3.5.5} (JDK \code{17.0.14}, Scala \code{2.12.18}) & \code{7077}, \code{8080} & Cluster Manager standalone (\code{spark://spark-master:7077}) \\
+\code{spark-worker-1/2} & \code{urgencenet-spark:3.5.5} (Python \code{3.10.12}) & \code{8081}, \code{8082} & 2 Workers actifs : 2 cœurs et 1\,536~Mio RAM chacun (4 cœurs / 3~Gio) \\
+\code{spark-history} & \code{urgencenet-spark:3.5.5} & \code{18080} & Conservation des DAG/Stages via \code{spark.eventLog.enabled=true} \\
+\code{jupyter} & JupyterLab \code{4.3.5} + Hadoop S3A \code{3.3.4} + \code{mc} & \code{8888}, \code{4040} & Driver PySpark connecté au Master ; JARs \code{hadoop-aws-3.3.4} intégrés \\
+\code{kafka} + \code{kafka-init} & Apache Kafka \code{3.9.0} (mode KRaft) & \code{9092} & Sans ZooKeeper ; création automatique du topic \code{urgences} (3 partitions) \\
+\code{minio} + \code{minio-init} & \code{cgr.dev/chainguard/minio} (\code{2026-11-16}) & \code{9000}, \code{9001} & Stockage S3 ; bucket \code{lake} créé au démarrage (\textit{note : dépôts officiels Docker Hub/Quay archivés}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Rôles des composants Spark et limites de MapReduce/Hadoop}
+
+\textbf{Rôles dans notre déploiement :}
+\begin{itemize}\setlength{\itemsep}{1pt}
+    \item \textbf{Cluster Manager (\code{spark-master:7077})} : supervise les deux nœuds Workers, suit les ressources disponibles (4 cœurs, 3\,072~Mio) et alloue les Executors à chaque application soumise.
+    \item \textbf{Driver (conteneur \code{jupyter})} : exécute les scripts Python (\code{00_check_environment.py}, \code{03_part2_rdd.py}, \code{04_part3_dataframes.py}), instancie la \code{SparkSession}, construit le DAG logique, découpe les jobs en stages/tâches et collecte les résultats finaux.
+    \item \textbf{SparkContext (\code{sc})} : point d'entrée bas niveau détenu par le Driver ; il négocie les ressources auprès du Master, distribue le code sérialisé aux Executors et expose les primitives RDD ainsi que \code{sc.defaultParallelism} (\texttt{4}).
+    \item \textbf{Executors (\code{spark-worker-1} et \code{spark-worker-2})} : processus JVM isolés hébergés sur les Workers qui lisent les blocs depuis MinIO S3A, exécutent les tâches en parallèle sur les partitions et conservent les données intermédiaires en mémoire (ou cache).
+\end{itemize}
+
+\textbf{Deux limites de MapReduce/Hadoop corrigées par Spark pour UrgenceNet.ma :}
+\begin{enumerate}\setlength{\itemsep}{1pt}
+    \item \textbf{Surcoût des écritures disque systématiques entre étapes :} Hadoop MapReduce matérialise sur HDFS les sorties intermédiaires de chaque phase Map et Reduce. Sur UrgenceNet.ma, les analyses enchaînent filtrage, parsing JSON, jointure avec \code{facilities.json}, calcul de \code{wait_band}, auto-jointure et agrégations multiples ; Spark exécute les transformations \textit{narrow} en pipeline mémoire (DAG) et met en cache les jeux réutilisés (\code{care_cached_df}), évitant les accès disque répétés.
+    \item \textbf{Absence de moteur unifié pour le batch, le SQL, le streaming et les graphes :} MapReduce est limité au batch rigide à haute latence. Or UrgenceNet.ma exige sur la même plateforme du batch SQL/Parquet (Parties 2--3), du traitement temps réel depuis Kafka avec fenêtrage et watermarking (Parties 4--5) et des algorithmes itératifs de graphes (PageRank, composantes connexes en Partie 6) ; Spark unifie ces quatre paradigmes autour d'un même moteur d'exécution distribué.
+\end{enumerate}
+
+\subsection{Preuves de déploiement et vérification (\texttt{T01}--\texttt{T06})}
+
+Le script \code{./scripts/00_verify_partie1.sh} exécute automatiquement les tests \texttt{T01} à \texttt{T06}. La connexion de la \code{SparkSession} (\code{app-20261121115603-0000}) a retourné : \code{version=3.5.5}, \code{master=spark://spark-master:7077}, \code{appName=UrgenceNet-Part1-EnvCheck}, \code{sc.defaultParallelism=4}, une somme RDD distribuée exacte (\texttt{5050}) exécutée sur \code{spark-worker-1} et \code{spark-worker-2}, un accès S3A valide à \code{s3a://lake/}, et la confirmation du topic Kafka \code{urgences} avec \texttt{PartitionCount: 3} (partitions 0, 1 et 2).
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{0.49\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{../evidence/01_spark_master_ui.png}
+    \caption{Spark Master UI (\texttt{:8080}) : 2 Workers \texttt{ALIVE} (4 cœurs, 3,0~Gio) et application \code{UrgenceNet-Part1-EnvCheck} terminée.}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.49\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{../evidence/02_minio_console_lake.png}
+    \caption{Console MinIO (\texttt{:9001}) : bucket \code{lake} créé automatiquement par \code{minio-init} au démarrage.}
+\end{subfigure}
+\caption{Preuves visuelles de la Partie 1. La figure~(a) démontre l'enregistrement effectif des deux Workers auprès du Master et l'exécution réussie du test de connexion ; la figure~(b) prouve l'existence du bucket \code{lake} dans MinIO.}
+\end{figure}
+
+% ============================================================================
+% 3. PARTIE 2 : SPARKCORE ET RDD
+% ============================================================================
+\section{Partie 2 — Traitement batch avec SparkCore (RDD)}
+
+\subsection{Génération de l'historique et dépôt Bronze (\texttt{T07}--\texttt{T08})}
+
+L'exécution de \code{producer.py --mode file --n 50000} (via \code{./scripts/01_generate_history.sh}) génère un fichier JSONL de \texttt{12,57~Mio} contenant exactement \textbf{50\,000 événements} valides représentant \textbf{12\,250 passages distincts}, \textbf{1\,000 doublons} (\texttt{2,00\,\%}) et \textbf{2\,449 événements uniques observés hors ordre} (\texttt{4,998\,\%}, dont 842 avec un retard $>10$~min et un maximum observé de \texttt{898,0~s} $\le$ 15~min). Le fichier est déposé dans \code{lake/bronze/history/urgences_history.jsonl} via \code{./scripts/02_upload_bronze.sh} et vérifié par \code{mc ls --recursive local/lake/}.
+
+\subsection{Résultats des analyses RDD (\texttt{T09}--\texttt{T10})}
+
+Le script \code{scripts/03_part2_rdd.py} (\code{app-20261121122937-0001}) charge le fichier Bronze par \code{sc.textFile()} (2 partitions S3A), parse chaque ligne avec \code{json.loads}, puis exécute les agrégations sur les données brutes Bronze (avant dédoublonnage Partie 3). Le contrôle explicite des valeurs nulles confirme \texttt{12\,490} événements \code{CARE_STARTED} tous dotés d'un \code{wait_minutes} numérique non nul (\texttt{0} nul) et \texttt{12\,493} événements \code{TRIAGED}.
+
+Le délai moyen par ville est calculé \textbf{en un seul passage} en accumulant le couple \texttt{(somme, effectif)} via \code{reduceByKey}, puis divisé en fin de chaîne par \code{mapValues} (sans jamais faire de moyenne de moyennes). Un contrôle croisé par \code{aggregateByKey} a produit des résultats rigoureusement identiques (\texttt{0,402~s} vs \texttt{0,400~s}).
+
+\begin{table}[H]
+\centering
+\begin{minipage}[t]{0.55\linewidth}
+\centering
+\caption{Prises en charge (\code{CARE_STARTED}) et délai d'attente moyen par ville (RDD \code{reduceByKey}).}
+\scriptsize
+\begin{tabular}{@{} l r r r @{}}
+\toprule
+\textbf{Ville} & \textbf{Prises} & \textbf{Somme (min)} & \textbf{Moy. (min)} \\
+\midrule
+Casablanca & 4\,039 & 178\,940,0 & 44,30 \\
+Rabat      & 3\,110 & 129\,851,0 & 41,75 \\
+Tanger     & 2\,773 & 102\,996,0 & 37,14 \\
+Marrakech  & 2\,568 &  99\,705,0 & 38,83 \\
+\midrule
+\textbf{Total} & \textbf{12\,490} & \textbf{511\,492,0} & \textbf{40,95} \\
+\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}
+\centering
+\caption{Répartition des passages par priorité (\code{TRIAGED} uniquement, \code{reduceByKey}).}
+\scriptsize
+\begin{tabular}{@{} c r r @{}}
+\toprule
+\textbf{Priorité} & \textbf{Passages} & \textbf{Part (\%)} \\
+\midrule
+1 (très urgent) &   760 &  6,08\,\% \\
+2               & 2\,106 & 16,86\,\% \\
+3               & 4\,147 & 33,19\,\% \\
+4               & 3\,511 & 28,10\,\% \\
+5 (moins urgent)& 1\,969 & 15,76\,\% \\
+\midrule
+\textbf{Total}  & \textbf{12\,493} & \textbf{100,00\,\%} \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Top 5 des établissements par nombre de prises en charge (\code{reduceByKey} + \code{takeOrdered(5)}).}
+\scriptsize
+\begin{tabularx}{\linewidth}{@{} c l l l r X @{}}
+\toprule
+\textbf{Rang} & \textbf{ID} & \textbf{Ville} & \textbf{Type} & \textbf{Prises en charge} & \textbf{Nom (lookup \code{facilities.json})} \\
+\midrule
+1 & \code{F-013} & Casablanca & \code{CHU} & 703 & CHU Synthétique Casablanca Sud \\
+2 & \code{F-001} & Tanger     & \code{CHU} & 683 & CHU Synthétique Tanger Nord \\
+3 & \code{F-031} & Rabat      & \code{CHU} & 683 & CHU Synthétique Rabat Universitaire Sud \\
+4 & \code{F-032} & Marrakech  & \code{CHU} & 676 & CHU Synthétique Marrakech Atlas \\
+5 & \code{F-011} & Casablanca & \code{CHU} & 672 & CHU Synthétique Casablanca Atlantique \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Les cinq établissements les plus sollicités sont exclusivement des \code{CHU}, conformément à leur capacité en lits et à leur poids dans le réseau ; Casablanca concentre le plus fort volume (\texttt{4\,039} prises en charge) et le délai moyen le plus élevé (\texttt{44,30~min}).
+
+\subsection{Lineage, transformations \textit{lazy} / actions, DAG, shuffle et tolérance aux pannes}
+
+La sortie réelle de \code{toDebugString()} sur le RDD du délai moyen par ville met en évidence la frontière de shuffle (\texttt{+-(2)}) introduite par \code{reduceByKey} :
+
+\begin{lstlisting}
+(2) PythonRDD[14] at RDD at PythonRDD.scala:53 []
+ |  MapPartitionsRDD[13] at mapPartitions at PythonRDD.scala:160 []
+ |  ShuffledRDD[12] at partitionBy at NativeMethodAccessorImpl.java:0 []
+ +-(2) PairwiseRDD[11] at reduceByKey at /workspace/src/batch/rdd_analysis.py:59 []
+    |  PythonRDD[10] at reduceByKey at /workspace/src/batch/rdd_analysis.py:59 []
+    |  s3a://lake/bronze/history/urgences_history.jsonl MapPartitionsRDD[1] at textFile []
+    |  s3a://lake/bronze/history/urgences_history.jsonl HadoopRDD[0] at textFile []
+\end{lstlisting}
+
+\begin{itemize}\setlength{\itemsep}{1pt}
+    \item \textbf{Transformations \textit{lazy} (étroites / \textit{narrow})} : \code{sc.textFile()}, \code{map(json.loads)}, \code{filter(...)}, \code{map(k,v)}, \code{mapValues(...)}. Elles ne déclenchent aucun calcul immédiat et sont fusionnées au sein d'un même stage.
+    \item \textbf{Transformations \textit{lazy} (larges / \textit{wide})} : \code{reduceByKey(...)} et \code{aggregateByKey(...)}. Elles imposent une redistribution réseau par clé (\textit{shuffle}) et découpent le DAG en stages distincts.
+    \item \textbf{Actions} : \code{count()}, \code{collect()}, \code{takeOrdered(5,...)}. Ce sont elles qui déclenchent la compilation du DAG et la soumission des jobs au cluster.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.80\linewidth]{../evidence/05_partie2_spark_ui_dag.png}
+\caption{Capture Spark UI (History Server) du Job 4 (\code{Part2-Q4} : \code{reduceByKey} sur le délai moyen par ville, \code{app-20261121122937-0001}). Elle prouve la découpe exacte en \textbf{2 stages} (Stage~5 et Stage~6, 2 tâches chacun), la lecture de \texttt{12,6~MiB} en entrée et la réduction du shuffle à seulement \texttt{464,0~B} grâce à la pré-agrégation locale (\textit{map-side combine}).}
+\end{figure}
+
+\textbf{Explication du shuffle et tolérance aux pannes :} sur l'ensemble de l'application Partie~2, Spark UI relève \textbf{8 jobs et 13 stages}. Pour chaque agrégation par clé (Jobs~3 à~7), le DAG se scinde exactement en \textbf{2 stages}. Avant le transfert réseau, \code{reduceByKey} effectue une \textit{pré-agrégation locale} dans chaque partition (réduisant \texttt{12,6~MiB} d'événements à \texttt{464~octets} de couples \texttt{(ville, (somme, n))} transférés sur le réseau, contre \texttt{384~o} pour le comptage simple et \texttt{949~o} pour les 40 établissements). En cas de perte d'un Executor, Spark n'a pas besoin de répliquer les données intermédiaires : le \textbf{lineage} immuable du RDD permet au Driver de recalculer uniquement les partitions perdues depuis le fichier Bronze sur MinIO (ou depuis les fichiers de shuffle persistés sur les Workers survivants).
+
+% ============================================================================
+% 4. PARTIE 3 : SPARK SQL ET DATAFRAMES
+% ============================================================================
+\section{Partie 3 — Spark SQL et DataFrames}
+
+\subsection{Schémas explicites, recalcul DataFrame / SQL et jointure \texttt{facilities}}
+
+Le script \code{scripts/04_part3_dataframes.py} (\code{app-20261121123119-0002}, fuseau \texttt{UTC}) lit \code{urgences_history.jsonl} (\texttt{50\,000} lignes, \texttt{0} \code{event_time} nul) et \code{facilities.json} (\texttt{40} lignes, \code{multiLine=true}) à l'aide de schémas \code{StructType} explicites (\code{src/common/schemas.py}), sans aucune inférence :
+\begin{itemize}\setlength{\itemsep}{0pt}
+    \item \code{URGENCES_EVENT_SCHEMA} (11 champs) : \code{visit_id}, \code{patient_id}, \code{facility_id}, \code{city}, \code{status}, \code{department}, \code{desk_id}, \code{transfer_to} (\texttt{StringType}), \code{priority}, \code{wait_minutes} (\texttt{IntegerType}, nullables), \code{event_time} (\texttt{TimestampType}, UTC).
+    \item \code{FACILITIES_SCHEMA} (8 champs) : \code{facility_id}, \code{name}, \code{city}, \code{hospital_group}, \code{type} (\texttt{StringType}), \code{beds} (\texttt{IntegerType}), \code{latitude}, \code{longitude} (\texttt{DoubleType}).
+\end{itemize}
+
+Le recalcul du délai moyen par ville via l'API DataFrame et via Spark SQL (\code{createOrReplaceTempView("urgences_events")}) produit des valeurs \textbf{rigoureusement identiques} à la Partie~2 RDD (Casablanca : \texttt{44,30~min} sur \texttt{4\,039} prises ; Rabat : \texttt{41,75~min} sur \texttt{3\,110} ; Tanger : \texttt{37,14~min} sur \texttt{2\,773} ; Marrakech : \texttt{38,83~min} sur \texttt{2\,568}).
+
+\begin{table}[H]
+\centering
+\caption{Jointure \code{events} $\bowtie$ \code{facilities} : prises en charge et délai d'attente moyen par ville et type d'établissement.}
+\scriptsize
+\begin{tabular}{@{} l r r | r r | r r | r r @{}}
+\toprule
+& \multicolumn{2}{c|}{\textbf{CHU}} & \multicolumn{2}{c|}{\textbf{HOPITAL\_REGIONAL}} & \multicolumn{2}{c|}{\textbf{CLINIQUE}} & \multicolumn{2}{c}{\textbf{CENTRE\_SANTE}} \\
+\textbf{Ville} & \textbf{Prises} & \textbf{Moy (min)} & \textbf{Prises} & \textbf{Moy (min)} & \textbf{Prises} & \textbf{Moy (min)} & \textbf{Prises} & \textbf{Moy (min)} \\
+\midrule
+Casablanca & 1\,375 & 48,88 & 1\,283 & 45,52 & 999 & 37,75 & 382 & 40,91 \\
+Rabat      & 1\,328 & 45,12 &   895 & 42,75 & 493 & 34,32 & 394 & 37,44 \\
+Marrakech  &   676 & 42,62 &   821 & 41,21 & 701 & 33,42 & 370 & 36,84 \\
+Tanger     &   683 & 42,47 &   839 & 38,21 & 719 & 32,32 & 532 & 35,13 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Dans toutes les villes, les \code{CHU} enregistrent les délais moyens les plus élevés (\texttt{42,47} à \texttt{48,88~min}) suivis des hôpitaux régionaux, tandis que les cliniques affichent les délais les plus courts (\texttt{32,32} à \texttt{37,75~min}).
+
+\subsection{UDF \texttt{wait\_band} vs expression native \texttt{when}/\texttt{otherwise}}
+
+Sur les \texttt{12\,490} événements \code{CARE_STARTED} mis en cache, l'UDF Python \code{wait_band_udf} et l'expression Catalyst native \code{F.when/otherwise} produisent une classification strictement identique (\textbf{0 écart}) : \code{court} ($<15$~min) = \textbf{985} (\texttt{7,89\,\%}), \code{moyen} ($15$--$45$~min) = \textbf{6\,743} (\texttt{53,99\,\%}), \code{long} ($>45$~min) = \textbf{4\,762} (\texttt{38,13\,\%}).
+
+Le benchmark (1~échauffement + 5~exécutions chronométrées sur le même DataFrame en cache, calculant \code{groupBy("wait_band").count().collect()}) mesure :
+\begin{itemize}\setlength{\itemsep}{1pt}
+    \item \textbf{UDF Python} : médiane = \textbf{0,2486~s}, moyenne = \texttt{0,2573~s} (min \texttt{0,2275~s}, max \texttt{0,2909~s}) ;
+    \item \textbf{Expression native \code{when}/\code{otherwise}} : médiane = \textbf{0,1310~s}, moyenne = \texttt{0,1309~s} (min \texttt{0,1262~s}, max \texttt{0,1335~s}) — soit un gain mesuré de \textbf{1,90$\times$}.
+\end{itemize}
+
+\textbf{Explication technique :} une UDF Python est une boîte noire pour Catalyst ; chaque ligne doit être sérialisée hors de la JVM, transférée via un socket IPC vers un worker Python, évaluée puis désérialisée vers la JVM. L'expression native \code{when/otherwise} reste intégralement dans la JVM, bénéficie de la génération de bytecode optimisé (\textit{Whole-Stage Codegen}) de Tungsten et s'opère directement sur la représentation binaire compacte sans sérialisation Python.
+
+\subsection{Recalcul du délai par auto-jointure, dédoublonnage et Parquet Silver}
+
+\textbf{Dédoublonnage (\code{dropDuplicates(['visit_id','status'])}) :} les effectifs passent de \textbf{50\,000} lignes brutes à \textbf{49\,000} lignes nettoyées, soit exactement \textbf{1\,000 doublons supprimés (2,00\,\%)}. L'audit spécifique sur les groupes dupliqués confirme \textbf{0 groupe à payloads divergents} : les doublons générés étant des réémissions exactes, le caractère potentiellement non déterministe de \code{dropDuplicates} en cas de lignes non identiques n'affecte aucun champ utile sur ce jeu de données (en production avec des doublons modifiés, un fenêtrage déterministe par horodatage de réception serait préférable). Après dédoublonnage, les moyennes par ville restent quasi inchangées (Casablanca \texttt{44,31~min} sur \texttt{3\,957} prises ; Rabat \texttt{41,72~min} sur \texttt{3\,049} ; Tanger \texttt{37,17~min} sur \texttt{2\,725} ; Marrakech \texttt{38,82~min} sur \texttt{2\,519}).
+
+\textbf{Auto-jointure \code{ARRIVED} $\leftrightarrow$ \code{CARE_STARTED} :} appliquée sur les données dédoublonnées (afin d'éviter tout produit cartésien sur les clés en double), l'auto-jointure sur \code{visit_id} apparie les \textbf{12\,250} événements \code{ARRIVED} aux \textbf{12\,250} événements \code{CARE_STARTED} avec \textbf{12\,250 correspondances exactes (0 écart, erreur maximale = 0,0~min)} vis-à-vis de \code{wait_minutes}.
+
+\textbf{Couche Silver Parquet partitionnée par \code{city} :} les \texttt{49\,000} événements nettoyés sont écrits dans \code{s3a://lake/silver/urgences_history/} en \texttt{3,198~s} et relus intégralement (\texttt{49\,000} lignes, 4 villes). La commande \code{mc ls --recursive local/lake/} (sortie réelle ci-dessous) confirme les couches Bronze et Silver partitionnées par \code{city} (\texttt{$\approx$940~KiB} Parquet Snappy vs \texttt{12,57~MiB} JSONL Bronze, soit un facteur de compression d'environ \textbf{13,7$\times$}) :
+
+\begin{lstlisting}
+[2026-11-21 12:28:30 UTC]  13MiB STANDARD bronze/history/urgences_history.jsonl
+[2026-11-21 12:31:44 UTC]     0B STANDARD silver/urgences_history/_SUCCESS
+[2026-11-21 12:31:43 UTC] 121KiB STANDARD silver/urgences_history/city=Casablanca/part-00000-...snappy.parquet
+[2026-11-21 12:31:44 UTC] 181KiB STANDARD silver/urgences_history/city=Casablanca/part-00001-...snappy.parquet
+[2026-11-21 12:31:43 UTC]  77KiB STANDARD silver/urgences_history/city=Marrakech/part-00000-...snappy.parquet
+[2026-11-21 12:31:44 UTC] 118KiB STANDARD silver/urgences_history/city=Marrakech/part-00001-...snappy.parquet
+[2026-11-21 12:31:44 UTC]  92KiB STANDARD silver/urgences_history/city=Rabat/part-00000-...snappy.parquet
+[2026-11-21 12:31:44 UTC] 141KiB STANDARD silver/urgences_history/city=Rabat/part-00001-...snappy.parquet
+[2026-11-21 12:31:44 UTC]  83KiB STANDARD silver/urgences_history/city=Tanger/part-00000-...snappy.parquet
+[2026-11-21 12:31:44 UTC] 127KiB STANDARD silver/urgences_history/city=Tanger/part-00001-...snappy.parquet
+\end{lstlisting}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\linewidth]{../evidence/08_minio_console_silver_parquet.png}
+\caption{Console MinIO sur \code{lake/silver/urgences_history/} : cette capture prouve la présence du marqueur \code{_SUCCESS} et le partitionnement physique effectif des fichiers Parquet par \code{city} (\texttt{Casablanca}, \texttt{Marrakech}, \texttt{Rabat}, \texttt{Tanger}).}
+\end{figure}
+
+\subsection{Analyse du plan \texttt{explain(True)} et stratégie de jointure}
+
+La sortie intégrale de \code{explain(True)} sur la jointure \code{events} $\bowtie$ \code{facilities} (et son agrégation par ville et type) est archivée dans \code{reports/evidence/partie3_explain_plan.txt}. L'extrait annoté ci-dessous met en lumière les 4 étapes du compilateur Catalyst :
+
+\begin{lstlisting}
+== Parsed / Analyzed Logical Plan ==
+Aggregate [city#3, facility_type#163], [count(1), avg(wait_minutes#6), ...]
++- Filter ((status#4 = CARE_STARTED) AND isnotnull(wait_minutes#6))
+   +- Join Inner, (facility_id#2 = facility_id#22)
+      :- Relation [visit_id..event_time (11 cols)] json
+      +- Project [facility_id#22, name#23, hospital_group#25, type#26, beds#27] json
+
+== Optimized Logical Plan (Catalyst : Predicate Pushdown + Column Pruning) ==
+Aggregate [city#3, facility_type#163], [...]
++- Project [city#3, wait_minutes#6, facility_type#163]
+   +- Join Inner, (facility_id#2 = facility_id#22)
+      :- Project [facility_id#2, city#3, wait_minutes#6]
+      :  +- Filter ((status#4 = CARE_STARTED) AND isnotnull(wait_minutes#6) AND isnotnull(facility_id#2))
+      +- Project [facility_id#22, type#26 AS facility_type#163]
+         +- Filter isnotnull(facility_id#22)
+
+== Physical Plan (AQE + BroadcastHashJoin + Tungsten HashAggregate) ==
+AdaptiveSparkPlan isFinalPlan=false
++- Sort [city#3 ASC, facility_type#163 ASC]
+   +- HashAggregate (final) <- Exchange hashpartitioning(city#3, facility_type#163, 8)
+      +- HashAggregate (partial)
+         +- BroadcastHashJoin [facility_id#2], [facility_id#22], Inner, BuildRight, false
+            :- FileScan json [facility_id,city,status,wait_minutes] PushedFilters: [EqualTo(status,CARE_STARTED), ...]
+            +- BroadcastExchange HashedRelationBroadcastMode(facility_id#22)
+               +- FileScan json [facility_id,type] (facilities.json: 40 rows, 9.5 KiB)
+\end{lstlisting}
+
+\begin{itemize}\setlength{\itemsep}{1pt}
+    \item \textbf{Plan logique analysé vs optimisé (Catalyst)} : Catalyst déplace le filtre \code{status = CARE_STARTED} et les contrôles \code{isnotnull} \textit{en dessous} de la jointure (\textit{Predicate Pushdown}) et élimine les colonnes inutiles (\textit{Column Pruning} : seules 4 colonnes sur 11 sont lues sur \code{events} et 2 sur 8 sur \code{facilities}).
+    \item \textbf{Stratégie physique (\code{BroadcastHashJoin})} : le référentiel \code{facilities.json} (\texttt{9,5~KiB}) étant très inférieur au seuil \code{spark.sql.autoBroadcastJoinThreshold} (\texttt{10~Mo}), Spark diffuse la table de dimension vers chaque Executor (\code{BroadcastExchange} en \texttt{3~ms}) et évite un \code{SortMergeJoin} coûteux qui aurait shufflé l'ensemble des événements.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{0.42\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{../evidence/07_partie3_spark_ui_sql_dag.png}
+    \caption{Plan SQL \code{Query 6} : \code{BroadcastExchange} (\texttt{3~ms}) et \code{BroadcastHashJoin} (\texttt{12\,490} lignes).}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.55\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{../evidence/09_partie3_spark_ui_join_stages.png}
+    \caption{DAG et stages du \code{Job 18} (\code{Query 6}) : \code{AQEShuffleRead}, \code{WholeStageCodegen} et \texttt{1\,318~B} de shuffle.}
+\end{subfigure}
+\caption{Preuves Spark UI de la Partie~3 (\code{Part3-Q3}, \code{app-20261121123119-0002}) : la figure~(a) prouve la diffusion de \code{facilities.json} (\texttt{9,5~KiB}) via \code{BroadcastHashJoin} ; la figure~(b) montre les stages exécutés et la fusion \code{WholeStageCodegen} sous AQE.}
+\end{figure}
+
+\subsection{Comparaison RDD, DataFrame et Dataset avec mesures réelles}
+
+Un benchmark équitable (1~échauffement + 5~exécutions mesurées sur la même tâche de bout en bout : lecture de \code{s3a://lake/bronze/history/urgences_history.jsonl}, filtre \code{CARE_STARTED}, comptage et délai moyen par ville) donne :
+\begin{itemize}\setlength{\itemsep}{1pt}
+    \item \textbf{API RDD (SparkCore)} : médiane = \textbf{0,3588~s}, moyenne = \texttt{0,3632~s} (\texttt{[0,3966, 0,3506, 0,3588, 0,3630, 0,3472]~s}) ;
+    \item \textbf{API DataFrame (Spark SQL)} : médiane = \textbf{0,2932~s}, moyenne = \texttt{0,2832~s} (\texttt{[0,2932, 0,3003, 0,3133, 0,2764, 0,2329]~s}) — soit \textbf{1,22$\times$ plus rapide} en médiane.
+\end{itemize}
+
+Sur \texttt{50\,000} lignes (\texttt{12,6~MiB}), le temps d'accès S3A et l'ordonnancement des tâches pèsent déjà une fraction notable du temps total, ce qui explique un gain modéré (\texttt{1,22$\times$}) ; néanmoins l'écart s'amplifie fortement à grande échelle grâce à l'exécution 100\,\% JVM/Tungsten (pas de \code{json.loads} en Python ni de sérialisation IPC), au \textit{Column Pruning} et au \textit{Whole-Stage Codegen}.
+
+\begin{table}[H]
+\centering
+\caption{Synthèse comparative RDD, DataFrame et Dataset (typage, Catalyst, Tungsten et usage dans UrgenceNet.ma).}
+\scriptsize
+\begin{tabularx}{\linewidth}{@{} l X X X @{}}
+\toprule
+\textbf{Critère} & \textbf{RDD (SparkCore)} & \textbf{DataFrame (Spark SQL)} & \textbf{Dataset (Scala / Java)} \\
+\midrule
+\textbf{Typage} & Typé à la compilation en Scala/Java, dynamique en Python & Schéma \code{StructType} vérifié à l'exécution (\textit{runtime}) & Typage fort statique à la compilation (encodé par \code{Encoder}) \\
+\textbf{Optimiseur Catalyst} & Aucun (code impératif opaque) & Complet (pushdown, pruning, réordonnancement, BroadcastJoin) & Complet (même plan logique/physique que DataFrame) \\
+\textbf{Moteur Tungsten} & Non (objets JVM / Python génériques, overhead GC) & Oui (mémoire binaire off-heap, Whole-Stage Codegen) & Oui (sauf lambdas typées nécessitant désérialisation) \\
+\textbf{Disponibilité PySpark} & Oui (Partie 2 : \texttt{0,3588~s} méd.) & Oui (Partie 3 : \texttt{0,2932~s} méd., \textbf{1,22$\times$}) & Non disponible en Python (API Scala/Java uniquement) \\
+\textbf{Usage UrgenceNet.ma} & Compréhension DAG/lineage et futur GraphX (Scala) & Pipeline batch, SQL, Parquet Silver et futur Structured Streaming & Recommandé côté Scala si typage fort requis (GraphX / jobs JVM) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================================
+% 5. CONCLUSION, LIMITES ET CHECKLIST DE SOUTENANCE
+% ============================================================================
+\section{Conclusion du Jalon 1, limites connues et préparation de la suite}
+
+\subsection{Bilan des réalisations et validation globale}
+
+L'ensemble des exigences du Jalon~1 (tests d'acceptation \texttt{T01} à \texttt{T20}) est validé :
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+    \item environnement Docker Compose reproductible démarrant en une commande (\code{docker compose up -d --build}) ;
+    \item chaîne batch complète vérifiée de bout en bout (génération $\rightarrow$ Bronze MinIO $\rightarrow$ RDD $\rightarrow$ DataFrames/SQL $\rightarrow$ Silver Parquet partitionné par \code{city}) ;
+    \item suite de \textbf{9 tests automatisés} (\code{pytest} : schémas, qualité des 50\,000 événements, équivalence RDD / DataFrame / SQL, limites \code{wait_band}, auto-jointure, \code{BroadcastHashJoin} et Parquet) passant intégralement ;
+    \item connectivité Kafka temps réel vérifiée (\code{producer.py --mode kafka --rate 20 --max-events 40} $\rightarrow$ 40 messages publiés à \texttt{19,99~évts/s} et relus depuis le topic \code{urgences}).
+\end{itemize}
+
+\subsection{Limites connues et extensibilité vers les Parties 4 à 6}
+
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+    \item \textbf{Données synthétiques de remplacement} : \code{producer.py} et \code{facilities.json} ont été recréés conformément au PDF faute de fichiers fournis ; les délais et volumes reflètent donc des distributions pédagogiques documentées dans \code{README.md}.
+    \item \textbf{Image MinIO} : utilisation de \code{cgr.dev/chainguard/minio} suite au retrait des dépôts publics \code{minio/minio} sur Docker Hub et Quay.
+    \item \textbf{Échelle locale} : sur 50\,000 événements (2 Workers, 4 cœurs), le surcoût fixe de soumission des tâches réduit le différentiel apparent entre RDD et DataFrame par rapport à des volumes multi-gigaoctets.
+    \item \textbf{Préparation Parties 4--6} : le topic Kafka \code{urgences} (3 partitions), le générateur \code{--mode kafka --rate 20} (avec retards $>10$~min et doublons), les schémas \code{src/common/schemas.py} et tous les chemins MinIO (\code{bronze/urgences_raw/}, \code{silver/urgences_clean/}, \code{gold/kpi_facility_10min/}, \code{gold/graph_analysis/}, \code{checkpoints/}) sont déjà en place pour accueillir Structured Streaming, Delta Lake, GraphFrames et GraphX (Scala \code{2.12.18}) sans refonte.
+\end{itemize}
+
+\subsection{Checklist de démonstration en direct (Jalon 1)}
+
+\begin{enumerate}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+    \item Démarrer et contrôler la plateforme : \code{docker compose up -d --build} puis \code{./scripts/00_verify_partie1.sh}.
+    \item Montrer Spark Master UI (\code{http://127.0.0.1:8080}, 2 Workers actifs) et MinIO Console (\code{http://127.0.0.1:9001}, bucket \code{lake}).
+    \item Lancer la génération et le dépôt Bronze : \code{./scripts/01_generate_history.sh} puis \code{./scripts/02_upload_bronze.sh}.
+    \item Exécuter Partie~2 (\code{scripts/03_part2_rdd.py}) et inspecter le DAG 2 stages du Job~4 dans Spark History Server (\code{http://127.0.0.1:18080}).
+    \item Exécuter Partie~3 (\code{scripts/04_part3_dataframes.py}), afficher \code{mc ls --recursive local/lake/} et commenter \code{BroadcastHashJoin} dans Spark UI et \code{partie3_explain_plan.txt}.
+    \item Exécuter la suite de tests : \code{docker compose exec jupyter pytest -v /workspace/tests}.
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,57 @@
+{
+  "timestamp_utc": "2026-11-21T12:51:52.671953+00:00",
+  "spark": {
+    "version": "3.5.5",
+    "master": "spark://spark-master:7077",
+    "appName": "UrgenceNet-Part1-EnvCheck",
+    "defaultParallelism": 4,
+    "applicationId": "app-20261121125147-0000",
+    "uiWebUrl": "http://jupyter:4040",
+    "python_version": "3.10.12",
+    "java_version": "17.0.14",
+    "scala_version": "2.12.18",
+    "hadoop_version": "3.3.4",
+    "distributed_sum_1_to_100": 5050,
+    "executor_hosts": [
+      "spark-worker-1",
+      "spark-worker-2"
+    ],
+    "s3a_bucket_accessible": true
+  },
+  "minio": {
+    "endpoint": "http://minio:9000",
+    "buckets": [
+      "lake"
+    ],
+    "required_bucket": "lake",
+    "bucket_exists": true,
+    "sample_objects": [
+      "bronze/history/urgences_history.jsonl",
+      "silver/urgences_history/_SUCCESS",
+      "silver/urgences_history/city=Casablanca/part-00000-67ce9aab-f2d4-4068-a6b5-883f7889db5f.c000.snappy.parquet",
+      "silver/urgences_history/city=Casablanca/part-00001-67ce9aab-f2d4-4068-a6b5-883f7889db5f.c000.snappy.parquet",
+      "silver/urgences_history/city=Marrakech/part-00000-67ce9aab-f2d4-4068-a6b5-883f7889db5f.c000.snappy.parquet",
+      "silver/urgences_history/city=Marrakech/part-00001-67ce9aab-f2d4-4068-a6b5-883f7889db5f.c000.snappy.parquet",
+      "silver/urgences_history/city=Rabat/part-00000-67ce9aab-f2d4-4068-a6b5-883f7889db5f.c000.snappy.parquet",
+      "silver/urgences_history/city=Rabat/part-00001-67ce9aab-f2d4-4068-a6b5-883f7889db5f.c000.snappy.parquet",
+      "silver/urgences_history/city=Tanger/part-00000-67ce9aab-f2d4-4068-a6b5-883f7889db5f.c000.snappy.parquet",
+      "silver/urgences_history/city=Tanger/part-00001-67ce9aab-f2d4-4068-a6b5-883f7889db5f.c000.snappy.parquet"
+    ]
+  },
+  "kafka": {
+    "bootstrap_servers": "kafka:9092",
+    "topics": [
+      "urgences"
+    ],
+    "required_topic": "urgences",
+    "topic_exists": true,
+    "partitions": [
+      0,
+      1,
+      2
+    ],
+    "partition_count": 3,
+    "expected_partitions": 3,
+    "partition_count_ok": true
+  }
+}

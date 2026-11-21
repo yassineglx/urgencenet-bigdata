@@ -1,0 +1,58 @@
+==============================================================================
+UrgenceNet.ma — Partie 2 : Traitement batch avec SparkCore (RDD)
+==============================================================================
+Application ID        : app-20261121122937-0001
+Master / Parallelism  : spark://spark-master:7077 / 4
+Source Bronze         : s3a://lake/bronze/history/urgences_history.jsonl (partitions=2)
+Total événements bruts: 50000
+Événements CARE_STARTED: 12490 (wait_minutes valides=12490, nulls=0)
+Événements TRIAGED    : 12493
+
+--- 1 & 2. Prises en charge et délai d'attente moyen par ville (reduceByKey) ---
+Ville          Prises en charge    Somme (min)  Délai moyen (min)
+Casablanca                 4039       178940.0              44.30
+Rabat                      3110       129851.0              41.75
+Tanger                     2773       102996.0              37.14
+Marrakech                  2568        99705.0              38.83
+(Cross-check aggregateByKey identique — reduceByKey=0.402s, aggregateByKey=0.400s)
+
+--- 3. Répartition des passages par priorité (TRIAGED uniquement) ---
+Priorité     Passages (TRIAGED)   Part (%)
+1                           760      6.08%
+2                          2106     16.86%
+3                          4147     33.19%
+4                          3511     28.10%
+5                          1969     15.76%
+
+--- 4. Top 5 des établissements par nombre de prises en charge (takeOrdered) ---
+Rang  ID      Ville        Type              Prises en charge  Nom
+1     F-013   Casablanca   CHU                            703  CHU Synthétique Casablanca Sud
+2     F-001   Tanger       CHU                            683  CHU Synthétique Tanger Nord
+3     F-031   Rabat        CHU                            683  CHU Synthétique Rabat Universitaire Sud
+4     F-032   Marrakech    CHU                            676  CHU Synthétique Marrakech Atlas
+5     F-011   Casablanca   CHU                            672  CHU Synthétique Casablanca Atlantique
+
+--- 5. Lineage RDD (toDebugString() sur délai moyen par ville) ---
+(2) PythonRDD[14] at RDD at PythonRDD.scala:53 []
+ |  MapPartitionsRDD[13] at mapPartitions at PythonRDD.scala:160 []
+ |  ShuffledRDD[12] at partitionBy at NativeMethodAccessorImpl.java:0 []
+ +-(2) PairwiseRDD[11] at reduceByKey at /workspace/src/batch/rdd_analysis.py:59 []
+    |  PythonRDD[10] at reduceByKey at /workspace/src/batch/rdd_analysis.py:59 []
+    |  s3a://lake/bronze/history/urgences_history.jsonl MapPartitionsRDD[1] at textFile at NativeMethodAccessorImpl.java:0 []
+    |  s3a://lake/bronze/history/urgences_history.jsonl HadoopRDD[0] at textFile at NativeMethodAccessorImpl.java:0 []
+
+--- 6. Classification Transformations (lazy) vs Actions ---
+  - sc.textFile()          | Transformation (lazy)  | Shuffle: Non        | Lecture partitionnée depuis MinIO S3A
+  - map(json.loads)        | Transformation (lazy)  | Shuffle: Non        | Parsing JSON ligne par ligne (narrow)
+  - filter(...)            | Transformation (lazy)  | Shuffle: Non        | Filtrage CARE_STARTED / TRIAGED et valeurs non nulles (narrow)
+  - map(key, value)        | Transformation (lazy)  | Shuffle: Non        | Projection en paires clé-valeur (narrow)
+  - reduceByKey(...)       | Transformation (lazy)  | Shuffle: Oui (wide) | Agrégation par clé avec pré-agrégation locale + shuffle (wide)
+  - aggregateByKey(...)    | Transformation (lazy)  | Shuffle: Oui (wide) | Agrégation en un passage (somme, effectif) + shuffle (wide)
+  - mapValues(...)         | Transformation (lazy)  | Shuffle: Non        | Division somme/effectif en préservant le partitionnement (narrow)
+  - count()                | Action                 | Shuffle: Non        | Déclenche l'exécution et renvoie le nombre total d'éléments
+  - collect()              | Action                 | Shuffle: Non        | Déclenche l'exécution et rapatrie les résultats agrégés au Driver
+  - takeOrdered(5, ...)    | Action                 | Shuffle: Non        | Déclenche l'exécution et renvoie le Top 5 trié au Driver
+
+Temps total Partie 2 : 9.537s
+==============================================================================
+Saved JSON evidence to /workspace/reports/evidence/partie2_rdd_results.json

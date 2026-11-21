@@ -1,0 +1,46 @@
+# Environment & secrets
+.env
+config/minio.env
+
+# Generated datasets & local logs
+/urgences_history.jsonl
+data/generated/*
+!data/generated/.gitkeep
+logs/*
+!logs/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Spark local artifacts
+spark-warehouse/
+metastore_db/
+derby.log
+
+# LaTeX build artifacts (keep .tex and final .pdf)
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.lot
+*.out
+*.synctex.gz
+*.toc
+reports/latex/*.log
+
+# OS & IDEs
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

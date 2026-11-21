@@ -1,0 +1,87 @@
+=== EXPLAIN(TRUE) : JOIN events x facilities ===
+== Parsed Logical Plan ==
+'Join UsingJoin(Inner, [facility_id])
+:- Relation [visit_id#0,patient_id#1,facility_id#2,city#3,status#4,priority#5,wait_minutes#6,department#7,desk_id#8,transfer_to#9,event_time#10] json
++- Project [facility_id#22, name#23 AS facility_name#162, hospital_group#25, type#26 AS facility_type#163, beds#27]
+   +- Relation [facility_id#22,name#23,city#24,hospital_group#25,type#26,beds#27,latitude#28,longitude#29] json
+
+== Analyzed Logical Plan ==
+facility_id: string, visit_id: string, patient_id: string, city: string, status: string, priority: int, wait_minutes: int, department: string, desk_id: string, transfer_to: string, event_time: timestamp, facility_name: string, hospital_group: string, facility_type: string, beds: int
+Project [facility_id#2, visit_id#0, patient_id#1, city#3, status#4, priority#5, wait_minutes#6, department#7, desk_id#8, transfer_to#9, event_time#10, facility_name#162, hospital_group#25, facility_type#163, beds#27]
++- Join Inner, (facility_id#2 = facility_id#22)
+   :- Relation [visit_id#0,patient_id#1,facility_id#2,city#3,status#4,priority#5,wait_minutes#6,department#7,desk_id#8,transfer_to#9,event_time#10] json
+   +- Project [facility_id#22, name#23 AS facility_name#162, hospital_group#25, type#26 AS facility_type#163, beds#27]
+      +- Relation [facility_id#22,name#23,city#24,hospital_group#25,type#26,beds#27,latitude#28,longitude#29] json
+
+== Optimized Logical Plan ==
+Project [facility_id#2, visit_id#0, patient_id#1, city#3, status#4, priority#5, wait_minutes#6, department#7, desk_id#8, transfer_to#9, event_time#10, facility_name#162, hospital_group#25, facility_type#163, beds#27]
++- Join Inner, (facility_id#2 = facility_id#22)
+   :- Filter isnotnull(facility_id#2)
+   :  +- Relation [visit_id#0,patient_id#1,facility_id#2,city#3,status#4,priority#5,wait_minutes#6,department#7,desk_id#8,transfer_to#9,event_time#10] json
+   +- Project [facility_id#22, name#23 AS facility_name#162, hospital_group#25, type#26 AS facility_type#163, beds#27]
+      +- Filter isnotnull(facility_id#22)
+         +- Relation [facility_id#22,name#23,city#24,hospital_group#25,type#26,beds#27,latitude#28,longitude#29] json
+
+== Physical Plan ==
+AdaptiveSparkPlan isFinalPlan=false
++- Project [facility_id#2, visit_id#0, patient_id#1, city#3, status#4, priority#5, wait_minutes#6, department#7, desk_id#8, transfer_to#9, event_time#10, facility_name#162, hospital_group#25, facility_type#163, beds#27]
+   +- BroadcastHashJoin [facility_id#2], [facility_id#22], Inner, BuildRight, false
+      :- Filter isnotnull(facility_id#2)
+      :  +- FileScan json [visit_id#0,patient_id#1,facility_id#2,city#3,status#4,priority#5,wait_minutes#6,department#7,desk_id#8,transfer_to#9,event_time#10] Batched: false, DataFilters: [isnotnull(facility_id#2)], Format: JSON, Location: InMemoryFileIndex(1 paths)[s3a://lake/bronze/history/urgences_history.jsonl], PartitionFilters: [], PushedFilters: [IsNotNull(facility_id)], ReadSchema: struct<visit_id:string,patient_id:string,facility_id:string,city:string,status:string,priority:in...
+      +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=317]
+         +- Project [facility_id#22, name#23 AS facility_name#162, hospital_group#25, type#26 AS facility_type#163, beds#27]
+            +- Filter isnotnull(facility_id#22)
+               +- FileScan json [facility_id#22,name#23,hospital_group#25,type#26,beds#27] Batched: false, DataFilters: [isnotnull(facility_id#22)], Format: JSON, Location: InMemoryFileIndex(1 paths)[file:/workspace/data/reference/facilities.json], PartitionFilters: [], PushedFilters: [IsNotNull(facility_id)], ReadSchema: struct<facility_id:string,name:string,hospital_group:string,type:string,beds:int>
+
+
+=== EXPLAIN(TRUE) : JOIN + FILTER CARE_STARTED + GROUPBY (city, facility_type) ===
+== Parsed Logical Plan ==
+'Sort ['city ASC NULLS FIRST, 'facility_type ASC NULLS FIRST], true
++- Aggregate [city#3, facility_type#163], [city#3, facility_type#163, count(1) AS care_count#201L, avg(wait_minutes#6) AS avg_wait_minutes#203, min(wait_minutes#6) AS min_wait_minutes#205, max(wait_minutes#6) AS max_wait_minutes#207]
+   +- Filter ((status#4 = CARE_STARTED) AND isnotnull(wait_minutes#6))
+      +- Project [facility_id#2, visit_id#0, patient_id#1, city#3, status#4, priority#5, wait_minutes#6, department#7, desk_id#8, transfer_to#9, event_time#10, facility_name#162, hospital_group#25, facility_type#163, beds#27]
+         +- Join Inner, (facility_id#2 = facility_id#22)
+            :- Relation [visit_id#0,patient_id#1,facility_id#2,city#3,status#4,priority#5,wait_minutes#6,department#7,desk_id#8,transfer_to#9,event_time#10] json
+            +- Project [facility_id#22, name#23 AS facility_name#162, hospital_group#25, type#26 AS facility_type#163, beds#27]
+               +- Relation [facility_id#22,name#23,city#24,hospital_group#25,type#26,beds#27,latitude#28,longitude#29] json
+
+== Analyzed Logical Plan ==
+city: string, facility_type: string, care_count: bigint, avg_wait_minutes: double, min_wait_minutes: int, max_wait_minutes: int
+Sort [city#3 ASC NULLS FIRST, facility_type#163 ASC NULLS FIRST], true
++- Aggregate [city#3, facility_type#163], [city#3, facility_type#163, count(1) AS care_count#201L, avg(wait_minutes#6) AS avg_wait_minutes#203, min(wait_minutes#6) AS min_wait_minutes#205, max(wait_minutes#6) AS max_wait_minutes#207]
+   +- Filter ((status#4 = CARE_STARTED) AND isnotnull(wait_minutes#6))
+      +- Project [facility_id#2, visit_id#0, patient_id#1, city#3, status#4, priority#5, wait_minutes#6, department#7, desk_id#8, transfer_to#9, event_time#10, facility_name#162, hospital_group#25, facility_type#163, beds#27]
+         +- Join Inner, (facility_id#2 = facility_id#22)
+            :- Relation [visit_id#0,patient_id#1,facility_id#2,city#3,status#4,priority#5,wait_minutes#6,department#7,desk_id#8,transfer_to#9,event_time#10] json
+            +- Project [facility_id#22, name#23 AS facility_name#162, hospital_group#25, type#26 AS facility_type#163, beds#27]
+               +- Relation [facility_id#22,name#23,city#24,hospital_group#25,type#26,beds#27,latitude#28,longitude#29] json
+
+== Optimized Logical Plan ==
+Sort [city#3 ASC NULLS FIRST, facility_type#163 ASC NULLS FIRST], true
++- Aggregate [city#3, facility_type#163], [city#3, facility_type#163, count(1) AS care_count#201L, avg(wait_minutes#6) AS avg_wait_minutes#203, min(wait_minutes#6) AS min_wait_minutes#205, max(wait_minutes#6) AS max_wait_minutes#207]
+   +- Project [city#3, wait_minutes#6, facility_type#163]
+      +- Join Inner, (facility_id#2 = facility_id#22)
+         :- Project [facility_id#2, city#3, wait_minutes#6]
+         :  +- Filter ((isnotnull(status#4) AND ((status#4 = CARE_STARTED) AND isnotnull(wait_minutes#6))) AND isnotnull(facility_id#2))
+         :     +- Relation [visit_id#0,patient_id#1,facility_id#2,city#3,status#4,priority#5,wait_minutes#6,department#7,desk_id#8,transfer_to#9,event_time#10] json
+         +- Project [facility_id#22, type#26 AS facility_type#163]
+            +- Filter isnotnull(facility_id#22)
+               +- Relation [facility_id#22,name#23,city#24,hospital_group#25,type#26,beds#27,latitude#28,longitude#29] json
+
+== Physical Plan ==
+AdaptiveSparkPlan isFinalPlan=false
++- Sort [city#3 ASC NULLS FIRST, facility_type#163 ASC NULLS FIRST], true, 0
+   +- Exchange rangepartitioning(city#3 ASC NULLS FIRST, facility_type#163 ASC NULLS FIRST, 8), ENSURE_REQUIREMENTS, [plan_id=363]
+      +- HashAggregate(keys=[city#3, facility_type#163], functions=[count(1), avg(wait_minutes#6), min(wait_minutes#6), max(wait_minutes#6)], output=[city#3, facility_type#163, care_count#201L, avg_wait_minutes#203, min_wait_minutes#205, max_wait_minutes#207])
+         +- Exchange hashpartitioning(city#3, facility_type#163, 8), ENSURE_REQUIREMENTS, [plan_id=360]
+            +- HashAggregate(keys=[city#3, facility_type#163], functions=[partial_count(1), partial_avg(wait_minutes#6), partial_min(wait_minutes#6), partial_max(wait_minutes#6)], output=[city#3, facility_type#163, count#219L, sum#220, count#221L, min#222, max#223])
+               +- Project [city#3, wait_minutes#6, facility_type#163]
+                  +- BroadcastHashJoin [facility_id#2], [facility_id#22], Inner, BuildRight, false
+                     :- Project [facility_id#2, city#3, wait_minutes#6]
+                     :  +- Filter (((isnotnull(status#4) AND (status#4 = CARE_STARTED)) AND isnotnull(wait_minutes#6)) AND isnotnull(facility_id#2))
+                     :     +- FileScan json [facility_id#2,city#3,status#4,wait_minutes#6] Batched: false, DataFilters: [isnotnull(status#4), (status#4 = CARE_STARTED), isnotnull(wait_minutes#6), isnotnull(facility_id..., Format: JSON, Location: InMemoryFileIndex(1 paths)[s3a://lake/bronze/history/urgences_history.jsonl], PartitionFilters: [], PushedFilters: [IsNotNull(status), EqualTo(status,CARE_STARTED), IsNotNull(wait_minutes), IsNotNull(facility_id)], ReadSchema: struct<facility_id:string,city:string,status:string,wait_minutes:int>
+                     +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=355]
+                        +- Project [facility_id#22, type#26 AS facility_type#163]
+                           +- Filter isnotnull(facility_id#22)
+                              +- FileScan json [facility_id#22,type#26] Batched: false, DataFilters: [isnotnull(facility_id#22)], Format: JSON, Location: InMemoryFileIndex(1 paths)[file:/workspace/data/reference/facilities.json], PartitionFilters: [], PushedFilters: [IsNotNull(facility_id)], ReadSchema: struct<facility_id:string,type:string>
+
