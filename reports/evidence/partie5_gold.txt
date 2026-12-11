@@ -1,0 +1,166 @@
+== kpi_facility_10min
+TOTALS {'rows': 138, 'distinct_keys': 138, 'arrivals': 1874, 'care_count': 1863}
+SILVER {'rows': 7470, 'arrivals': 1874, 'care_count': 1863}
++-------------------+-------------------+-----------+----------+--------------+--------+----------+--------+
+|window_start       |window_end         |facility_id|city      |hospital_group|arrivals|care_count|avg_wait|
++-------------------+-------------------+-----------+----------+--------------+--------+----------+--------+
+|2026-12-11 12:30:00|2026-12-11 12:40:00|F-011      |Casablanca|GHT-Atlantique|93      |94        |49.09   |
+|2026-12-11 12:30:00|2026-12-11 12:40:00|F-013      |Casablanca|GHT-Atlantique|91      |82        |50.3    |
+|2026-12-11 12:30:00|2026-12-11 12:40:00|F-031      |Rabat     |GHT-Atlantique|89      |89        |48.96   |
+|2026-12-11 12:30:00|2026-12-11 12:40:00|F-032      |Marrakech |GHT-Sud       |86      |88        |43.55   |
+|2026-12-11 12:30:00|2026-12-11 12:40:00|F-023      |Rabat     |GHT-Atlantique|81      |80        |50.11   |
+|2026-12-11 12:30:00|2026-12-11 12:40:00|F-001      |Tanger    |GHT-Nord      |79      |85        |42.08   |
+|2026-12-11 12:30:00|2026-12-11 12:40:00|F-003      |Tanger    |GHT-Nord      |66      |63        |38.29   |
+|2026-12-11 12:30:00|2026-12-11 12:40:00|F-015      |Casablanca|GHT-Atlantique|63      |64        |44.98   |
+|2026-12-11 12:30:00|2026-12-11 12:40:00|F-034      |Marrakech |GHT-Sud       |62      |63        |41.54   |
+|2026-12-11 12:30:00|2026-12-11 12:40:00|F-002      |Tanger    |GHT-Nord      |58      |58        |37.4    |
+|2026-12-11 12:30:00|2026-12-11 12:40:00|F-025      |Rabat     |GHT-Atlantique|53      |55        |42.02   |
+|2026-12-11 12:30:00|2026-12-11 12:40:00|F-012      |Casablanca|GHT-Atlantique|52      |53        |47.91   |
++-------------------+-------------------+-----------+----------+--------------+--------+----------+--------+
+only showing top 12 rows
+
+== DESCRIBE HISTORY kpi_facility_10min
++-------+-------------------+------------+--------------+--------+-------+-----------+-----------------------------------+
+|version|timestamp          |operation   |isolationLevel|inserted|updated|output_rows|engineInfo                         |
++-------+-------------------+------------+--------------+--------+-------+-----------+-----------------------------------+
+|3      |2026-12-11 12:54:48|MERGE       |Serializable  |42      |0      |42         |Apache-Spark/3.5.5 Delta-Lake/3.3.2|
+|2      |2026-12-11 12:38:41|MERGE       |Serializable  |74      |0      |74         |Apache-Spark/3.5.5 Delta-Lake/3.3.2|
+|1      |2026-12-11 12:29:51|MERGE       |Serializable  |22      |0      |22         |Apache-Spark/3.5.5 Delta-Lake/3.3.2|
+|0      |2026-12-11 12:29:36|CREATE TABLE|Serializable  |NULL    |NULL   |NULL       |Apache-Spark/3.5.5 Delta-Lake/3.3.2|
++-------+-------------------+------------+--------------+--------+-------+-----------+-----------------------------------+
+
+== kpi_priority_sliding
+TOTALS {'rows': 268, 'keys': 268}
++-------------------+-------------------+-----------+--------------+-------+--------------+--------------+
+|window_start       |window_end         |facility_id|hospital_group|triaged|priority_cases|priority_share|
++-------------------+-------------------+-----------+--------------+-------+--------------+--------------+
+|2026-12-11 12:30:00|2026-12-11 12:40:00|F-011      |GHT-Atlantique|94     |18            |0.191         |
+|2026-12-11 12:30:00|2026-12-11 12:40:00|F-031      |GHT-Atlantique|89     |16            |0.18          |
+|2026-12-11 12:30:00|2026-12-11 12:40:00|F-013      |GHT-Atlantique|88     |16            |0.182         |
+|2026-12-11 12:30:00|2026-12-11 12:40:00|F-032      |GHT-Sud       |87     |18            |0.207         |
+|2026-12-11 12:30:00|2026-12-11 12:40:00|F-001      |GHT-Nord      |86     |20            |0.233         |
+|2026-12-11 12:30:00|2026-12-11 12:40:00|F-023      |GHT-Atlantique|84     |14            |0.167         |
+|2026-12-11 12:25:00|2026-12-11 12:35:00|F-011      |GHT-Atlantique|71     |14            |0.197         |
+|2026-12-11 12:30:00|2026-12-11 12:40:00|F-003      |GHT-Nord      |66     |16            |0.242         |
+|2026-12-11 12:30:00|2026-12-11 12:40:00|F-015      |GHT-Atlantique|64     |13            |0.203         |
+|2026-12-11 12:30:00|2026-12-11 12:40:00|F-034      |GHT-Sud       |63     |11            |0.175         |
++-------------------+-------------------+-----------+--------------+-------+--------------+--------------+
+only showing top 10 rows
+
+== kpi_desk_sessions (sessions closes par le watermark)
+TOTALS {'sessions': 47, 'desks': 24, 'triages': 1678}
++--------+----------+-------------------+-------------------+------------+----------------+
+|desk_id |city      |first_event        |last_event         |triage_count|duration_minutes|
++--------+----------+-------------------+-------------------+------------+----------------+
+|T-TAN-04|Tanger    |2026-12-11 12:20:03|2026-12-11 12:36:50|59          |16.78           |
+|T-CAS-03|Casablanca|2026-12-11 12:20:39|2026-12-11 12:36:50|86          |16.18           |
+|T-CAS-02|Casablanca|2026-12-11 12:22:58|2026-12-11 12:36:47|86          |13.82           |
+|T-RAB-03|Rabat     |2026-12-11 12:24:02|2026-12-11 12:36:50|59          |12.8            |
+|T-CAS-04|Casablanca|2026-12-11 12:24:06|2026-12-11 12:36:45|98          |12.65           |
+|T-MAR-06|Marrakech |2026-12-11 12:24:21|2026-12-11 12:36:50|62          |12.48           |
+|T-MAR-03|Marrakech |2026-12-11 12:25:39|2026-12-11 12:36:40|52          |11.02           |
+|T-MAR-01|Marrakech |2026-12-11 12:26:11|2026-12-11 12:36:48|52          |10.62           |
+|T-RAB-05|Rabat     |2026-12-11 12:26:42|2026-12-11 12:36:45|74          |10.05           |
+|T-CAS-01|Casablanca|2026-12-11 12:27:17|2026-12-11 12:36:48|101         |9.52            |
++--------+----------+-------------------+-------------------+------------+----------------+
+only showing top 10 rows
+
+
+MinIO — lake/gold/
+[2026-12-11 12:29:38 UTC] 1.1KiB STANDARD _delta_log/00000000000000000000.crc
+[2026-12-11 12:29:36 UTC] 1.3KiB STANDARD _delta_log/00000000000000000000.json
+[2026-12-11 12:29:51 UTC] 8.8KiB STANDARD _delta_log/00000000000000000001.crc
+[2026-12-11 12:29:51 UTC] 8.8KiB STANDARD _delta_log/00000000000000000001.json
+[2026-12-11 12:38:41 UTC]  17KiB STANDARD _delta_log/00000000000000000002.crc
+[2026-12-11 12:38:41 UTC] 9.0KiB STANDARD _delta_log/00000000000000000002.json
+[2026-12-11 12:54:48 UTC]  24KiB STANDARD _delta_log/00000000000000000003.crc
+[2026-12-11 12:54:48 UTC] 8.9KiB STANDARD _delta_log/00000000000000000003.json
+[2026-12-11 12:29:36 UTC]     0B STANDARD _delta_log/_commits/
+[2026-12-11 12:29:51 UTC] 2.8KiB STANDARD part-00000-3b446766-50e8-49f2-9f53-6d969d053b5e-c000.snappy.parquet
+[2026-12-11 12:38:41 UTC] 3.2KiB STANDARD part-00000-93a986d6-7b10-4fdf-b9d2-df2e3773cba3-c000.snappy.parquet
+[2026-12-11 12:54:47 UTC] 3.0KiB STANDARD part-00000-eee48006-000c-4f29-b31a-77682412c60a-c000.snappy.parquet
+[2026-12-11 12:29:51 UTC] 3.1KiB STANDARD part-00001-0f8bdfa9-b383-4b12-8895-299c81473077-c000.snappy.parquet
+[2026-12-11 12:54:47 UTC] 3.1KiB STANDARD part-00001-662b7009-9b79-4ae5-a90e-ea48054526d2-c000.snappy.parquet
+[2026-12-11 12:38:41 UTC] 3.4KiB STANDARD part-00001-9df44ebe-b9b7-4174-80b3-325fc4081c41-c000.snappy.parquet
+[2026-12-11 12:54:47 UTC] 3.1KiB STANDARD part-00002-5c1ea254-5128-4147-847e-1ac678224bc6-c000.snappy.parquet
+[2026-12-11 12:38:41 UTC] 3.1KiB STANDARD part-00002-9c3f181c-7a48-4ddc-805b-477342de4393-c000.snappy.parquet
+[2026-12-11 12:29:51 UTC] 3.0KiB STANDARD part-00002-bef6224b-edf0-4266-982f-ccb6ca70a691-c000.snappy.parquet
+[2026-12-11 12:38:41 UTC] 3.1KiB STANDARD part-00003-0e576e07-b819-457f-a5ef-9b7136e2e00c-c000.snappy.parquet
+[2026-12-11 12:54:47 UTC] 3.1KiB STANDARD part-00003-2d4f752a-df98-4668-b84c-66d6c21dd53d-c000.snappy.parquet
+[2026-12-11 12:29:51 UTC] 3.1KiB STANDARD part-00003-8e0766b8-f4a1-4611-bdfd-84d21ea08f4b-c000.snappy.parquet
+[2026-12-11 12:54:47 UTC] 3.0KiB STANDARD part-00004-328d4182-a73c-4ce5-9285-022d38b48ed6-c000.snappy.parquet
+[2026-12-11 12:29:51 UTC] 3.0KiB STANDARD part-00004-6a9f8bcf-b661-43a8-880f-21a9cb8be3e7-c000.snappy.parquet
+[2026-12-11 12:38:41 UTC] 3.3KiB STANDARD part-00004-f87f8fc0-7e9b-4c00-a194-cba1f7c1554e-c000.snappy.parquet
+[2026-12-11 12:54:47 UTC] 3.1KiB STANDARD part-00005-a29cd8bb-c7b9-4305-8cc3-bf4e63a9538a-c000.snappy.parquet
+[2026-12-11 12:29:51 UTC] 3.0KiB STANDARD part-00005-ac1c0b35-033d-4692-b259-04bb57afa023-c000.snappy.parquet
+[2026-12-11 12:38:41 UTC] 3.2KiB STANDARD part-00005-d2f13a80-2fc1-43bd-b990-6cbbe1a5599b-c000.snappy.parquet
+[2026-12-11 12:29:51 UTC] 2.8KiB STANDARD part-00006-2a5a3e84-d888-4fb7-b57b-28c805dbdb62-c000.snappy.parquet
+[2026-12-11 12:54:47 UTC] 3.1KiB STANDARD part-00006-48ef998d-c4f3-424f-a94b-5d9f89bb10c7-c000.snappy.parquet
+[2026-12-11 12:38:41 UTC] 3.2KiB STANDARD part-00006-6915f708-b90a-460a-8108-f40b23635c99-c000.snappy.parquet
+[2026-12-11 12:38:41 UTC] 3.1KiB STANDARD part-00007-0bbaa500-4a9b-44ca-9f50-a258dcffce76-c000.snappy.parquet
+[2026-12-11 12:54:48 UTC] 3.2KiB STANDARD part-00007-345bfef1-eca4-461d-a597-8682a0f5cc49-c000.snappy.parquet
+[2026-12-11 12:29:51 UTC] 3.0KiB STANDARD part-00007-354fe21e-af74-495e-bae7-9814319fe5a4-c000.snappy.parquet
+[2026-12-11 12:29:38 UTC] 1.1KiB STANDARD _delta_log/00000000000000000000.crc
+[2026-12-11 12:29:38 UTC] 1.3KiB STANDARD _delta_log/00000000000000000000.json
+[2026-12-11 12:29:51 UTC] 8.8KiB STANDARD _delta_log/00000000000000000001.crc
+[2026-12-11 12:29:51 UTC] 8.9KiB STANDARD _delta_log/00000000000000000001.json
+[2026-12-11 12:38:41 UTC]  16KiB STANDARD _delta_log/00000000000000000002.crc
+[2026-12-11 12:38:41 UTC] 8.9KiB STANDARD _delta_log/00000000000000000002.json
+[2026-12-11 12:54:48 UTC]  19KiB STANDARD _delta_log/00000000000000000003.crc
+[2026-12-11 12:54:48 UTC]  10KiB STANDARD _delta_log/00000000000000000003.json
+[2026-12-11 12:29:38 UTC]     0B STANDARD _delta_log/_commits/
+[2026-12-11 12:54:48 UTC] 3.7KiB STANDARD part-00000-24506e0a-08d7-425b-bd4a-fe8b16aacd35-c000.snappy.parquet
+[2026-12-11 12:38:41 UTC] 3.6KiB STANDARD part-00000-8a314ff4-fc0a-47d3-a915-d990c2d34b0c-c000.snappy.parquet
+[2026-12-11 12:29:51 UTC] 3.0KiB STANDARD part-00000-f0fa2158-4ec3-4851-8e0a-dedf334a6a56-c000.snappy.parquet
+[2026-12-11 12:38:41 UTC] 3.9KiB STANDARD part-00001-5b22314e-540e-4d5a-b36d-571abbf8a1ef-c000.snappy.parquet
+[2026-12-11 12:54:48 UTC] 3.7KiB STANDARD part-00001-e5edbd59-c5a6-4ae6-903f-8e09e3612b6d-c000.snappy.parquet
+[2026-12-11 12:29:51 UTC] 3.1KiB STANDARD part-00001-f60cf2d9-3193-4c21-b184-ef8a679b1ecc-c000.snappy.parquet
+[2026-12-11 12:38:41 UTC] 3.7KiB STANDARD part-00002-2e77bc53-d4ec-4931-a7bf-5883f15f60bc-c000.snappy.parquet
+[2026-12-11 12:54:48 UTC] 3.7KiB STANDARD part-00002-7e3fa25c-dc7b-4dd3-8be6-8168cf5e67ae-c000.snappy.parquet
+[2026-12-11 12:29:51 UTC] 3.0KiB STANDARD part-00002-a5adfda2-718f-4d47-9faa-1da19a5a44b3-c000.snappy.parquet
+[2026-12-11 12:38:41 UTC] 3.6KiB STANDARD part-00003-2b611bf5-c3f8-47f5-8c8b-ecce503fbd20-c000.snappy.parquet
+[2026-12-11 12:29:51 UTC] 3.1KiB STANDARD part-00003-85b0ecb8-3fec-4e8c-9848-0137549c3b3b-c000.snappy.parquet
+[2026-12-11 12:54:48 UTC] 3.6KiB STANDARD part-00003-d8da6c9b-d5df-4e30-88eb-146670062bc0-c000.snappy.parquet
+[2026-12-11 12:29:51 UTC] 3.0KiB STANDARD part-00004-3bc14bc0-6ea8-42e4-a4e4-e085110b27ea-c000.snappy.parquet
+[2026-12-11 12:54:48 UTC] 3.7KiB STANDARD part-00004-4d01b641-add8-4204-a6aa-7ef8d2401eb4-c000.snappy.parquet
+[2026-12-11 12:38:41 UTC] 3.6KiB STANDARD part-00004-9d2f5c78-ae38-4ae4-9096-93aa5d714707-c000.snappy.parquet
+[2026-12-11 12:38:41 UTC] 3.5KiB STANDARD part-00005-454190c5-6b74-4228-ba25-4b923f12fb46-c000.snappy.parquet
+[2026-12-11 12:54:48 UTC] 3.7KiB STANDARD part-00005-622e5f04-e6f3-41f2-a158-27c795ba5e47-c000.snappy.parquet
+[2026-12-11 12:29:51 UTC] 3.2KiB STANDARD part-00005-d8225f91-73dd-4385-b73c-0e24ae4c4c4d-c000.snappy.parquet
+[2026-12-11 12:54:48 UTC] 3.6KiB STANDARD part-00006-46307b24-6093-4f8c-be79-b122e5ea93dd-c000.snappy.parquet
+[2026-12-11 12:38:41 UTC] 3.5KiB STANDARD part-00006-66bf39d5-8a7a-4ca3-80db-b830e77cc0ef-c000.snappy.parquet
+[2026-12-11 12:29:51 UTC] 3.1KiB STANDARD part-00006-a6360625-1b30-4633-a61a-442cc5e6cc36-c000.snappy.parquet
+[2026-12-11 12:54:48 UTC] 3.7KiB STANDARD part-00007-6d5a9e37-4ed5-42bb-b72e-2084b7bda1f0-c000.snappy.parquet
+[2026-12-11 12:29:51 UTC] 3.0KiB STANDARD part-00007-c4bb6367-da64-4d44-ac9b-01db1f0718c9-c000.snappy.parquet
+[2026-12-11 12:38:41 UTC] 3.6KiB STANDARD part-00007-e55eaf99-0d89-4f08-8e8e-48102fac7eac-c000.snappy.parquet
+[2026-12-11 12:29:45 UTC]  1018B STANDARD _delta_log/00000000000000000000.crc
+[2026-12-11 12:29:45 UTC] 1.3KiB STANDARD _delta_log/00000000000000000000.json
+[2026-12-11 12:29:50 UTC]  1018B STANDARD _delta_log/00000000000000000001.crc
+[2026-12-11 12:29:50 UTC]   553B STANDARD _delta_log/00000000000000000001.json
+[2026-12-11 12:38:37 UTC]  1018B STANDARD _delta_log/00000000000000000002.crc
+[2026-12-11 12:38:37 UTC]   553B STANDARD _delta_log/00000000000000000002.json
+[2026-12-11 12:38:40 UTC] 5.9KiB STANDARD _delta_log/00000000000000000003.crc
+[2026-12-11 12:38:40 UTC] 5.5KiB STANDARD _delta_log/00000000000000000003.json
+[2026-12-11 12:54:44 UTC] 5.9KiB STANDARD _delta_log/00000000000000000004.crc
+[2026-12-11 12:54:44 UTC]   553B STANDARD _delta_log/00000000000000000004.json
+[2026-12-11 12:54:47 UTC]  11KiB STANDARD _delta_log/00000000000000000005.crc
+[2026-12-11 12:54:47 UTC] 5.5KiB STANDARD _delta_log/00000000000000000005.json
+[2026-12-11 12:29:45 UTC]     0B STANDARD _delta_log/_commits/
+[2026-12-11 12:29:44 UTC]   771B STANDARD part-00000-0e18fa5b-05fb-4b80-be54-b41b35ae88cf-c000.snappy.parquet
+[2026-12-11 12:38:40 UTC] 1.8KiB STANDARD part-00000-69aa8314-4044-4e13-9379-ad9973f90868-c000.snappy.parquet
+[2026-12-11 12:38:37 UTC]   771B STANDARD part-00000-7ebf9144-e1e0-4019-a768-63b462c544ba-c000.snappy.parquet
+[2026-12-11 12:29:50 UTC]   771B STANDARD part-00000-8456d1e8-4368-4998-8874-272e0e3f6549-c000.snappy.parquet
+[2026-12-11 12:54:44 UTC]   771B STANDARD part-00000-b556f2b4-f389-4f1b-bc79-2b0aa7eeba19-c000.snappy.parquet
+[2026-12-11 12:54:46 UTC] 1.9KiB STANDARD part-00000-f196c1e3-656b-4df0-be05-8a72f8b132ed-c000.snappy.parquet
+[2026-12-11 12:38:40 UTC] 1.8KiB STANDARD part-00001-02705020-cffd-4a67-b8bf-560e2b5b3d14-c000.snappy.parquet
+[2026-12-11 12:54:46 UTC] 1.9KiB STANDARD part-00001-6f299a8e-22bb-4cc3-bdbd-fb46114f2c85-c000.snappy.parquet
+[2026-12-11 12:38:40 UTC] 1.8KiB STANDARD part-00003-1162eb80-12a1-4d79-bb53-57451c076ca3-c000.snappy.parquet
+[2026-12-11 12:54:46 UTC] 2.0KiB STANDARD part-00003-d01610ed-225c-4989-af90-50ed5f1ef142-c000.snappy.parquet
+[2026-12-11 12:38:40 UTC] 1.8KiB STANDARD part-00004-30d9db66-b4bb-4eb5-9151-39a38d96fac3-c000.snappy.parquet
+[2026-12-11 12:54:46 UTC] 1.8KiB STANDARD part-00004-5870289a-12c2-41a4-91cb-728b0754d212-c000.snappy.parquet
+[2026-12-11 12:54:47 UTC] 2.0KiB STANDARD part-00005-9528bceb-f726-4819-b610-55d9474c6187-c000.snappy.parquet
+[2026-12-11 12:38:40 UTC] 2.0KiB STANDARD part-00005-bcdd59a0-dcda-4b0c-8dcf-8d5627bc4635-c000.snappy.parquet
+[2026-12-11 12:38:40 UTC] 2.0KiB STANDARD part-00006-834a80dd-202d-4107-a85e-d3cb9ea590ab-c000.snappy.parquet
+[2026-12-11 12:54:47 UTC] 1.9KiB STANDARD part-00006-d090cb1f-e41c-44ff-bec6-75a60cb07dc5-c000.snappy.parquet
+[2026-12-11 12:38:40 UTC] 1.9KiB STANDARD part-00007-3ca474b3-82b9-4718-8479-5d299ade98ac-c000.snappy.parquet
+[2026-12-11 12:54:47 UTC] 1.9KiB STANDARD part-00007-88897ca8-161f-41b5-9be0-64696cbe5ce3-c000.snappy.parquet

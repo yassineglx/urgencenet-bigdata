@@ -1,0 +1,48 @@
+Partie 5 — Contrôle Silver
+Kafka : 250 messages lus.
+Dédoublonnage Spark : 103 clés répétées écartées.
+Watermark : aucun message écarté dans ce lot.
+SILVER_AUDIT {'rows': 147, 'distinct_keys': 147, 'distinct_offsets': 147, 'cities': 4, 'rows_with_hospital_group': 147}
+SILVER_PARTITION {'city': 'Casablanca', 'event_date_utc': datetime.date(2026, 11, 26), 'count': 36}
+SILVER_PARTITION {'city': 'Marrakech', 'event_date_utc': datetime.date(2026, 11, 26), 'count': 31}
+SILVER_PARTITION {'city': 'Rabat', 'event_date_utc': datetime.date(2026, 11, 26), 'count': 56}
+SILVER_PARTITION {'city': 'Tanger', 'event_date_utc': datetime.date(2026, 11, 26), 'count': 24}
+SILVER_WAIT_BAND {'wait_band': None, 'count': 111}
+SILVER_WAIT_BAND {'wait_band': 'court', 'count': 2}
+SILVER_WAIT_BAND {'wait_band': 'long', 'count': 15}
+SILVER_WAIT_BAND {'wait_band': 'moyen', 'count': 19}
+
+MinIO — lake/silver/urgences_clean/
+[2026-11-27 11:42:54 UTC] 8.1KiB STANDARD _spark_metadata/0
+[2026-11-27 11:42:55 UTC]     2B STANDARD _spark_metadata/1
+[2026-11-27 11:42:54 UTC] 5.0KiB STANDARD city=Casablanca/event_date_utc=2026-11-26/part-00000-4fe8ce58-a469-4d8d-a2ed-95d56db003f0.c000.snappy.parquet
+[2026-11-27 11:42:54 UTC] 5.3KiB STANDARD city=Casablanca/event_date_utc=2026-11-26/part-00001-56f6b7d4-f919-4f41-bdda-35b7c4dd4f01.c000.snappy.parquet
+[2026-11-27 11:42:54 UTC] 5.3KiB STANDARD city=Casablanca/event_date_utc=2026-11-26/part-00002-b54a6f6b-721c-44d7-a552-08fa1a0cff18.c000.snappy.parquet
+[2026-11-27 11:42:54 UTC] 5.1KiB STANDARD city=Casablanca/event_date_utc=2026-11-26/part-00003-31f368f3-3af7-4279-ae73-de153f25ec41.c000.snappy.parquet
+[2026-11-27 11:42:54 UTC] 5.5KiB STANDARD city=Casablanca/event_date_utc=2026-11-26/part-00004-daff0a5a-8af1-4924-b172-fdf145e461ba.c000.snappy.parquet
+[2026-11-27 11:42:54 UTC] 5.0KiB STANDARD city=Casablanca/event_date_utc=2026-11-26/part-00005-704e82ce-a458-4dfe-92be-1ae2738d289f.c000.snappy.parquet
+[2026-11-27 11:42:54 UTC] 5.3KiB STANDARD city=Casablanca/event_date_utc=2026-11-26/part-00006-05d9c93c-6c90-4477-8415-fbeb932892af.c000.snappy.parquet
+[2026-11-27 11:42:54 UTC] 5.3KiB STANDARD city=Casablanca/event_date_utc=2026-11-26/part-00007-d4897c10-bd0c-4f58-b5f3-9000b97541e3.c000.snappy.parquet
+[2026-11-27 11:42:54 UTC] 5.2KiB STANDARD city=Marrakech/event_date_utc=2026-11-26/part-00000-7cfd736a-f9f9-40e2-a0a3-e7833436c490.c000.snappy.parquet
+[2026-11-27 11:42:54 UTC] 4.9KiB STANDARD city=Marrakech/event_date_utc=2026-11-26/part-00001-c8b64336-0e5a-46fc-bf70-cef385b56bce.c000.snappy.parquet
+[2026-11-27 11:42:54 UTC] 5.0KiB STANDARD city=Marrakech/event_date_utc=2026-11-26/part-00002-c1be69ea-3cde-49a2-97a6-d8acba48e541.c000.snappy.parquet
+[2026-11-27 11:42:54 UTC] 5.2KiB STANDARD city=Marrakech/event_date_utc=2026-11-26/part-00003-773e153b-62c0-42b2-ae53-e1f16c23a1b1.c000.snappy.parquet
+[2026-11-27 11:42:54 UTC] 5.0KiB STANDARD city=Marrakech/event_date_utc=2026-11-26/part-00004-5408f48b-4349-4f39-8ef4-94aa8d54fb2c.c000.snappy.parquet
+[2026-11-27 11:42:54 UTC] 5.0KiB STANDARD city=Marrakech/event_date_utc=2026-11-26/part-00005-e9de8d8b-ea52-49d1-bd84-20642c194e70.c000.snappy.parquet
+[2026-11-27 11:42:54 UTC] 5.5KiB STANDARD city=Marrakech/event_date_utc=2026-11-26/part-00006-97c09412-f4d9-4dc3-bc87-919fc59789db.c000.snappy.parquet
+[2026-11-27 11:42:54 UTC] 4.9KiB STANDARD city=Marrakech/event_date_utc=2026-11-26/part-00007-86922d7c-ef49-49ad-8595-7259d08ee951.c000.snappy.parquet
+[2026-11-27 11:42:54 UTC] 5.8KiB STANDARD city=Rabat/event_date_utc=2026-11-26/part-00000-e0e73b0b-2849-44d4-8bd6-9da2ed2907d3.c000.snappy.parquet
+[2026-11-27 11:42:54 UTC] 5.4KiB STANDARD city=Rabat/event_date_utc=2026-11-26/part-00001-68b91462-fe10-4887-83be-39e8cdb50818.c000.snappy.parquet
+[2026-11-27 11:42:54 UTC] 5.3KiB STANDARD city=Rabat/event_date_utc=2026-11-26/part-00002-76bd94cb-9c74-4c11-be1f-3c53f8dd2964.c000.snappy.parquet
+[2026-11-27 11:42:54 UTC] 5.2KiB STANDARD city=Rabat/event_date_utc=2026-11-26/part-00003-87ee1f1d-4848-4f0e-bfab-48dad2e315ff.c000.snappy.parquet
+[2026-11-27 11:42:54 UTC] 5.2KiB STANDARD city=Rabat/event_date_utc=2026-11-26/part-00004-058391e2-21c5-4ff6-9876-4013a4620c37.c000.snappy.parquet
+[2026-11-27 11:42:54 UTC] 5.3KiB STANDARD city=Rabat/event_date_utc=2026-11-26/part-00005-711d9110-bff7-4a50-9baa-825e928865d4.c000.snappy.parquet
+[2026-11-27 11:42:54 UTC] 5.7KiB STANDARD city=Rabat/event_date_utc=2026-11-26/part-00006-1c33982a-f535-4002-8fb2-83f526781cc2.c000.snappy.parquet
+[2026-11-27 11:42:54 UTC] 5.5KiB STANDARD city=Rabat/event_date_utc=2026-11-26/part-00007-54d8a5e8-d4a1-4a46-a74a-99829714d9ae.c000.snappy.parquet
+[2026-11-27 11:42:54 UTC] 4.8KiB STANDARD city=Tanger/event_date_utc=2026-11-26/part-00000-a1101b24-8dd6-4320-aa65-735c3c1db5ac.c000.snappy.parquet
+[2026-11-27 11:42:54 UTC] 5.2KiB STANDARD city=Tanger/event_date_utc=2026-11-26/part-00001-8701132f-bdc7-4a9c-afdc-1a7ec07bb357.c000.snappy.parquet
+[2026-11-27 11:42:54 UTC] 4.8KiB STANDARD city=Tanger/event_date_utc=2026-11-26/part-00002-44982e63-5fd7-46ce-afe0-505ce4c9e838.c000.snappy.parquet
+[2026-11-27 11:42:54 UTC] 4.7KiB STANDARD city=Tanger/event_date_utc=2026-11-26/part-00003-f8172b91-1a2f-4c87-ade4-5051527fee50.c000.snappy.parquet
+[2026-11-27 11:42:54 UTC] 5.3KiB STANDARD city=Tanger/event_date_utc=2026-11-26/part-00004-c4195c13-453b-436c-93be-167dc3b272b6.c000.snappy.parquet
+[2026-11-27 11:42:54 UTC] 5.2KiB STANDARD city=Tanger/event_date_utc=2026-11-26/part-00005-d592750d-8d15-4381-a523-7f7262857b92.c000.snappy.parquet
+[2026-11-27 11:42:54 UTC] 5.3KiB STANDARD city=Tanger/event_date_utc=2026-11-26/part-00007-2f2a65b1-64f2-4865-aff1-562bdd78062c.c000.snappy.parquet

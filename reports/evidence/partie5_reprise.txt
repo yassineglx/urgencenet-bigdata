@@ -1,0 +1,57 @@
+Partie 5 — Reprise après arrêt du job Silver
+[12:30:44Z] --- Avant l'essai
+Kafka, derniers offsets :
+urgences:0:42
+urgences:1:141
+urgences:2:67
+Checkpoint Spark : dernier offsets/1 = {"urgences":{"2":67,"1":141,"0":42}} ; dernier commits/1
+[12:30:51Z] Silver démarré (avant_arret)
+[12:30:51Z] Producteur démarré : 7200 événements à 20/s, visites à partir de 100001
+[12:32:21Z] kafka-consumer-groups.sh --describe --all-groups (Silver actif)
+[12:32:26Z] Silver arrêté
+[12:32:26Z] --- Juste après l'arrêt
+Kafka, derniers offsets :
+urgences:0:713
+urgences:1:730
+urgences:2:707
+Checkpoint Spark : dernier offsets/19 = {"urgences":{"2":653,"1":686,"0":676}} ; dernier commits/19
+[12:34:27Z] --- Après 2 minutes d'arrêt, producteur toujours actif
+Kafka, derniers offsets :
+urgences:0:1528
+urgences:1:1559
+urgences:2:1490
+Checkpoint Spark : dernier offsets/19 = {"urgences":{"2":653,"1":686,"0":676}} ; dernier commits/19
+[12:34:28Z] kafka-consumer-groups.sh --describe --all-groups (Silver arrêté)
+[12:34:36Z] Silver démarré (apres_reprise)
+2026-12-11 12:36:51,807 [INFO] urgencenet.producer: Kafka producer stopped cleanly: sent=7200, duplicates=147, late=373, elapsed=360.00s, rate=20.00 events/s
+[12:37:39Z] Silver arrêté
+[12:37:39Z] --- Fin de l'essai
+Kafka, derniers offsets :
+urgences:0:2434
+urgences:1:2470
+urgences:2:2546
+Checkpoint Spark : dernier offsets/49 = {"urgences":{"2":2546,"1":2470,"0":2434}} ; dernier commits/49
+Micro-batchs après la reprise :
+SILVER_PROGRESS {"batch_id": 20, "dropped_by_watermark": 43, "dropped_duplicates": 56, "end": {"urgences": {"0": 1564, "1": 1609, "2": 1546}}, "input_rows": 2704, "start": {"urgences": {"0": 676, "1": 686, "2": 653}}, "timestamp": "2026-12-11T12:34:35.002Z", "watermark": "2026-12-11T12:22:20.000Z"}
+SILVER_PROGRESS {"batch_id": 21, "dropped_by_watermark": 2, "dropped_duplicates": 3, "end": {"urgences": {"0": 1601, "1": 1640, "2": 1578}}, "input_rows": 100, "start": {"urgences": {"0": 1564, "1": 1609, "2": 1546}}, "timestamp": "2026-12-11T12:34:40.249Z", "watermark": "2026-12-11T12:24:35.000Z"}
+SILVER_PROGRESS {"batch_id": 22, "dropped_by_watermark": 2, "dropped_duplicates": 3, "end": {"urgences": {"0": 1640, "1": 1669, "2": 1606}}, "input_rows": 96, "start": {"urgences": {"0": 1601, "1": 1640, "2": 1578}}, "timestamp": "2026-12-11T12:34:45.004Z", "watermark": "2026-12-11T12:24:40.000Z"}
+SILVER_PROGRESS {"batch_id": 23, "dropped_by_watermark": 1, "dropped_duplicates": 2, "end": {"urgences": {"0": 1668, "1": 1712, "2": 1635}}, "input_rows": 100, "start": {"urgences": {"0": 1640, "1": 1669, "2": 1606}}, "timestamp": "2026-12-11T12:34:50.001Z", "watermark": "2026-12-11T12:24:45.000Z"}
+
+Audit Silver contre Kafka (lecture batch de tous les messages de l'essai) :
+SILVER_TOTAL 7081 cles_distinctes 7081 offsets_distincts 7081
+KAFKA_DISPONIBLE 7200 cles_distinctes 7053
+KAFKA_PLAGE [Row(partition=0, min(offset)=42, max(offset)=2433), Row(partition=1, min(offset)=141, max(offset)=2469), Row(partition=2, min(offset)=67, max(offset)=2545)]
+SILVER_DEPUIS_KAFKA 6934 lignes_lues_par_spark 7200
+ECARTES_WATERMARK 121 ECARTES_DOUBLONS 145
+BILAN 7200 = 6934 + 145 + 121 -> equilibre
+CLES_ABSENTES_DE_SILVER 119
+
+Comparaison : consommateur console classique, groupe audit-lecture, 500 messages lus
+     500
+
+Consumer group 'audit-lecture' has no active members.
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+audit-lecture   urgences        2          567             2546            1979            -               -               -
+audit-lecture   urgences        0          42              2434            2392            -               -               -
+audit-lecture   urgences        1          141             2470            2329            -               -               -

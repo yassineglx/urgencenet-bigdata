@@ -424,6 +424,7 @@ def stream_to_kafka(
     late_rate: float,
     duplicate_rate: float,
     max_events: int | None,
+    visit_start: int = 1,
 ) -> dict[str, Any]:
     """Stream synthetic emergency events to Kafka at ~`rate` events/second.
 
@@ -435,6 +436,8 @@ def stream_to_kafka(
     """
     if rate <= 0:
         raise ValueError("--rate must be greater than 0.")
+    if visit_start < 1:
+        raise ValueError("--visit-start must be at least 1.")
 
     try:
         from kafka import KafkaProducer
@@ -489,7 +492,7 @@ def stream_to_kafka(
     # Maintain multiple concurrent active visits so lifecycle events interleave naturally
     active_visits: deque[deque[dict[str, Any]]] = deque()
     recent_events: deque[dict[str, Any]] = deque(maxlen=500)
-    visit_counter = 1
+    visit_counter = visit_start
     sent_count = 0
     dup_count = 0
     late_count = 0
@@ -646,6 +649,15 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help="Optional maximum number of events to publish in kafka mode (default: unlimited).",
     )
     parser.add_argument(
+        "--visit-start",
+        type=int,
+        default=1,
+        help=(
+            "First visit number in kafka mode (default: 1). Every run restarts at this number, "
+            "so pick an unused range to avoid reusing (visit_id, status) keys."
+        ),
+    )
+    parser.add_argument(
         "--log-level",
         default="INFO",
         choices=("DEBUG", "INFO", "WARNING", "ERROR"),
@@ -681,6 +693,7 @@ def main(argv: list[str] | None = None) -> int:
                 late_rate=args.late_rate,
                 duplicate_rate=args.duplicate_rate,
                 max_events=args.max_events,
+                visit_start=args.visit_start,
             )
     except (FileNotFoundError, ValueError, RuntimeError, ConnectionError) as exc:
         LOGGER.error("%s", exc)

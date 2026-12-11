@@ -1,0 +1,8 @@
+Partie 4 — Test contrôlé, topic Kafka isolé
+Watermark configuré : 10 minutes.
+Premier passage : événement TRIAGED à 12:20 UTC.
+WATERMARK {"batch_id": 0, "event_time": {"avg": "2026-11-26T12:20:00.000Z", "max": "2026-11-26T12:20:00.000Z", "min": "2026-11-26T12:20:00.000Z", "watermark": "1970-01-01T00:00:00.000Z"}, "input_rows": 1, "rows_dropped": 0}
+WATERMARK {"batch_id": 1, "event_time": {"watermark": "2026-11-26T12:10:00.000Z"}, "input_rows": 0, "rows_dropped": 0}
+
+Second passage avec le même checkpoint : événement TRIAGED à 12:05 UTC.
+WATERMARK {"batch_id": 2, "event_time": {"avg": "2026-11-26T12:05:00.000Z", "max": "2026-11-26T12:05:00.000Z", "min": "2026-11-26T12:05:00.000Z", "watermark": "2026-11-26T12:10:00.000Z"}, "input_rows": 1, "rows_dropped": 1}

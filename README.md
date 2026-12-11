@@ -1,4 +1,4 @@
-# UrgenceNet.ma — Pipeline Big Data (Jalon 1 : Parties 1, 2 et 3)
+# UrgenceNet.ma — Pipeline Big Data (Jalons 1 et 2 : Parties 1 à 6)
 
 Pipeline Big Data pédagogique pour le réseau hospitalier fictif **UrgenceNet.ma** (40 établissements répartis à Casablanca, Rabat, Marrakech et Tanger).  
 Toutes les données utilisées sont **100 % synthétiques** à usage pédagogique ; les identifiants patients sont des pseudonymes (`P-XXXXX`) sans lien avec des personnes ou établissements réels.
@@ -8,7 +8,7 @@ Toutes les données utilisées sont **100 % synthétiques** à usage pédagogiqu
 > - **Phase 3 (Données & Bronze)** : `data/reference/facilities.json` (40 établissements) et `producer.py` (remplacements créés par l'étudiant), génération de `50 000` événements (`12 250` passages), validation qualité et dépôt dans `lake/bronze/history/`.
 > - **Partie 2 (SparkCore / RDD)** : chargement S3A via `sc.textFile()`, agrégations `reduceByKey` / `aggregateByKey`, priorités sur `TRIAGED`, Top 5 établissements (`takeOrdered`), lineage `toDebugString()` et captures DAG/Stages.
 > - **Partie 3 (Spark SQL / DataFrames)** : schémas `StructType` explicites sans inférence, calculs DataFrame et SQL, jointure avec `facilities.json`, benchmark UDF `wait_band` vs `when`/`otherwise`, auto-jointure `ARRIVED`–`CARE_STARTED`, dédoublonnage `dropDuplicates(['visit_id', 'status'])`, écriture Parquet Silver partitionnée par `city` dans `lake/silver/urgences_history/`, plan `explain(True)` (`BroadcastHashJoin`) et benchmark RDD vs DataFrame.
-> - **Extensibilité Parties 4–6** : topic Kafka `urgences` (3 partitions), chemins Medallion (`bronze/urgences_raw/`, `silver/urgences_clean/`, `gold/kpi_facility_10min/`, `gold/graph_analysis/`, `checkpoints/`) et schémas déjà prêts sans implémenter les Parties 4–6 à ce jalon.
+> **Jalon 2** : Partie 4 (Structured Streaming, Bronze), Partie 5 (Silver, KPI Gold en Delta Lake, essai de reprise) et Partie 6 (GraphFrames et GraphX). Voir les sections « Partie 4 » à « Partie 6 ».
 
 ---
 
@@ -22,6 +22,9 @@ Toutes les données utilisées sont **100 % synthétiques** à usage pédagogiqu
 | Hadoop / connecteur S3A | Hadoop `3.3.4` (`hadoop-aws-3.3.4.jar`, `aws-java-sdk-bundle-1.12.262.jar`) | Lecture/écriture `s3a://lake/...` vers MinIO |
 | Apache Kafka | `3.9.0` (`apache/kafka:3.9.0`, mode KRaft) | Bus de messages sans ZooKeeper, topic `urgences` (3 partitions) |
 | MinIO + client `mc` | `cgr.dev/chainguard/minio:latest` (`RELEASE.2026-11-16T00-11-40Z`) & `cgr.dev/chainguard/minio-client:latest` | Data Lake S3-compatible (bucket `lake`) |
+| Delta Lake | `io.delta:delta-spark_2.12:3.3.2` (via `--packages`) | Tables Gold |
+| GraphFrames | `graphframes:graphframes:0.8.4-spark3.5-s_2.12` (via `--packages`) | Motifs et degrés en PySpark |
+| GraphX | `3.5.5`, compilé avec le `scala-compiler` 2.12.18 de l'image Spark | Degrés, composantes, PageRank en Scala |
 | JupyterLab | `4.3.5` | Notebooks PySpark connectés au cluster Spark |
 | Dépendances Python image | `boto3==1.35.99`, `kafka-python==2.1.5`, `pytest==8.3.5`, `pandas==2.2.3`, `pyarrow==18.1.0` | Vérifications, Kafka, tests et exploration |
 
@@ -126,6 +129,102 @@ Génère `reports/latex/report_parties_1_2_3.pdf` sans nécessiter d'installatio
 
 ---
 
+## Partie 4 — Structured Streaming
+
+Une fois le cluster Docker démarré, lancer le job dans un terminal :
+
+```bash
+./scripts/05_run_part4.sh 2>&1 | tee reports/evidence/partie4_streaming.log
+```
+
+Dans un deuxième terminal, lancer le producteur Kafka :
+
+```bash
+docker compose exec jupyter python3 /workspace/producer.py --mode kafka --rate 20
+```
+
+Le job affiche les événements et les comptes de triage par ville et priorité.
+Il conserve les payloads JSON bruts ligne par ligne dans
+`lake/bronze/urgences_raw/`, avec un checkpoint distinct pour chaque requête.
+Les lignes `WATERMARK` indiquent l'heure événementielle et le nombre de lignes
+écartées dans la requête fenêtrée. Pour un test contrôlé sur un topic Kafka
+distinct, utiliser `--watermark-topic NOM_DU_TOPIC` et publier les événements de
+triage dans des micro-batchs séparés.
+
+Pour traiter uniquement les messages déjà publiés puis arrêter le job, ajouter
+`--available-now`. L'option `--max-offsets-per-trigger 40` permet d'observer
+plusieurs micro-batchs sur un petit lot. Les offsets de départ ne s'appliquent
+qu'au premier lancement de chaque checkpoint.
+
+```bash
+docker compose exec -T jupyter mc ls --recursive local/lake/bronze/urgences_raw/
+```
+
+## Partie 5 — Silver, Gold et reprise
+
+Un seul job Spark à la fois : chaque application prend tous les cœurs du cluster,
+et deux requêtes sur le même checkpoint provoquent une
+`SparkConcurrentModificationException`.
+
+```bash
+./scripts/06_run_part5_silver.sh --available-now   # Kafka -> Silver
+./scripts/07_run_part5_gold.sh --available-now     # Silver -> Gold (Delta Lake)
+```
+
+Sans `--available-now`, les requêtes tournent en continu. Le job Gold alimente
+`lake/gold/kpi_facility_10min/` (fenêtre de 10 min), `lake/gold/kpi_priority_sliding/`
+(10 min, pas de 5 min) et `lake/gold/kpi_desk_sessions/` (inactivité de 5 min). Une
+session n'est écrite qu'une fois le watermark passé après sa fin.
+
+Relecture des tables et `DESCRIBE HISTORY` :
+
+```bash
+GOLD_SCRIPT=07_verify_gold.py ./scripts/07_run_part5_gold.sh 2>/dev/null
+```
+
+Essai de reprise (Silver arrêté 2 minutes, producteur actif), puis audit :
+
+```bash
+./scripts/08_restart_experiment.sh 300001 7200
+docker compose exec -T jupyter /opt/spark/bin/spark-submit \
+  --packages org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.5 \
+  /workspace/scripts/08_audit_silver.py \
+  --logs /workspace/logs/reprise/avant_arret.log /workspace/logs/reprise/apres_reprise.log
+```
+
+**Identifiants de passage.** En mode Kafka, `producer.py` repart de `V-0000001` à chaque
+lancement. Passer `--visit-start` avec une plage jamais utilisée, sinon Silver écarte les
+nouveaux événements comme doublons. Plages déjà prises : 1, 100001 et 200001.
+
+**Rétention Kafka.** Les messages expirent après 7 jours par défaut. Pour les garder 30 jours :
+
+```bash
+docker compose exec -T kafka /opt/kafka/bin/kafka-configs.sh --bootstrap-server localhost:9092 \
+  --alter --topic urgences --add-config retention.ms=2592000000
+```
+
+L'audit compare Silver à tout ce que Kafka contient encore : le lancer juste après l'essai,
+avec les journaux de cet essai.
+
+## Partie 6 — Graphes
+
+Prérequis : `lake/silver/urgences_history/` (étapes 3 à 6). La figure utilise `matplotlib`,
+présent dans l'image après `docker compose build`.
+
+```bash
+./scripts/09_run_part6.sh               # tout
+./scripts/09_run_part6.sh graphframes   # ou une seule étape : graphframes, graphx, compare
+```
+
+Résultats dans `lake/gold/graph_analysis/`, en Parquet partitionné par `hospital_group`, et
+figure dans `reports/figures/partie6_transferts.png`.
+
+```bash
+docker compose exec -T jupyter mc ls --recursive local/lake/gold/
+```
+
+---
+
 ## 4. Fichiers de données synthétiques (remplacements créés par l'étudiant)
 
 > **Avertissement de transparence** : le PDF du cours référence `producer.py` et `facilities.json`, qui n'étaient pas fournis dans le dépôt initial. Les deux fichiers présents dans ce dépôt sont des **implémentations de remplacement créées par l'étudiant**, conformes aux spécifications du PDF (champs, types, cycle de vie, volumes, taux de doublons et de retards). Ils ne contiennent ni hôpitaux réels ni données médicales réelles.
@@ -191,7 +290,14 @@ UrgenceNet.ma/
 │   ├── 04_part3_dataframes.py       # Exécution complète Partie 3 + Parquet Silver + benchmarks
 │   ├── validate_dataset.py          # Validation qualité (10 règles PDF + référentiel)
 │   ├── capture_screenshot.mjs       # Capture authentique des interfaces Web (Chromium headless)
+│   ├── 05_part4_streaming.py        # Partie 4 : Kafka -> Bronze, console, watermark
+│   ├── 06_part5_silver.py           # Partie 5 : Kafka -> Silver
+│   ├── 07_part5_gold.py             # Partie 5 : Silver -> Gold Delta (07_verify_gold.py : relecture)
+│   ├── 08_restart_experiment.sh     # Partie 5 : essai de reprise (08_audit_silver.py : audit)
+│   ├── 09_part6_graphframes.py      # Partie 6 : GraphFrames (09_run_part6.sh : lance tout)
+│   ├── 10_part6_compare.py          # Partie 6 : comparaison, export et figure
 │   └── build_report_pdf.sh          # Compilation reproductible du rapport LaTeX via Docker TeX Live
+├── scala/GraphXAnalysis.scala       # Partie 6 : GraphX
 ├── notebooks/
 │   ├── 01_partie1_cluster_check.ipynb
 │   ├── 02_partie2_rdd.ipynb

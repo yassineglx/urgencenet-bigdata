@@ -1,0 +1,320 @@
+Partie 6 — exécution du 11 décembre 2026 (scripts/09_run_part6.sh)
+
+== Versions
+spark 3.5.5 | scala 2.12.18
+
+== Cohérence des transferts
+transferts=1936 destination_inconnue=0 auto_transferts=0
+
+== Sommets par type et groupe
++----------+--------------+--------+-------+-------------+
+|type      |GHT-Atlantique|GHT-Nord|GHT-Sud|MULTI-GROUPES|
++----------+--------------+--------+-------+-------------+
+|department|168           |80      |72     |0            |
+|facility  |21            |10      |9      |0            |
+|patient   |2879          |872     |785    |2357         |
++----------+--------------+--------+-------+-------------+
+
+sommets 7253 identifiants_distincts 7253
+
+== Arêtes par type et groupe
++--------------+--------------+--------+-------+
+|relationship  |GHT-Atlantique|GHT-Nord|GHT-Sud|
++--------------+--------------+--------+-------+
+|ADMITTED_AT   |7006          |2725    |2519   |
+|HAS_DEPARTMENT|168           |80      |72     |
+|TRANSFERRED_TO|1036          |466     |434    |
+|TREATED_IN    |7006          |2725    |2519   |
++--------------+--------------+--------+-------+
+
+arêtes 26756
+arêtes_pendantes 0
+
+== Contrôle des transferts entre groupes (autorisés vers un CHU seulement)
++-----------+-----+
+|inter_group|count|
++-----------+-----+
+|      false| 1666|
+|       true|  270|
++-----------+-----+
+
++--------------+--------------+----------------+-----+
+|hospital_group|dst_group     |dst_type        |count|
++--------------+--------------+----------------+-----+
+|GHT-Atlantique|GHT-Nord      |CENTRE_SANTE    |8    |
+|GHT-Atlantique|GHT-Nord      |CHU             |67   |
+|GHT-Atlantique|GHT-Nord      |HOPITAL_REGIONAL|2    |
+|GHT-Atlantique|GHT-Sud       |CENTRE_SANTE    |1    |
+|GHT-Atlantique|GHT-Sud       |CHU             |62   |
+|GHT-Atlantique|GHT-Sud       |CLINIQUE        |2    |
+|GHT-Nord      |GHT-Atlantique|CENTRE_SANTE    |3    |
+|GHT-Nord      |GHT-Atlantique|CHU             |42   |
+|GHT-Nord      |GHT-Atlantique|CLINIQUE        |1    |
+|GHT-Nord      |GHT-Atlantique|HOPITAL_REGIONAL|3    |
+|GHT-Nord      |GHT-Sud       |CHU             |21   |
+|GHT-Sud       |GHT-Atlantique|CENTRE_SANTE    |1    |
+|GHT-Sud       |GHT-Atlantique|CHU             |41   |
+|GHT-Sud       |GHT-Atlantique|CLINIQUE        |1    |
+|GHT-Sud       |GHT-Nord      |CHU             |14   |
+|GHT-Sud       |GHT-Nord      |CLINIQUE        |1    |
++--------------+--------------+----------------+-----+
+
+violations 23
++--------------+-----+-----+--------------+----------------+---------+
+|hospital_group|src  |dst  |dst_group     |dst_type        |visit_id |
++--------------+-----+-----+--------------+----------------+---------+
+|GHT-Nord      |F-003|F-021|GHT-Atlantique|CENTRE_SANTE    |V-0006697|
+|GHT-Nord      |F-003|F-030|GHT-Atlantique|CENTRE_SANTE    |V-0010427|
+|GHT-Nord      |F-004|F-017|GHT-Atlantique|CLINIQUE        |V-0003224|
+|GHT-Nord      |F-009|F-024|GHT-Atlantique|HOPITAL_REGIONAL|V-0005316|
+|GHT-Nord      |F-009|F-024|GHT-Atlantique|HOPITAL_REGIONAL|V-0008260|
+|GHT-Nord      |F-009|F-025|GHT-Atlantique|HOPITAL_REGIONAL|V-0010305|
+|GHT-Nord      |F-010|F-029|GHT-Atlantique|CENTRE_SANTE    |V-0000239|
+|GHT-Atlantique|F-011|F-010|GHT-Nord      |CENTRE_SANTE    |V-0012004|
+|GHT-Atlantique|F-014|F-008|GHT-Nord      |CENTRE_SANTE    |V-0002652|
+|GHT-Atlantique|F-015|F-007|GHT-Nord      |CENTRE_SANTE    |V-0010865|
+|GHT-Atlantique|F-015|F-010|GHT-Nord      |CENTRE_SANTE    |V-0011201|
+|GHT-Atlantique|F-016|F-007|GHT-Nord      |CENTRE_SANTE    |V-0001015|
+|GHT-Atlantique|F-016|F-038|GHT-Sud       |CENTRE_SANTE    |V-0008201|
+|GHT-Atlantique|F-018|F-010|GHT-Nord      |CENTRE_SANTE    |V-0005972|
+|GHT-Atlantique|F-021|F-010|GHT-Nord      |CENTRE_SANTE    |V-0004175|
+|GHT-Atlantique|F-022|F-036|GHT-Sud       |CLINIQUE        |V-0011472|
+|GHT-Atlantique|F-026|F-036|GHT-Sud       |CLINIQUE        |V-0011170|
+|GHT-Atlantique|F-028|F-003|GHT-Nord      |HOPITAL_REGIONAL|V-0011707|
+|GHT-Atlantique|F-031|F-003|GHT-Nord      |HOPITAL_REGIONAL|V-0001826|
+|GHT-Atlantique|F-031|F-009|GHT-Nord      |CENTRE_SANTE    |V-0012090|
+|GHT-Sud       |F-034|F-030|GHT-Atlantique|CENTRE_SANTE    |V-0008591|
+|GHT-Sud       |F-035|F-027|GHT-Atlantique|CLINIQUE        |V-0009211|
+|GHT-Sud       |F-035|F-006|GHT-Nord      |CLINIQUE        |V-0011350|
++--------------+-----+-----+--------------+----------------+---------+
+
+
+== Motifs GraphFrames
+paires_de_transfert_distinctes 612
+chaines_A_B_C_entre_etablissements 9490
+boucles_A_B_A_entre_etablissements 214
+chaines_A_B_C_meme_patient 7
+boucles_A_B_A_meme_patient 0
+patients_admis_dans_plusieurs_etablissements 3408
++-----+----+-----+----+-----+
+|    A|A->B|    B|B->C|    C|
++-----+----+-----+----+-----+
+|F-035|  14|F-034|  17|F-032|
+|F-003|  16|F-001|  14|F-002|
+|F-034|  14|F-033|  15|F-032|
+|F-034|  17|F-032|  12|F-033|
+|F-002|  13|F-003|  16|F-001|
++-----+----+-----+----+-----+
+only showing top 5 rows
+
++-----+-----+----+----+
+|    A|    B|A->B|B->A|
++-----+-----+----+----+
+|F-032|F-034|  11|  17|
+|F-001|F-002|  14|  13|
+|F-001|F-003|  11|  16|
+|F-032|F-033|  12|  15|
+|F-032|F-038|   7|  17|
++-----+-----+----+----+
+only showing top 5 rows
+
+chaines meme patient
++----------+-----+-----+-----+-------------------+-------------------+
+|patient_id|A    |B    |C    |t1                 |t2                 |
++----------+-----+-----+-----+-------------------+-------------------+
+|P-05767   |F-005|F-001|F-006|2026-11-01 02:16:08|2026-11-08 00:28:29|
+|P-02315   |F-005|F-006|F-003|2026-11-01 19:46:04|2026-11-14 15:16:20|
+|P-00762   |F-040|F-035|F-001|2026-11-03 12:41:50|2026-11-04 13:38:04|
+|P-05685   |F-009|F-002|F-001|2026-11-04 03:46:34|2026-11-10 03:45:59|
+|P-07572   |F-028|F-025|F-011|2026-11-07 16:57:18|2026-11-09 12:25:33|
+|P-02174   |F-027|F-019|F-018|2026-11-08 02:49:29|2026-11-09 13:32:37|
+|P-05167   |F-030|F-001|F-009|2026-11-09 04:51:26|2026-11-11 13:48:13|
++----------+-----+-----+-----+-------------------+-------------------+
+
+boucles meme patient
++----------+---+---+---+---+---+
+|patient_id|A  |B  |C  |t1 |t2 |
++----------+---+---+---+---+---+
++----------+---+---+---+---+---+
+
+
+== Degrés GraphFrames (arête = un transfert)
+lignes=40 temps_s=0.28
++-----------+--------------+----------------+--------+---------+
+|facility_id|hospital_group|facility_type   |inDegree|outDegree|
++-----------+--------------+----------------+--------+---------+
+|F-032      |GHT-Sud       |CHU             |191     |53       |
+|F-001      |GHT-Nord      |CHU             |187     |52       |
+|F-013      |GHT-Atlantique|CHU             |137     |60       |
+|F-023      |GHT-Atlantique|CHU             |111     |52       |
+|F-031      |GHT-Atlantique|CHU             |102     |50       |
+|F-011      |GHT-Atlantique|CHU             |97      |48       |
+|F-033      |GHT-Sud       |HOPITAL_REGIONAL|75      |48       |
+|F-034      |GHT-Sud       |HOPITAL_REGIONAL|70      |65       |
++-----------+--------------+----------------+--------+---------+
+only showing top 8 rows
+
++-----------+--------------+----------------+--------+---------+
+|facility_id|hospital_group|facility_type   |inDegree|outDegree|
++-----------+--------------+----------------+--------+---------+
+|F-015      |GHT-Atlantique|HOPITAL_REGIONAL|51      |75       |
+|F-025      |GHT-Atlantique|HOPITAL_REGIONAL|46      |74       |
+|F-014      |GHT-Atlantique|HOPITAL_REGIONAL|59      |66       |
+|F-003      |GHT-Nord      |HOPITAL_REGIONAL|66      |66       |
+|F-034      |GHT-Sud       |HOPITAL_REGIONAL|70      |65       |
+|F-012      |GHT-Atlantique|HOPITAL_REGIONAL|56      |61       |
+|F-013      |GHT-Atlantique|CHU             |137     |60       |
+|F-018      |GHT-Atlantique|CLINIQUE        |24      |59       |
++-----------+--------------+----------------+--------+---------+
+only showing top 8 rows
+
+
+== Transferts par patient
++---+-----+
+|  n|count|
++---+-----+
+|  1| 1585|
+|  2|  159|
+|  3|   11|
++---+-----+
+
+seuil_degre_entrant=135.6 seuil_degre_sortant=70.0
+
+== Anomalies
++---------------------------------+--------------+--------+-------+
+|rule                             |GHT-Atlantique|GHT-Nord|GHT-Sud|
++---------------------------------+--------------+--------+-------+
+|R2 part recue >= 2x part uniforme|3             |1       |1      |
+|R3 degre entrant eleve           |1             |1       |1      |
+|R3 degre sortant eleve           |2             |0       |0      |
+|R5 inter-groupe hors CHU         |13            |7       |3      |
+|R6 taux sortant > 25 %           |5             |4       |3      |
++---------------------------------+--------------+--------+-------+
+
++--------------+---------------------------------+------+------+-------------------+----------------+
+|hospital_group|rule                             |entity|value |threshold          |detail          |
++--------------+---------------------------------+------+------+-------------------+----------------+
+|GHT-Sud       |R2 part recue >= 2x part uniforme|F-032 |0.2872|0.2222222222222222 |CHU             |
+|GHT-Nord      |R2 part recue >= 2x part uniforme|F-001 |0.2677|0.2                |CHU             |
+|GHT-Atlantique|R2 part recue >= 2x part uniforme|F-013 |0.1219|0.09523809523809523|CHU             |
+|GHT-Atlantique|R2 part recue >= 2x part uniforme|F-031 |0.1007|0.09523809523809523|CHU             |
+|GHT-Atlantique|R2 part recue >= 2x part uniforme|F-023 |0.0996|0.09523809523809523|CHU             |
+|GHT-Sud       |R3 degre entrant eleve           |F-032 |191.0 |135.6362310052423  |CHU             |
+|GHT-Nord      |R3 degre entrant eleve           |F-001 |187.0 |135.6362310052423  |CHU             |
+|GHT-Atlantique|R3 degre entrant eleve           |F-013 |137.0 |135.6362310052423  |CHU             |
+|GHT-Atlantique|R3 degre sortant eleve           |F-015 |75.0  |70.04162655624572  |HOPITAL_REGIONAL|
+|GHT-Atlantique|R3 degre sortant eleve           |F-025 |74.0  |70.04162655624572  |HOPITAL_REGIONAL|
+|GHT-Sud       |R6 taux sortant > 25 %           |F-039 |0.4144|0.25               |CENTRE_SANTE    |
+|GHT-Sud       |R6 taux sortant > 25 %           |F-038 |0.3667|0.25               |CENTRE_SANTE    |
+|GHT-Atlantique|R6 taux sortant > 25 %           |F-028 |0.3496|0.25               |CENTRE_SANTE    |
+|GHT-Sud       |R6 taux sortant > 25 %           |F-040 |0.3158|0.25               |CENTRE_SANTE    |
+|GHT-Atlantique|R6 taux sortant > 25 %           |F-021 |0.3089|0.25               |CENTRE_SANTE    |
+|GHT-Nord      |R6 taux sortant > 25 %           |F-007 |0.3028|0.25               |CENTRE_SANTE    |
+|GHT-Nord      |R6 taux sortant > 25 %           |F-008 |0.3008|0.25               |CENTRE_SANTE    |
+|GHT-Atlantique|R6 taux sortant > 25 %           |F-029 |0.2975|0.25               |CENTRE_SANTE    |
+|GHT-Nord      |R6 taux sortant > 25 %           |F-009 |0.2958|0.25               |CENTRE_SANTE    |
+|GHT-Atlantique|R6 taux sortant > 25 %           |F-022 |0.2826|0.25               |CENTRE_SANTE    |
+|GHT-Nord      |R6 taux sortant > 25 %           |F-010 |0.2821|0.25               |CENTRE_SANTE    |
+|GHT-Atlantique|R6 taux sortant > 25 %           |F-020 |0.2712|0.25               |CENTRE_SANTE    |
++--------------+---------------------------------+------+------+-------------------+----------------+
+
+
+== Pertinence des règles
+transferts_suivis_d_une_admission_a_destination_sous_24h=9 sur 1936
+Spark 3.5.5 | Scala 2.12.18
+GRAPHX scope=GHT-Atlantique sommets=21 transferts=894 paires=331 composantes=1 temps_degres_s=0.41 somme_pagerank=1.000000 ecart_max_vs_multigraphe=8.86e-11 ecart_max_vs_non_pondere=0.0461
+GRAPHX scope=GHT-Nord sommets=10 transferts=396 paires=87 composantes=1 temps_degres_s=0.11 somme_pagerank=1.000000 ecart_max_vs_multigraphe=1.71e-10 ecart_max_vs_non_pondere=0.1099
+GRAPHX scope=GHT-Sud sommets=9 transferts=376 paires=67 composantes=1 temps_degres_s=0.06 somme_pagerank=1.000000 ecart_max_vs_multigraphe=1.81e-10 ecart_max_vs_non_pondere=0.1164
+GRAPHX scope=RESEAU sommets=40 transferts=1936 paires=612 composantes=1 temps_degres_s=0.05 somme_pagerank=1.000000 ecart_max_vs_multigraphe=1.14e-10 ecart_max_vs_non_pondere=0.0347
++--------------+-----------+---------+----------+---------+--------------------+--------------------+--------------+
+|scope         |facility_id|in_degree|out_degree|component|pagerank_weighted   |pagerank_unweighted |hospital_group|
++--------------+-----------+---------+----------+---------+--------------------+--------------------+--------------+
+|GHT-Atlantique|F-013      |109      |53        |F-011    |0.10432479745288949 |0.05819390268093707 |GHT-Atlantique|
+|GHT-Atlantique|F-023      |89       |48        |F-011    |0.09660573532812776 |0.05681269151763389 |GHT-Atlantique|
+|GHT-Atlantique|F-031      |90       |41        |F-011    |0.08887457273124402 |0.05819390268093707 |GHT-Atlantique|
+|GHT-Atlantique|F-011      |76       |42        |F-011    |0.07464574770818841 |0.05819390268093707 |GHT-Atlantique|
+|GHT-Atlantique|F-024      |59       |41        |F-011    |0.06067187505132006 |0.05819390268093707 |GHT-Atlantique|
+|GHT-Atlantique|F-014      |59       |60        |F-011    |0.060110055870167226|0.05782674872095236 |GHT-Atlantique|
+|GHT-Atlantique|F-012      |56       |53        |F-011    |0.05975171470324335 |0.05802122047720591 |GHT-Atlantique|
+|GHT-Atlantique|F-015      |51       |63        |F-011    |0.0562313902758995  |0.053485580085199116|GHT-Atlantique|
+|GHT-Atlantique|F-025      |45       |66        |F-011    |0.04863763026305113 |0.05336428753663206 |GHT-Atlantique|
+|GHT-Atlantique|F-029      |32       |32        |F-011    |0.0384396790004565  |0.042263231783280765|GHT-Atlantique|
+|GHT-Atlantique|F-028      |23       |36        |F-011    |0.03312375784950401 |0.04189363270631917 |GHT-Atlantique|
+|GHT-Atlantique|F-027      |21       |37        |F-011    |0.03241928043714174 |0.03812271072801485 |GHT-Atlantique|
+|GHT-Atlantique|F-016      |25       |43        |F-011    |0.0324140296078007  |0.047029802687354294|GHT-Atlantique|
+|GHT-Atlantique|F-018      |24       |49        |F-011    |0.03136762956663433 |0.043750175084259664|GHT-Atlantique|
+|GHT-Atlantique|F-019      |23       |42        |F-011    |0.029938076915508573|0.042987041241395844|GHT-Atlantique|
+|GHT-Atlantique|F-022      |22       |33        |F-011    |0.029529470089251608|0.046436605465548744|GHT-Atlantique|
+|GHT-Atlantique|F-030      |21       |30        |F-011    |0.026994060349852946|0.03976983277631897 |GHT-Atlantique|
+|GHT-Atlantique|F-026      |21       |33        |F-011    |0.025773005052642017|0.0418889541634319  |GHT-Atlantique|
+|GHT-Atlantique|F-017      |19       |30        |F-011    |0.025052939991876202|0.037673976419680316|GHT-Atlantique|
+|GHT-Atlantique|F-021      |13       |33        |F-011    |0.024106498927378164|0.030869751080865628|GHT-Atlantique|
+|GHT-Atlantique|F-020      |16       |29        |F-011    |0.020988052827822207|0.0350281468021583  |GHT-Atlantique|
+|GHT-Nord      |F-001      |106      |40        |F-001    |0.21198486956625515 |0.10209682201195631 |GHT-Nord      |
+|GHT-Nord      |F-002      |69       |47        |F-001    |0.17149776901059022 |0.10319812020791282 |GHT-Nord      |
+|GHT-Nord      |F-003      |64       |55        |F-001    |0.16570404014920198 |0.10319812020791282 |GHT-Nord      |
+|GHT-Nord      |F-004      |24       |42        |F-001    |0.07443037042695724 |0.09328643636796904 |GHT-Nord      |
+|GHT-Nord      |F-009      |24       |34        |F-001    |0.07326820459445559 |0.10319812020791282 |GHT-Nord      |
+|GHT-Nord      |F-006      |23       |43        |F-001    |0.06721494689111411 |0.09423840600227207 |GHT-Nord      |
+|GHT-Nord      |F-005      |24       |38        |F-001    |0.06368421167992261 |0.10209682201195631 |GHT-Nord      |
+|GHT-Nord      |F-008      |22       |34        |F-001    |0.06150392194472211 |0.10319812020791282 |GHT-Nord      |
+|GHT-Nord      |F-007      |22       |36        |F-001    |0.05921692568515967 |0.10319812020791282 |GHT-Nord      |
+|GHT-Nord      |F-010      |18       |27        |F-001    |0.051494740051621524|0.09229091256628212 |GHT-Nord      |
+|GHT-Sud       |F-032      |108      |49        |F-032    |0.23535218153015153 |0.11896388767579208 |GHT-Sud       |
+|GHT-Sud       |F-033      |75       |40        |F-032    |0.17928421957189283 |0.11896388767579208 |GHT-Sud       |
+|GHT-Sud       |F-034      |70       |53        |F-032    |0.17121795864525494 |0.11896388767579208 |GHT-Sud       |
+|GHT-Sud       |F-035      |25       |43        |F-032    |0.08317443440706754 |0.11735370766851408 |GHT-Sud       |
+|GHT-Sud       |F-038      |19       |40        |F-032    |0.07342492522502292 |0.0925642200752444  |GHT-Sud       |
+|GHT-Sud       |F-036      |18       |30        |F-032    |0.06670204051842352 |0.10556145347370728 |GHT-Sud       |
+|GHT-Sud       |F-040      |22       |39        |F-032    |0.065255976466904   |0.11735370766851408 |GHT-Sud       |
+|GHT-Sud       |F-039      |21       |39        |F-032    |0.06391249238575114 |0.11896388767579208 |GHT-Sud       |
+|GHT-Sud       |F-037      |18       |43        |F-032    |0.06167577124953141 |0.0913113604108518  |GHT-Sud       |
++--------------+-----------+---------+----------+---------+--------------------+--------------------+--------------+
+
+COMPARAISON etablissements=40 degres_differents=0 sommes(gf_in,gx_in,gf_out,gx_out)=(1936, 1936, 1936, 1936)
++--------------+-----------+----------------+-----+-----+------+------+---------+--------------+---------+---------+
+|hospital_group|facility_id|facility_type   |gf_in|gx_in|gf_out|gx_out|pr_groupe|pr_non_pondere|pr_reseau|component|
++--------------+-----------+----------------+-----+-----+------+------+---------+--------------+---------+---------+
+|GHT-Atlantique|F-013      |CHU             |137  |137  |60    |60    |0.1043   |0.0582        |0.055    |F-001    |
+|GHT-Atlantique|F-023      |CHU             |111  |111  |52    |52    |0.0966   |0.0568        |0.0515   |F-001    |
+|GHT-Atlantique|F-031      |CHU             |102  |102  |50    |50    |0.0889   |0.0582        |0.045    |F-001    |
+|GHT-Atlantique|F-011      |CHU             |97   |97   |48    |48    |0.0746   |0.0582        |0.0424   |F-001    |
+|GHT-Atlantique|F-024      |HOPITAL_REGIONAL|61   |61   |52    |52    |0.0607   |0.0582        |0.0265   |F-001    |
+|GHT-Atlantique|F-014      |HOPITAL_REGIONAL|59   |59   |66    |66    |0.0601   |0.0578        |0.0253   |F-001    |
+|GHT-Atlantique|F-012      |HOPITAL_REGIONAL|56   |56   |61    |61    |0.0598   |0.058         |0.0253   |F-001    |
+|GHT-Atlantique|F-015      |HOPITAL_REGIONAL|51   |51   |75    |75    |0.0562   |0.0535        |0.0243   |F-001    |
+|GHT-Atlantique|F-025      |HOPITAL_REGIONAL|46   |46   |74    |74    |0.0486   |0.0534        |0.0208   |F-001    |
+|GHT-Atlantique|F-029      |CENTRE_SANTE    |33   |33   |36    |36    |0.0384   |0.0423        |0.0176   |F-001    |
+|GHT-Atlantique|F-028      |CENTRE_SANTE    |23   |23   |43    |43    |0.0331   |0.0419        |0.0147   |F-001    |
+|GHT-Atlantique|F-016      |CLINIQUE        |25   |25   |49    |49    |0.0324   |0.047         |0.0142   |F-001    |
+|GHT-Atlantique|F-027      |CLINIQUE        |22   |22   |40    |40    |0.0324   |0.0381        |0.0151   |F-001    |
+|GHT-Atlantique|F-018      |CLINIQUE        |24   |24   |59    |59    |0.0314   |0.0438        |0.0138   |F-001    |
+|GHT-Atlantique|F-019      |CLINIQUE        |23   |23   |50    |50    |0.0299   |0.043         |0.0131   |F-001    |
+|GHT-Atlantique|F-022      |CENTRE_SANTE    |22   |22   |39    |39    |0.0295   |0.0464        |0.0131   |F-001    |
+|GHT-Atlantique|F-030      |CENTRE_SANTE    |23   |23   |34    |34    |0.027    |0.0398        |0.013    |F-001    |
+|GHT-Atlantique|F-026      |CLINIQUE        |21   |21   |43    |43    |0.0258   |0.0419        |0.0114   |F-001    |
+|GHT-Atlantique|F-017      |CLINIQUE        |20   |20   |35    |35    |0.0251   |0.0377        |0.0113   |F-001    |
+|GHT-Atlantique|F-021      |CENTRE_SANTE    |14   |14   |38    |38    |0.0241   |0.0309        |0.0117   |F-001    |
+|GHT-Atlantique|F-020      |CENTRE_SANTE    |16   |16   |32    |32    |0.021    |0.035         |0.0092   |F-001    |
+|GHT-Nord      |F-001      |CHU             |187  |187  |52    |52    |0.212    |0.1021        |0.0738   |F-001    |
+|GHT-Nord      |F-002      |HOPITAL_REGIONAL|69   |69   |55    |55    |0.1715   |0.1032        |0.0387   |F-001    |
+|GHT-Nord      |F-003      |HOPITAL_REGIONAL|66   |66   |66    |66    |0.1657   |0.1032        |0.0377   |F-001    |
+|GHT-Nord      |F-004      |CLINIQUE        |24   |24   |47    |47    |0.0744   |0.0933        |0.016    |F-001    |
+|GHT-Nord      |F-009      |CENTRE_SANTE    |25   |25   |42    |42    |0.0733   |0.1032        |0.0175   |F-001    |
+|GHT-Nord      |F-006      |CLINIQUE        |24   |24   |45    |45    |0.0672   |0.0942        |0.015    |F-001    |
+|GHT-Nord      |F-005      |CLINIQUE        |24   |24   |46    |46    |0.0637   |0.1021        |0.0139   |F-001    |
+|GHT-Nord      |F-008      |CENTRE_SANTE    |23   |23   |37    |37    |0.0615   |0.1032        |0.0137   |F-001    |
+|GHT-Nord      |F-007      |CENTRE_SANTE    |24   |24   |43    |43    |0.0592   |0.1032        |0.0132   |F-001    |
+|GHT-Nord      |F-010      |CENTRE_SANTE    |22   |22   |33    |33    |0.0515   |0.0923        |0.0123   |F-001    |
+|GHT-Sud       |F-032      |CHU             |191  |191  |53    |53    |0.2354   |0.119         |0.0856   |F-001    |
+|GHT-Sud       |F-033      |HOPITAL_REGIONAL|75   |75   |48    |48    |0.1793   |0.119         |0.0445   |F-001    |
+|GHT-Sud       |F-034      |HOPITAL_REGIONAL|70   |70   |65    |65    |0.1712   |0.119         |0.0417   |F-001    |
+|GHT-Sud       |F-035      |CLINIQUE        |25   |25   |55    |55    |0.0832   |0.1174        |0.0197   |F-001    |
+|GHT-Sud       |F-038      |CENTRE_SANTE    |20   |20   |44    |44    |0.0734   |0.0926        |0.0193   |F-001    |
+|GHT-Sud       |F-036      |CLINIQUE        |20   |20   |34    |34    |0.0667   |0.1056        |0.0167   |F-001    |
+|GHT-Sud       |F-040      |CENTRE_SANTE    |22   |22   |42    |42    |0.0653   |0.1174        |0.0161   |F-001    |
+|GHT-Sud       |F-039      |CENTRE_SANTE    |21   |21   |46    |46    |0.0639   |0.119         |0.0154   |F-001    |
+|GHT-Sud       |F-037      |CLINIQUE        |18   |18   |47    |47    |0.0617   |0.0913        |0.0153   |F-001    |
++--------------+-----------+----------------+-----+-----+------+------+---------+--------------+---------+---------+
+
+FIGURE /workspace/reports/figures/partie6_transferts.png arcs_dessines 26 anomalies 23
